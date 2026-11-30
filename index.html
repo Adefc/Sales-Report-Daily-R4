@@ -1,111 +1,409 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sales Review Hub · Region 4</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#f4f6fb}
-a{color:#14234b;text-decoration:none}
-a:hover{color:#3b6fe0}
-.hb-nav a{color:rgba(255,255,255,.82)}
-.hb-nav a:hover{background:rgba(255,255,255,.09);color:#fff}
-.hb-card{transition:transform .25s ease,box-shadow .25s ease}
-.hb-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,35,75,.16)}
-@media (prefers-reduced-motion:no-preference){.hb-sun{transform-box:fill-box;transform-origin:center;animation:hbGlow 4.5s ease-in-out infinite}.hb-fl{transform-box:fill-box;transform-origin:center;animation:hbSpin 18s linear infinite}}
-@keyframes hbGlow{50%{transform:scale(1.1)}}
-@keyframes hbSpin{to{transform:rotate(360deg)}}
-</style>
-<style>html{scroll-behavior:smooth}
-@media (max-width:760px){
-.hb-root{padding:10px!important}.hb-wrap{gap:12px!important}
-.hb-side{flex:1 1 100%!important;max-width:none!important;min-width:0!important;position:sticky;top:6px;z-index:20;padding:6px!important;border-radius:14px!important;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(20,35,75,.3)}
-.hb-logo{flex:none;width:52px;border-radius:10px!important;box-shadow:none!important}
-.hb-hide{display:none!important}
-.hb-nav{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;gap:4px!important;scrollbar-width:none;min-width:0;flex:1}
-.hb-nav::-webkit-scrollbar{display:none}
-.hb-nav a{flex:none;white-space:nowrap;padding:8px 11px!important;font-size:12px!important;gap:6px!important;box-shadow:none!important}
-.hb-head{padding:18px 16px!important;border-radius:14px!important}.hb-h1{font-size:22px!important;line-height:1.2!important}
-.hb-card{padding:16px!important;border-radius:14px!important}.hb-card:hover{transform:none}
-html{scroll-padding-top:76px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Review Hub · Region 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="hb-root" style="font-family:'DM Sans',system-ui,sans-serif;color:#1b2340;background:#f4f6fb;min-height:100vh;box-sizing:border-box;padding:16px">
-<div class="hb-wrap" style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
-<aside class="hb-side" style="flex:1 1 200px;max-width:220px;min-width:180px;background:linear-gradient(180deg,#14234b,#1d3166);color:#fff;border-radius:16px;padding:14px 12px 18px;box-sizing:border-box">
-<div class="hb-logo" style="border-radius:14px;overflow:hidden;line-height:0;box-shadow:0 10px 24px rgba(0,0,0,.35)">
-<svg viewBox="0 0 196 120" role="img" aria-label="Logo Sales Review Hub bernuansa Bali" style="display:block;width:100%;height:auto">
-<defs>
-<linearGradient id="hb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17184f"/><stop offset=".5" stop-color="#5a2d86"/><stop offset=".8" stop-color="#e0457b"/><stop offset="1" stop-color="#f6a04d"/></linearGradient>
-<linearGradient id="hb-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244d86"/><stop offset="1" stop-color="#14234b"/></linearGradient>
-<radialGradient id="hb-sg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="196" height="120" fill="url(#hb-sky)"/>
-<circle class="hb-sun" cx="98" cy="78" r="30" fill="url(#hb-sg)"/>
-<circle cx="98" cy="80" r="14" fill="#ffe39a"/>
-<g fill="#2a1238"><polygon points="48,96 48,88 53,88 53,80 58,80 58,72 63,72 63,64 68,64 68,56 72,56 72,48 76,48 76,40 80,40 80,96"/><polygon points="148,96 148,88 143,88 143,80 138,80 138,72 133,72 133,64 128,64 128,56 124,56 124,48 120,48 120,40 116,40 116,96"/><rect x="36" y="94" width="124" height="4" rx="1"/></g>
-<rect y="96" width="196" height="24" fill="url(#hb-sea)"/>
-<g stroke="#ffd27a" stroke-linecap="round" opacity=".6"><path d="M82 103h32" stroke-width="1.4"/><path d="M88 108h20" stroke-width="1.1"/></g>
-<g transform="translate(172 86)"><g class="hb-fl" fill="#fff"><ellipse cy="-7" rx="4" ry="7"/><ellipse cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4" ry="7" transform="rotate(288)"/><circle r="3" fill="#f5b301"/></g></g>
-</svg>
-</div>
-<div class="hb-hide" style="text-align:center;margin:12px 0 4px;font:700 13px Poppins,sans-serif;letter-spacing:.14em">SALES REVIEW</div>
-<div class="hb-hide" style="text-align:center;font-size:11.5px;color:#b8c4e8">Erajaya · Region 4</div>
-<div class="hb-hide" style="height:1px;background:rgba(255,255,255,.14);margin:14px 4px"></div>
-<nav class="hb-nav" aria-label="Menu" style="display:flex;flex-direction:column;gap:3px">
-<a href="#home" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:#fff;color:#14234b;font:600 13px Poppins,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.28)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Beranda</a>
-<a href="#sales-overall" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Sales Overall</a>
-<a href="#update-stock" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Update Stock</a>
-<a href="#google-review" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l2.4 5 5.5.8-4 3.9.9 5.4L12 16l-4.8 2.6.9-5.4-4-3.9 5.5-.8z"/></svg>Google Review</a>
-<a href="#financing" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 14.5h2"/></svg>Finance · CnP · Trade in</a>
-<a href="#operator" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Operator</a>
-<a href="#bolttech" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 13px Poppins,sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>bolttech</a>
-</nav>
-</aside>
-<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px">
-<header id="home" class="hb-head" style="background:linear-gradient(90deg,#14234b,#1d3166);color:#fff;border-radius:16px;padding:26px 24px">
-<h1 class="hb-h1" style="margin:0;font:700 30px/1.15 Poppins,sans-serif;letter-spacing:-.01em">Sales Review Hub · Region 4</h1>
-<p style="margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.8)">Pilih dashboard untuk mulai review harian.</p>
-</header>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px">
-<a id="sales-overall" class="hb-card" href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#1f9d6b;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">Sales Overall</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">Omset vs target semua kategori</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#1f9d6b;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-<a id="update-stock" class="hb-card" href="https://claude.ai/artifact/4yLmur7MN3rL1TP3G16iFx" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#0e8fc7;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">Update Stock</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">Stock iBox Bali terbaru</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#0e8fc7;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-<a id="google-review" class="hb-card" href="https://claude.ai/artifact/4dDMTcF6P2keB3CpxmDCof" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#3b6fe0;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l2.4 5 5.5.8-4 3.9.9 5.4L12 16l-4.8 2.6.9-5.4-4-3.9 5.5-.8z"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">Google Review</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">Ulasan &amp; rating iBox Bali</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#3b6fe0;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-<a id="financing" class="hb-card" href="https://claude.ai/artifact/8aM3NvyiomFYnna2KXFFrS" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#f08c2e;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 14.5h2"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">Finance, Payment Method, CnP, Trade in</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">Sales &amp; Financing Daily Review</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#f08c2e;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-<a id="operator" class="hb-card" href="https://claude.ai/artifact/L22wMth3XdEgb5zfa8WGKA" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#e0457b;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v8"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">Operator</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">Indosat · XL · Telkomsel</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#e0457b;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-<a id="bolttech" class="hb-card" href="https://claude.ai/artifact/SzfSTFJqZZBTXpg2JYZ6DB" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:20px;color:#1b2340;min-height:44px;box-sizing:border-box">
-<span style="width:48px;height:48px;border-radius:50%;background:#7c4ddb;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font:700 18px/1.25 Poppins,sans-serif">bolttech</span><span style="display:block;font-size:13px;color:#5b6478;margin-top:3px">TecPro &amp; attach rate</span></span>
-<span style="width:36px;height:36px;border-radius:50%;background:#7c4ddb;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
-</div>
-<footer class="hb-foot" style="color:#5b6478;font-size:12.5px;text-align:center;padding:6px 0 4px">Erajaya Region 4 · Bali Nusra · Jawa Timur · Kalimantan</footer>
-</main>
-</div>
-</div>
+  <!-- Atmospheric deep teal-navy backdrop -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Dark Translucent Glass Sidebar -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-label="Logo Sales Review Hub bernuansa Bali">
+          <svg viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132547" />
+                <stop offset="58%" stop-color="#5d2d73" />
+                <stop offset="100%" stop-color="#f28b50" />
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="68%" r="42%">
+                <stop offset="0%" stop-color="#ffe7a3" />
+                <stop offset="55%" stop-color="#ffb26b" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#ffb26b" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="120" height="76" rx="12" fill="url(#skyGrad)" />
+            <circle cx="60" cy="48" r="24" fill="url(#sunGlow)" class="sun-glow" />
+            <circle cx="60" cy="48" r="10.5" fill="#ffe69a" />
+            <!-- Candi Bentar Split Gate -->
+            <path d="M22 60 L34 60 L44 35 L40 35 L46 20 L38 20 L42 12 L34 12 L22 60 Z" fill="#0d172e" />
+            <path d="M98 60 L86 60 L76 35 L80 35 L74 20 L82 20 L78 12 L86 12 L98 60 Z" fill="#0d172e" />
+            <!-- Water Reflection -->
+            <rect x="0" y="60" width="120" height="16" fill="#091529" opacity="0.88" />
+            <line x1="48" y1="64" x2="72" y2="64" stroke="#ffd584" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+            <line x1="53" y1="68" x2="67" y2="68" stroke="#ffd584" stroke-width="1.1" stroke-linecap="round" opacity="0.45" />
+            <!-- Frangipani Flower -->
+            <g transform="translate(97 53)" class="frangipani">
+              <circle cx="0" cy="-4.2" r="2.6" fill="#ffffff" />
+              <circle cx="4" cy="-1.3" r="2.6" fill="#ffffff" />
+              <circle cx="2.5" cy="3.4" r="2.6" fill="#ffffff" />
+              <circle cx="-2.5" cy="3.4" r="2.6" fill="#ffffff" />
+              <circle cx="-4" cy="-1.3" r="2.6" fill="#ffffff" />
+              <circle cx="0" cy="0" r="2.1" fill="#fbbf24" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SALES REVIEW</span>
+          <span class="brand-sub">Erajaya · Region 4</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu">
+        <div class="nav-group">
+          <div class="nav-label">WORKSPACE</div>
+          <a href="#home" class="nav-item active" data-section="home">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+            </span>
+            <span>Beranda</span>
+          </a>
+          <a href="#kalender-aktif" class="nav-item" data-section="kalender-aktif">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span>Tanggal Aktif</span>
+            <span class="nav-badge" id="sidebarDayBadge">--</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">DASHBOARD UTAMA</div>
+          <a href="#sales-overall" class="nav-item" data-section="sales-overall">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <span>Sales Overall</span>
+          </a>
+          <a href="#update-stock" class="nav-item" data-section="update-stock">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </span>
+            <span>Update Stock</span>
+          </a>
+          <a href="#google-review" class="nav-item" data-section="google-review">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span>Google Review</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">FINANCE &amp; PARTNER</div>
+          <a href="#financing" class="nav-item" data-section="financing">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </span>
+            <span>Finance · CnP · Trade in</span>
+          </a>
+          <a href="#operator" class="nav-item" data-section="operator">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+            </span>
+            <span>Operator</span>
+          </a>
+          <a href="#bolttech" class="nav-item" data-section="bolttech">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span>bolttech</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Bottom Month Progress Card (inspired by TikTok sidebar seat-usage card) -->
+      <div class="sidebar-footer-card">
+        <div class="sf-top">
+          <span class="sf-title">Periode Berjalan</span>
+          <span class="sf-pill" id="sidebarMonthPill">--</span>
+        </div>
+        <div class="sf-sub" id="sidebarProgressText">Memuat hari aktif...</div>
+        <div class="sf-progress-track">
+          <div class="sf-progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="search-pill">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari dashboard, kategori, atau partner..."
+            aria-label="Cari dashboard"
+          />
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-circle-btn" id="jumpTodayBtn" title="Kembali ke tanggal hari ini" aria-label="Kembali ke tanggal hari ini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
+          </button>
+          <div class="live-clock-pill" id="liveClockPill" title="Waktu lokal aktif">
+            <span class="live-dot"></span>
+            <span id="liveClockText">--:--</span>
+          </div>
+          <div class="profile-pill">
+            <div class="profile-avatar">R4</div>
+            <div class="profile-meta">
+              <span class="profile-name">Region 4 Hub</span>
+              <span class="profile-role">Erajaya · Daily</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Canvas -->
+      <main class="main-content" id="home">
+        <!-- Greeting & Primary Action Row -->
+        <section class="hero-row">
+          <div class="hero-copy">
+            <h1 id="greetingTitle">Sales Review Hub · Region 4</h1>
+            <p class="hero-subtitle">Pilih dashboard untuk mulai review harian. Pantau tanggal aktif bulan berjalan di bawah.</p>
+          </div>
+          <div class="hero-ctas">
+            <button type="button" class="btn-glass-pill" id="todayPillBtn">
+              <span class="dot-emerald"></span>
+              <span id="todayShortLabel">Hari Ini</span>
+            </button>
+            <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-dark-pill">
+              <span>+ Buka Sales Overall</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Top Bento Row: Active Current-Month Calendar + Daily Review Summary -->
+        <section class="bento-top" id="kalender-aktif" aria-label="Kalender Tanggal Aktif Bulan Sekarang">
+          <!-- Frosted Ice-White Calendar Card -->
+          <div class="glass-card calendar-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">KALENDER AKTIF BULAN INI</div>
+                <h2 class="card-title" id="calendarMonthTitle">Memuat bulan...</h2>
+              </div>
+              <div class="calendar-controls">
+                <button type="button" class="btn-mini-pill active" id="resetTodayBtn">Hari Ini</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Tanggal bulan sekarang">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Frosted Ice-White Active Date & Region Overview Card -->
+          <div class="glass-card summary-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">STATUS TANGGAL TERPILIH</div>
+                <h2 class="card-title" id="selectedDateHeading">--</h2>
+              </div>
+              <span class="status-pill-active" id="selectedDateBadge">Aktif</span>
+            </div>
+
+            <div class="date-highlight-box">
+              <div class="date-big-num" id="selectedDayNumber">--</div>
+              <div class="date-big-meta">
+                <div class="date-big-full" id="selectedDateFull">--</div>
+                <div class="date-big-note" id="selectedDateNote">Review harian siap dijalankan untuk seluruh cabang Region 4.</div>
+              </div>
+            </div>
+
+            <div class="region-chips-label">Cakupan Wilayah Region 4</div>
+            <div class="region-chips">
+              <div class="region-chip"><span class="chip-dot c-teal"></span>Bali Nusra</div>
+              <div class="region-chip"><span class="chip-dot c-blue"></span>Jawa Timur</div>
+              <div class="region-chip"><span class="chip-dot c-purple"></span>Kalimantan</div>
+            </div>
+
+            <div class="summary-stats-row">
+              <div class="mini-stat">
+                <span class="mini-stat-val">6</span>
+                <span class="mini-stat-lbl">Dashboard</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="daysRemainingVal">--</span>
+                <span class="mini-stat-lbl">Sisa Hari Bulan Ini</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="monthPctVal">--%</span>
+                <span class="mini-stat-lbl">Progres Bulan</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Section Header + Filter Pills -->
+        <section class="dashboards-section" aria-label="Daftar Dashboard Sales Review">
+          <div class="section-bar">
+            <div>
+              <h2 class="section-heading">Dashboard Review Harian</h2>
+              <p class="section-sub">Klik kartu untuk membuka laporan di tab baru.</p>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter kategori dashboard">
+              <button type="button" class="filter-tab active" data-filter="all">Semua <span class="tab-count">6</span></button>
+              <button type="button" class="filter-tab" data-filter="utama">Utama <span class="tab-count">3</span></button>
+              <button type="button" class="filter-tab" data-filter="partner">Finance &amp; Partner <span class="tab-count">3</span></button>
+            </div>
+          </div>
+
+          <!-- 6 Frosted Ice-White Glass Dashboard Cards -->
+          <div class="dashboard-grid" id="dashboardGrid">
+            <!-- 1. Sales Overall -->
+            <article class="glass-card dash-card" id="sales-overall" data-category="utama" data-keywords="sales overall omset target kategori">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #1f9d6b; --accent-bg: rgba(31, 157, 107, 0.14);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </div>
+                <span class="dash-tag">Utama</span>
+              </div>
+              <div class="dash-body">
+                <h3>Sales Overall</h3>
+                <p>Omset vs target semua kategori</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Daily Performance</span>
+                <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Update Stock -->
+            <article class="glass-card dash-card" id="update-stock" data-category="utama" data-keywords="update stock ibox bali terbaru stok">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #0e8fc7; --accent-bg: rgba(14, 143, 199, 0.14);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <span class="dash-tag">Utama</span>
+              </div>
+              <div class="dash-body">
+                <h3>Update Stock</h3>
+                <p>Stock iBox Bali terbaru</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Inventory iBox</span>
+                <a href="https://claude.ai/artifact/4yLmur7MN3rL1TP3G16iFx" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Google Review -->
+            <article class="glass-card dash-card" id="google-review" data-category="utama" data-keywords="google review ulasan rating ibox bali">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #3b6fe0; --accent-bg: rgba(59, 111, 224, 0.14);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="dash-tag">Utama</span>
+              </div>
+              <div class="dash-body">
+                <h3>Google Review</h3>
+                <p>Ulasan &amp; rating iBox Bali</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Customer Experience</span>
+                <a href="https://claude.ai/artifact/4dDMTcF6P2keB3CpxmDCof" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. Finance, Payment Method, CnP, Trade in -->
+            <article class="glass-card dash-card" id="financing" data-category="partner" data-keywords="finance payment method cnp trade in financing daily review">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #f08c2e; --accent-bg: rgba(240, 140, 46, 0.16);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
+                <span class="dash-tag">Finance</span>
+              </div>
+              <div class="dash-body">
+                <h3>Finance, Payment Method, CnP, Trade in</h3>
+                <p>Sales &amp; Financing Daily Review</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Financing &amp; Payment</span>
+                <a href="https://claude.ai/artifact/8aM3NvyiomFYnna2KXFFrS" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 5. Operator -->
+            <article class="glass-card dash-card" id="operator" data-category="partner" data-keywords="operator indosat xl telkomsel">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #e0457b; --accent-bg: rgba(224, 69, 123, 0.14);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+                </div>
+                <span class="dash-tag">Partner</span>
+              </div>
+              <div class="dash-body">
+                <h3>Operator</h3>
+                <p>Indosat · XL · Telkomsel</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Telco Bundling</span>
+                <a href="https://claude.ai/artifact/L22wMth3XdEgb5zfa8WGKA" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 6. bolttech -->
+            <article class="glass-card dash-card" id="bolttech" data-category="partner" data-keywords="bolttech tecpro attach rate proteksi">
+              <div class="dash-card-top">
+                <div class="dash-icon-box" style="--accent: #7c4ddb; --accent-bg: rgba(124, 77, 219, 0.14);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="dash-tag">Partner</span>
+              </div>
+              <div class="dash-body">
+                <h3>bolttech</h3>
+                <p>TecPro &amp; attach rate</p>
+              </div>
+              <div class="dash-footer">
+                <span class="dash-meta">Device Protection</span>
+                <a href="https://claude.ai/artifact/SzfSTFJqZZBTXpg2JYZ6DB" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
+                  Buka <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="empty-state glass-card" id="emptyState" hidden>
+            <p>Tidak ada dashboard yang cocok dengan pencarian Anda.</p>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <span>Erajaya Region 4 · Bali Nusra · Jawa Timur · Kalimantan</span>
+          <span id="footerDateStamp">--</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
