@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Atmospheric deep teal-navy backdrop -->
@@ -235,6 +235,52 @@
                 <span class="mini-stat-lbl">Progres Bulan</span>
               </div>
             </div>
+
+            <!-- To-Do List + Google Calendar + Alarm -->
+            <div class="todo-section" aria-label="To-Do List Tanggal Terpilih">
+              <div class="todo-header">
+                <div class="todo-title-group">
+                  <span class="todo-heading">To-Do &amp; Pengingat</span>
+                  <span class="todo-count-pill" id="todoCountPill">0/0</span>
+                </div>
+                <div class="todo-alarm-controls">
+                  <button type="button" class="btn-alarm-toggle active" id="alarmToggleBtn" aria-pressed="true" title="Aktifkan / matikan pengingat alarm">
+                    <span id="alarmToggleLabel">🔔 Alarm Aktif</span>
+                  </button>
+                  <button type="button" class="btn-mini-pill" id="testAlarmBtn" title="Tes suara alarm sekarang">Tes</button>
+                </div>
+              </div>
+
+              <div class="alarm-banner" id="alarmBanner" hidden>
+                <div class="alarm-banner-text">
+                  <strong>🔔 Pengingat:</strong> <span id="alarmBannerTitle">--</span>
+                </div>
+                <button type="button" class="btn-mini-pill active" id="stopAlarmBtn">Matikan</button>
+              </div>
+
+              <form class="todo-form" id="todoForm">
+                <input
+                  type="text"
+                  id="todoInput"
+                  class="todo-input"
+                  placeholder="Tambah tugas..."
+                  maxlength="90"
+                  required
+                />
+                <input
+                  type="time"
+                  id="todoTimeInput"
+                  class="todo-time-input"
+                  aria-label="Jam alarm (opsional)"
+                  title="Jam alarm & Google Calendar"
+                />
+                <button type="submit" class="btn-dark-pill btn-todo-add">+ Tambah</button>
+              </form>
+
+              <ul class="todo-list" id="todoList">
+                <!-- Populated dynamically by app.js -->
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -388,6 +434,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

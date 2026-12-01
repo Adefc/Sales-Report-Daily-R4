@@ -798,6 +798,249 @@ body {
   color: var(--ink-dark);
 }
 
+/* To-Do List + Google Calendar + Alarm */
+.todo-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.todo-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.todo-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--ink-muted);
+}
+
+.todo-alarm-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-alarm-toggle {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-alarm-toggle.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #065f46;
+}
+
+.alarm-banner[hidden],
+.empty-state[hidden] {
+  display: none;
+}
+
+.alarm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  color: #78350f;
+  font-size: 12.5px;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.todo-input,
+.todo-time-input {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 0 10px;
+  outline: none;
+  min-width: 0;
+}
+
+.todo-input:focus,
+.todo-time-input:focus {
+  border-color: #0e7490;
+  background: #ffffff;
+}
+
+.btn-todo-add {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.todo-item.is-done .todo-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.todo-check {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pill-black);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.todo-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-dark);
+  word-break: break-word;
+}
+
+.todo-time-tag {
+  font-size: 11px;
+  color: #0e7490;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-gcal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(59, 111, 224, 0.12);
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.btn-gcal:hover {
+  background: rgba(59, 111, 224, 0.22);
+}
+
+.btn-todo-del {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-todo-del:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.todo-empty {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+}
+
+.cal-cell.has-todo:not(.is-today):not(.is-selected)::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #f59e0b;
+}
+
 .mini-stat-lbl {
   font-size: 11px;
   color: var(--ink-muted);
@@ -1118,6 +1361,12 @@ body {
   }
   .mini-stat-lbl {
     font-size: 10px;
+  }
+  .todo-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .todo-input {
+    grid-column: 1 / -1;
   }
   .hero-ctas {
     display: grid;
