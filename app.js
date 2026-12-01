@@ -611,16 +611,25 @@
 
     const gsap = window.gsap;
 
-    // 1. Character-split H1 entrance (Sorvo `ao`)
+    // 1. Character-split H1 entrance (Sorvo `ao`) — wrap words so words never break mid-word
     if (greetingTitle) {
       const raw = greetingTitle.textContent || '';
       greetingTitle.textContent = '';
       const frag = document.createDocumentFragment();
-      Array.from(raw).forEach((ch) => {
-        const span = document.createElement('span');
-        span.className = 'ch';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        frag.appendChild(span);
+      const words = raw.split(' ');
+      words.forEach((word, wIdx) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+        Array.from(word).forEach((ch) => {
+          const span = document.createElement('span');
+          span.className = 'ch';
+          span.textContent = ch;
+          wordSpan.appendChild(span);
+        });
+        frag.appendChild(wordSpan);
+        if (wIdx < words.length - 1) {
+          frag.appendChild(document.createTextNode(' '));
+        }
       });
       greetingTitle.appendChild(frag);
 
