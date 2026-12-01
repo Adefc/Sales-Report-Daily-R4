@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,111 +7,110 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Atmospheric deep teal-navy backdrop -->
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-orb bg-orb-3"></div>
-    <div class="bg-grid"></div>
+  <!-- Full-Bleed Atmospheric Backdrop (Sorvo .wall) -->
+  <div class="wall" aria-hidden="true">
+    <div class="wall__orb wall__orb--1"></div>
+    <div class="wall__orb wall__orb--2"></div>
+    <div class="wall__orb wall__orb--3"></div>
+    <div class="wall__scrim"></div>
   </div>
 
-  <div class="app-shell">
-    <!-- Left Dark Translucent Glass Sidebar -->
-    <aside class="sidebar" aria-label="Navigasi Utama">
-      <div class="sidebar-brand">
+  <!-- Floating Left Glass Sidebar (Sorvo .side) -->
+  <aside class="side glass" id="sidebar" aria-label="Navigasi Utama">
+    <div class="side__head">
+      <div class="side__brand">
         <div class="r4-logo-badge" aria-label="Logo R4">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0d2a42" />
-                <stop offset="100%" stop-color="#1e7d94" />
-              </linearGradient>
-              <linearGradient id="logoDot" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#34d399" />
+                <stop offset="0%" stop-color="#ff8c42" />
+                <stop offset="100%" stop-color="#f05a28" />
               </linearGradient>
             </defs>
             <rect width="64" height="64" rx="16" fill="url(#logoBg)" />
-            <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
-            <circle cx="50" cy="14" r="4.5" fill="url(#logoDot)" />
-            <text x="30" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="800" letter-spacing="-1" fill="#ffffff">R4</text>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.32)" stroke-width="2" />
+            <text x="32" y="42" text-anchor="middle" font-family="Urbanist, sans-serif" font-size="27" font-weight="800" letter-spacing="-1" fill="#ffffff">R4</text>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">SALES REVIEW</span>
-          <span class="brand-sub">Erajaya · Region 4</span>
+        <div class="side__titles">
+          <span class="side__title">Sales Review</span>
+          <span class="side__sub">Erajaya · Region 4</span>
         </div>
       </div>
+      <button type="button" class="rail-btn" id="railToggleBtn" title="Ciutkan / lebarkan sidebar" aria-label="Toggle sidebar rail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
+    </div>
 
-      <nav class="sidebar-nav" aria-label="Menu">
-        <div class="nav-group">
-          <div class="nav-label">WORKSPACE</div>
-          <a href="#home" class="nav-item active" data-section="home">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-            </span>
-            <span>Beranda</span>
-          </a>
-          <a href="#kalender-aktif" class="nav-item" data-section="kalender-aktif">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </span>
-            <span>Tanggal Aktif</span>
-            <span class="nav-badge" id="sidebarDayBadge">--</span>
-          </a>
-        </div>
+    <nav class="snav" aria-label="Menu">
+      <div class="snav__group">
+        <div class="snav__label">WORKSPACE</div>
+        <a href="#home" class="snav__item active" data-section="home">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          </span>
+          <span class="snav__text">Beranda</span>
+        </a>
+        <a href="#kalender-aktif" class="snav__item" data-section="kalender-aktif">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span class="snav__text">Tanggal Aktif</span>
+          <span class="snav__badge" id="sidebarDayBadge">--</span>
+        </a>
+      </div>
 
-        <div class="nav-group">
-          <div class="nav-label">DASHBOARD UTAMA</div>
-          <a href="#sales-overall" class="nav-item" data-section="sales-overall">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            </span>
-            <span>Sales Overall</span>
-          </a>
-          <a href="#update-stock" class="nav-item" data-section="update-stock">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </span>
-            <span>Update Stock</span>
-          </a>
-          <a href="#google-review" class="nav-item" data-section="google-review">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
-            <span>Google Review</span>
-          </a>
-        </div>
+      <div class="snav__group">
+        <div class="snav__label">DASHBOARD UTAMA</div>
+        <a href="#sales-overall" class="snav__item" data-section="sales-overall">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </span>
+          <span class="snav__text">Sales Overall</span>
+        </a>
+        <a href="#update-stock" class="snav__item" data-section="update-stock">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <span class="snav__text">Update Stock</span>
+        </a>
+        <a href="#google-review" class="snav__item" data-section="google-review">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span class="snav__text">Google Review</span>
+        </a>
+      </div>
 
-        <div class="nav-group">
-          <div class="nav-label">FINANCE &amp; PARTNER</div>
-          <a href="#financing" class="nav-item" data-section="financing">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            </span>
-            <span>Finance · CnP · Trade in</span>
-          </a>
-          <a href="#operator" class="nav-item" data-section="operator">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
-            </span>
-            <span>Operator</span>
-          </a>
-          <a href="#bolttech" class="nav-item" data-section="bolttech">
-            <span class="nav-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <span>bolttech</span>
-          </a>
-        </div>
-      </nav>
+      <div class="snav__group">
+        <div class="snav__label">FINANCE &amp; PARTNER</div>
+        <a href="#financing" class="snav__item" data-section="financing">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </span>
+          <span class="snav__text">Finance · CnP · Trade in</span>
+        </a>
+        <a href="#operator" class="snav__item" data-section="operator">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+          </span>
+          <span class="snav__text">Operator</span>
+        </a>
+        <a href="#bolttech" class="snav__item" data-section="bolttech">
+          <span class="snav__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="snav__text">bolttech</span>
+        </a>
+      </div>
+    </nav>
 
-      <!-- Bottom Month Progress Card (inspired by TikTok sidebar seat-usage card) -->
-      <div class="sidebar-footer-card">
+    <div class="side__foot">
+      <div class="side__progress">
         <div class="sf-top">
           <span class="sf-title">Periode Berjalan</span>
           <span class="sf-pill" id="sidebarMonthPill">--</span>
@@ -121,319 +120,384 @@
           <div class="sf-progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
         </div>
       </div>
-    </aside>
+    </div>
+  </aside>
 
-    <!-- Main Content Area -->
-    <div class="main-wrapper">
-      <!-- Top Utility Bar -->
-      <header class="topbar">
-        <div class="search-pill">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Cari dashboard, kategori, atau partner..."
-            aria-label="Cari dashboard"
-          />
+  <!-- Main Offset Column (Sorvo .col) -->
+  <div class="col">
+    <!-- Sticky Floating Topbar (Sorvo .top) -->
+    <header class="top">
+      <div class="top__in glass">
+        <div class="top__left">
+          <div class="top__mobile-brand">
+            <img src="favicon.svg" alt="Logo R4" class="profile-logo" />
+            <span class="top__mobile-title">Sales Review R4</span>
+          </div>
+          <div class="crumb" aria-label="Breadcrumb">
+            <span class="crumb__root">Region 4</span>
+            <span class="crumb__sep">›</span>
+            <span class="crumb__curr" id="crumbCurrent">Beranda</span>
+          </div>
         </div>
 
-        <div class="topbar-actions">
-          <button type="button" class="icon-circle-btn" id="jumpTodayBtn" title="Kembali ke tanggal hari ini" aria-label="Kembali ke tanggal hari ini">
+        <div class="top__right">
+          <div class="search-pill">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Cari dashboard..."
+              aria-label="Cari dashboard"
+            />
+          </div>
+
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Ganti tema Gelap / Terang" aria-label="Ganti tema">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="jumpTodayBtn" title="Kembali ke tanggal hari ini" aria-label="Kembali ke tanggal hari ini">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
           </button>
+
           <div class="live-clock-pill" id="liveClockPill" title="Waktu lokal aktif">
             <span class="live-dot"></span>
             <span id="liveClockText">--:--</span>
           </div>
-          <div class="profile-pill">
+
+          <div class="profile-pill" title="Sales Review Hub · Region 4">
             <img src="favicon.svg" alt="Logo R4" class="profile-logo" />
-            <div class="profile-meta">
-              <span class="profile-name">Region 4 Hub</span>
-              <span class="profile-role">Erajaya · Daily</span>
-            </div>
           </div>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- Scrollable Main Canvas -->
-      <main class="main-content" id="home">
-        <!-- Greeting & Primary Action Row -->
-        <section class="hero-row">
-          <div class="hero-copy">
-            <h1 id="greetingTitle">Sales Review Hub · Region 4</h1>
-            <p class="hero-subtitle">Pilih dashboard untuk mulai review harian. Pantau tanggal aktif bulan berjalan di bawah.</p>
+    <!-- Main Scrollable Content (Sorvo .main) -->
+    <main class="main" id="home">
+      <!-- Page Header (Sorvo .phead) -->
+      <section class="phead">
+        <div class="phead__copy">
+          <h1 id="greetingTitle" class="phead__h1">Selamat malam, Tim Region 4</h1>
+          <p class="phead__sub">Pilih dashboard untuk mulai review harian. Pantau tanggal aktif, to-do, dan alarm pengingat di bawah.</p>
+        </div>
+        <div class="phead__actions">
+          <button type="button" class="btn-glass-pill magnetic" id="todayPillBtn">
+            <span class="dot-good"></span>
+            <span id="todayShortLabel">Hari Ini</span>
+          </button>
+          <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-accent-pill magnetic">
+            <span>+ Sales Overall</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4-Column KPI Strip (Sorvo .kpis) -->
+      <section class="kpis" aria-label="Ringkasan Bulan Berjalan">
+        <div class="kpi glass tile-1" data-lift>
+          <div class="kpi__top">
+            <span class="kpi__label">Dashboard Aktif</span>
+            <span class="kpi__tag">Region 4</span>
           </div>
-          <div class="hero-ctas">
-            <button type="button" class="btn-glass-pill" id="todayPillBtn">
-              <span class="dot-emerald"></span>
-              <span id="todayShortLabel">Hari Ini</span>
-            </button>
-            <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-dark-pill">
-              <span>+ Buka Sales Overall</span>
-            </a>
+          <div class="kpi__val num" data-count="6">6</div>
+          <div class="kpi__foot">Utama &amp; Finance Partner</div>
+        </div>
+
+        <div class="kpi glass tile-2" data-lift>
+          <div class="kpi__top">
+            <span class="kpi__label">Sisa Hari Bulan Ini</span>
+            <span class="kpi__tag" id="kpiMonthShort">--</span>
           </div>
-        </section>
+          <div class="kpi__val num" id="daysRemainingVal" data-count="0">--</div>
+          <div class="kpi__foot">Hari tersisa bulan berjalan</div>
+        </div>
 
-        <!-- Top Bento Row: Active Current-Month Calendar + Daily Review Summary -->
-        <section class="bento-top" id="kalender-aktif" aria-label="Kalender Tanggal Aktif Bulan Sekarang">
-          <!-- Frosted Ice-White Calendar Card -->
-          <div class="glass-card calendar-card">
-            <div class="card-header">
-              <div>
-                <div class="card-eyebrow">KALENDER AKTIF BULAN INI</div>
-                <h2 class="card-title" id="calendarMonthTitle">Memuat bulan...</h2>
-              </div>
-              <div class="calendar-controls">
-                <button type="button" class="btn-mini-pill active" id="resetTodayBtn">Hari Ini</button>
-              </div>
-            </div>
-
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
-            </div>
-            <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Tanggal bulan sekarang">
-              <!-- Populated dynamically by app.js -->
-            </div>
+        <div class="kpi glass tile-3" data-lift>
+          <div class="kpi__top">
+            <span class="kpi__label">Progres Bulan</span>
+            <span class="kpi__tag" id="kpiDayTag">Hari --</span>
           </div>
+          <div class="kpi__val num" id="monthPctVal">--%</div>
+          <div class="kpi__foot">Dari total hari bulan ini</div>
+        </div>
 
-          <!-- Frosted Ice-White Active Date & Region Overview Card -->
-          <div class="glass-card summary-card">
-            <div class="card-header">
-              <div>
-                <div class="card-eyebrow">STATUS TANGGAL TERPILIH</div>
-                <h2 class="card-title" id="selectedDateHeading">--</h2>
-              </div>
-              <span class="status-pill-active" id="selectedDateBadge">Aktif</span>
-            </div>
-
-            <div class="date-highlight-box">
-              <div class="date-big-num" id="selectedDayNumber">--</div>
-              <div class="date-big-meta">
-                <div class="date-big-full" id="selectedDateFull">--</div>
-                <div class="date-big-note" id="selectedDateNote">Review harian siap dijalankan untuk seluruh cabang Region 4.</div>
-              </div>
-            </div>
-
-            <div class="region-chips-label">Cakupan Wilayah Region 4</div>
-            <div class="region-chips">
-              <div class="region-chip"><span class="chip-dot c-teal"></span>Bali Nusra</div>
-              <div class="region-chip"><span class="chip-dot c-blue"></span>Jawa Timur</div>
-              <div class="region-chip"><span class="chip-dot c-purple"></span>Kalimantan</div>
-            </div>
-
-            <div class="summary-stats-row">
-              <div class="mini-stat">
-                <span class="mini-stat-val">6</span>
-                <span class="mini-stat-lbl">Dashboard</span>
-              </div>
-              <div class="mini-stat">
-                <span class="mini-stat-val" id="daysRemainingVal">--</span>
-                <span class="mini-stat-lbl">Sisa Hari Bulan Ini</span>
-              </div>
-              <div class="mini-stat">
-                <span class="mini-stat-val" id="monthPctVal">--%</span>
-                <span class="mini-stat-lbl">Progres Bulan</span>
-              </div>
-            </div>
-
-            <!-- To-Do List + Google Calendar + Alarm -->
-            <div class="todo-section" aria-label="To-Do List Tanggal Terpilih">
-              <div class="todo-header">
-                <div class="todo-title-group">
-                  <span class="todo-heading">To-Do &amp; Pengingat</span>
-                  <span class="todo-count-pill" id="todoCountPill">0/0</span>
-                </div>
-                <div class="todo-alarm-controls">
-                  <button type="button" class="btn-alarm-toggle active" id="alarmToggleBtn" aria-pressed="true" title="Aktifkan / matikan pengingat alarm">
-                    <span id="alarmToggleLabel">🔔 Alarm Aktif</span>
-                  </button>
-                  <button type="button" class="btn-mini-pill" id="testAlarmBtn" title="Tes suara alarm sekarang">Tes</button>
-                </div>
-              </div>
-
-              <div class="alarm-banner" id="alarmBanner" hidden>
-                <div class="alarm-banner-text">
-                  <strong>🔔 Pengingat:</strong> <span id="alarmBannerTitle">--</span>
-                </div>
-                <button type="button" class="btn-mini-pill active" id="stopAlarmBtn">Matikan</button>
-              </div>
-
-              <form class="todo-form" id="todoForm">
-                <input
-                  type="text"
-                  id="todoInput"
-                  class="todo-input"
-                  placeholder="Tambah tugas..."
-                  maxlength="90"
-                  required
-                />
-                <input
-                  type="time"
-                  id="todoTimeInput"
-                  class="todo-time-input"
-                  aria-label="Jam alarm (opsional)"
-                  title="Jam alarm & Google Calendar"
-                />
-                <button type="submit" class="btn-dark-pill btn-todo-add">+ Tambah</button>
-              </form>
-
-              <ul class="todo-list" id="todoList">
-                <!-- Populated dynamically by app.js -->
-              </ul>
-            </div>
+        <div class="kpi glass tile-4" data-lift>
+          <div class="kpi__top">
+            <span class="kpi__label">Tugas Tanggal Terpilih</span>
+            <span class="kpi__tag">To-Do</span>
           </div>
-        </section>
+          <div class="kpi__val num" id="kpiTodoVal">0/0</div>
+          <div class="kpi__foot">Sinkron Google Calendar &amp; Alarm</div>
+        </div>
+      </section>
 
-        <!-- Dashboard Section Header + Filter Pills -->
-        <section class="dashboards-section" aria-label="Daftar Dashboard Sales Review">
-          <div class="section-bar">
+      <!-- Top Asymmetric Hero Grid (Sorvo .home__hero: 1.4fr / 1fr) -->
+      <section class="home__hero" id="kalender-aktif" aria-label="Kalender Aktif dan To-Do List">
+        <!-- Left Card: Kalender Aktif Bulan Ini -->
+        <div class="card glass calendar-card" data-reveal>
+          <div class="card-header">
             <div>
-              <h2 class="section-heading">Dashboard Review Harian</h2>
-              <p class="section-sub">Klik kartu untuk membuka laporan di tab baru.</p>
+              <div class="card-eyebrow">KALENDER AKTIF BULAN INI</div>
+              <h2 class="card-title" id="calendarMonthTitle">Memuat bulan...</h2>
             </div>
-            <div class="filter-tabs" role="tablist" aria-label="Filter kategori dashboard">
-              <button type="button" class="filter-tab active" data-filter="all">Semua <span class="tab-count">6</span></button>
-              <button type="button" class="filter-tab" data-filter="utama">Utama <span class="tab-count">3</span></button>
-              <button type="button" class="filter-tab" data-filter="partner">Finance &amp; Partner <span class="tab-count">3</span></button>
+            <button type="button" class="btn-mini-pill active" id="resetTodayBtn">Hari Ini</button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Tanggal bulan sekarang">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="cal-legend">
+            <span><i class="leg-dot leg-today"></i>Hari Ini</span>
+            <span><i class="leg-dot leg-selected"></i>Terpilih</span>
+            <span><i class="leg-dot leg-todo"></i>Ada Tugas</span>
+          </div>
+        </div>
+
+        <!-- Right Card: Status Tanggal Terpilih + To-Do + Google Calendar + Alarm -->
+        <div class="card glass summary-card" id="todo-panel" data-reveal>
+          <div class="card-header">
+            <div>
+              <div class="card-eyebrow">STATUS TANGGAL TERPILIH</div>
+              <h2 class="card-title" id="selectedDateHeading">--</h2>
+            </div>
+            <span class="status-pill-active" id="selectedDateBadge">Aktif</span>
+          </div>
+
+          <div class="date-highlight-box">
+            <div class="date-big-num num" id="selectedDayNumber">--</div>
+            <div class="date-big-meta">
+              <div class="date-big-full" id="selectedDateFull">--</div>
+              <div class="date-big-note" id="selectedDateNote">Review harian siap dijalankan untuk seluruh cabang Region 4.</div>
             </div>
           </div>
 
-          <!-- 6 Frosted Ice-White Glass Dashboard Cards -->
-          <div class="dashboard-grid" id="dashboardGrid">
-            <!-- 1. Sales Overall -->
-            <article class="glass-card dash-card" id="sales-overall" data-category="utama" data-keywords="sales overall omset target kategori">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #1f9d6b; --accent-bg: rgba(31, 157, 107, 0.14);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                </div>
-                <span class="dash-tag">Utama</span>
-              </div>
-              <div class="dash-body">
-                <h3>Sales Overall</h3>
-                <p>Omset vs target semua kategori</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Daily Performance</span>
-                <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- 2. Update Stock -->
-            <article class="glass-card dash-card" id="update-stock" data-category="utama" data-keywords="update stock ibox bali terbaru stok">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #0e8fc7; --accent-bg: rgba(14, 143, 199, 0.14);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                </div>
-                <span class="dash-tag">Utama</span>
-              </div>
-              <div class="dash-body">
-                <h3>Update Stock</h3>
-                <p>Stock iBox Bali terbaru</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Inventory iBox</span>
-                <a href="https://claude.ai/artifact/4yLmur7MN3rL1TP3G16iFx" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- 3. Google Review -->
-            <article class="glass-card dash-card" id="google-review" data-category="utama" data-keywords="google review ulasan rating ibox bali">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #3b6fe0; --accent-bg: rgba(59, 111, 224, 0.14);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </div>
-                <span class="dash-tag">Utama</span>
-              </div>
-              <div class="dash-body">
-                <h3>Google Review</h3>
-                <p>Ulasan &amp; rating iBox Bali</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Customer Experience</span>
-                <a href="https://claude.ai/artifact/4dDMTcF6P2keB3CpxmDCof" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- 4. Finance, Payment Method, CnP, Trade in -->
-            <article class="glass-card dash-card" id="financing" data-category="partner" data-keywords="finance payment method cnp trade in financing daily review">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #f08c2e; --accent-bg: rgba(240, 140, 46, 0.16);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                </div>
-                <span class="dash-tag">Finance</span>
-              </div>
-              <div class="dash-body">
-                <h3>Finance, Payment Method, CnP, Trade in</h3>
-                <p>Sales &amp; Financing Daily Review</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Financing &amp; Payment</span>
-                <a href="https://claude.ai/artifact/8aM3NvyiomFYnna2KXFFrS" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- 5. Operator -->
-            <article class="glass-card dash-card" id="operator" data-category="partner" data-keywords="operator indosat xl telkomsel">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #e0457b; --accent-bg: rgba(224, 69, 123, 0.14);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
-                </div>
-                <span class="dash-tag">Partner</span>
-              </div>
-              <div class="dash-body">
-                <h3>Operator</h3>
-                <p>Indosat · XL · Telkomsel</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Telco Bundling</span>
-                <a href="https://claude.ai/artifact/L22wMth3XdEgb5zfa8WGKA" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- 6. bolttech -->
-            <article class="glass-card dash-card" id="bolttech" data-category="partner" data-keywords="bolttech tecpro attach rate proteksi">
-              <div class="dash-card-top">
-                <div class="dash-icon-box" style="--accent: #7c4ddb; --accent-bg: rgba(124, 77, 219, 0.14);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <span class="dash-tag">Partner</span>
-              </div>
-              <div class="dash-body">
-                <h3>bolttech</h3>
-                <p>TecPro &amp; attach rate</p>
-              </div>
-              <div class="dash-footer">
-                <span class="dash-meta">Device Protection</span>
-                <a href="https://claude.ai/artifact/SzfSTFJqZZBTXpg2JYZ6DB" target="_blank" rel="noopener" class="btn-dark-pill btn-sm">
-                  Buka <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
+          <div class="region-chips">
+            <div class="region-chip"><span class="chip-dot c-teal"></span>Bali Nusra</div>
+            <div class="region-chip"><span class="chip-dot c-blue"></span>Jawa Timur</div>
+            <div class="region-chip"><span class="chip-dot c-purple"></span>Kalimantan</div>
           </div>
 
-          <div class="empty-state glass-card" id="emptyState" hidden>
-            <p>Tidak ada dashboard yang cocok dengan pencarian Anda.</p>
-          </div>
-        </section>
+          <!-- To-Do List + Google Calendar + Alarm -->
+          <div class="todo-section" aria-label="To-Do List Tanggal Terpilih">
+            <div class="todo-header">
+              <div class="todo-title-group">
+                <span class="todo-heading">To-Do &amp; Pengingat</span>
+                <span class="todo-count-pill num" id="todoCountPill">0/0</span>
+              </div>
+              <div class="todo-alarm-controls">
+                <button type="button" class="btn-alarm-toggle active" id="alarmToggleBtn" aria-pressed="true" title="Aktifkan / matikan pengingat alarm">
+                  <span id="alarmToggleLabel">🔔 Alarm Aktif</span>
+                </button>
+                <button type="button" class="btn-mini-pill" id="testAlarmBtn" title="Tes suara alarm sekarang">Tes</button>
+              </div>
+            </div>
 
-        <footer class="main-footer">
-          <span>Erajaya Region 4 · Bali Nusra · Jawa Timur · Kalimantan</span>
-          <span id="footerDateStamp">--</span>
-        </footer>
-      </main>
-    </div>
+            <div class="alarm-banner" id="alarmBanner" hidden>
+              <div class="alarm-banner-text">
+                <strong>🔔 Pengingat:</strong> <span id="alarmBannerTitle">--</span>
+              </div>
+              <button type="button" class="btn-mini-pill active" id="stopAlarmBtn">Matikan</button>
+            </div>
+
+            <form class="todo-form" id="todoForm">
+              <input
+                type="text"
+                id="todoInput"
+                class="todo-input"
+                placeholder="Tambah tugas..."
+                maxlength="90"
+                required
+              />
+              <input
+                type="time"
+                id="todoTimeInput"
+                class="todo-time-input"
+                aria-label="Jam alarm (opsional)"
+                title="Jam alarm & Google Calendar"
+              />
+              <button type="submit" class="btn-accent-pill btn-todo-add">+ Tambah</button>
+            </form>
+
+            <ul class="todo-list" id="todoList">
+              <!-- Populated dynamically by app.js -->
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section class="dashboards-section" id="dashboards-list" aria-label="Daftar Dashboard Sales Review">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">Dashboard Review Harian</h2>
+            <p class="section-sub">Klik kartu untuk membuka laporan di tab baru.</p>
+          </div>
+          <div class="filter-tabs glass" role="tablist" aria-label="Filter kategori dashboard">
+            <button type="button" class="filter-tab active" data-filter="all">Semua <span class="tab-count">6</span></button>
+            <button type="button" class="filter-tab" data-filter="utama">Utama <span class="tab-count">3</span></button>
+            <button type="button" class="filter-tab" data-filter="partner">Finance &amp; Partner <span class="tab-count">3</span></button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid" id="dashboardGrid">
+          <!-- 1. Sales Overall -->
+          <article class="card glass dash-card" id="sales-overall" data-lift data-category="utama" data-keywords="sales overall omset target kategori">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #1f9d6b; --accent-bg: rgba(31, 157, 107, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <span class="dash-tag">Utama</span>
+            </div>
+            <div class="dash-body">
+              <h3>Sales Overall</h3>
+              <p>Omset vs target semua kategori</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Daily Performance</span>
+              <a href="https://claude.ai/artifact/NoKAgXTFsaLQQ6hS5MvasS" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Update Stock -->
+          <article class="card glass dash-card" id="update-stock" data-lift data-category="utama" data-keywords="update stock ibox bali terbaru stok">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #38bdf8; --accent-bg: rgba(56, 189, 248, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <span class="dash-tag">Utama</span>
+            </div>
+            <div class="dash-body">
+              <h3>Update Stock</h3>
+              <p>Stock iBox Bali terbaru</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Inventory iBox</span>
+              <a href="https://claude.ai/artifact/4yLmur7MN3rL1TP3G16iFx" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Google Review -->
+          <article class="card glass dash-card" id="google-review" data-lift data-category="utama" data-keywords="google review ulasan rating ibox bali">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #60a5fa; --accent-bg: rgba(96, 165, 250, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="dash-tag">Utama</span>
+            </div>
+            <div class="dash-body">
+              <h3>Google Review</h3>
+              <p>Ulasan &amp; rating iBox Bali</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Customer Experience</span>
+              <a href="https://claude.ai/artifact/4dDMTcF6P2keB3CpxmDCof" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Finance, Payment Method, CnP, Trade in -->
+          <article class="card glass dash-card" id="financing" data-lift data-category="partner" data-keywords="finance payment method cnp trade in financing daily review">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #ff8c42; --accent-bg: rgba(255, 140, 66, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <span class="dash-tag">Finance</span>
+            </div>
+            <div class="dash-body">
+              <h3>Finance, Payment Method, CnP, Trade in</h3>
+              <p>Sales &amp; Financing Daily Review</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Financing &amp; Payment</span>
+              <a href="https://claude.ai/artifact/8aM3NvyiomFYnna2KXFFrS" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Operator -->
+          <article class="card glass dash-card" id="operator" data-lift data-category="partner" data-keywords="operator indosat xl telkomsel">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #f472b6; --accent-bg: rgba(244, 114, 182, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+              </div>
+              <span class="dash-tag">Partner</span>
+            </div>
+            <div class="dash-body">
+              <h3>Operator</h3>
+              <p>Indosat · XL · Telkomsel</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Telco Bundling</span>
+              <a href="https://claude.ai/artifact/L22wMth3XdEgb5zfa8WGKA" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. bolttech -->
+          <article class="card glass dash-card" id="bolttech" data-lift data-category="partner" data-keywords="bolttech tecpro attach rate proteksi">
+            <div class="dash-card-top">
+              <div class="dash-icon-box" style="--accent: #a78bfa; --accent-bg: rgba(167, 139, 250, 0.16);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="dash-tag">Partner</span>
+            </div>
+            <div class="dash-body">
+              <h3>bolttech</h3>
+              <p>TecPro &amp; attach rate</p>
+            </div>
+            <div class="dash-footer">
+              <span class="dash-meta">Device Protection</span>
+              <a href="https://claude.ai/artifact/SzfSTFJqZZBTXpg2JYZ6DB" target="_blank" rel="noopener" class="btn-accent-pill btn-sm magnetic">
+                Buka <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state card glass" id="emptyState" hidden>
+          <p>Tidak ada dashboard yang cocok dengan pencarian Anda.</p>
+        </div>
+      </section>
+
+      <footer class="main-footer">
+        <span>Erajaya Region 4 · Bali Nusra · Jawa Timur · Kalimantan</span>
+        <span id="footerDateStamp">--</span>
+      </footer>
+    </main>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <!-- Mobile Floating Bottom Tabbar (Sorvo .tabbar, <= 760px) -->
+  <nav class="tabbar glass" aria-label="Navigasi Cepat Mobile">
+    <a href="#home" class="tabbar__item active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#kalender-aktif" class="tabbar__item" data-tab="kalender-aktif">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Kalender</span>
+    </a>
+    <a href="#todo-panel" class="tabbar__item" data-tab="todo-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>To-Do</span>
+    </a>
+    <a href="#dashboards-list" class="tabbar__item" data-tab="dashboards-list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Dashboard</span>
+    </a>
+  </nav>
+
+  <!-- GSAP 3 for Sorvo-style Choreographed Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

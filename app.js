@@ -14,6 +14,9 @@
     month: 'short',
     year: 'numeric',
   });
+  const monthOnlyShortFormatter = new Intl.DateTimeFormat('id-ID', {
+    month: 'short',
+  });
   const fullDateFormatter = new Intl.DateTimeFormat('id-ID', {
     weekday: 'long',
     day: 'numeric',
@@ -25,6 +28,45 @@
     month: 'short',
     year: 'numeric',
   });
+
+  // Theme Toggle (Dark / Light)
+  const THEME_KEY = 'r4_theme_v1';
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeIconSun = document.getElementById('themeIconSun');
+  const themeIconMoon = document.getElementById('themeIconMoon');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeIconSun && themeIconMoon) {
+      themeIconSun.hidden = theme === 'light';
+      themeIconMoon.hidden = theme === 'dark';
+    }
+  }
+
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+  }
+
+  // Sidebar Rail Toggle
+  const RAIL_KEY = 'r4_rail_v1';
+  const railToggleBtn = document.getElementById('railToggleBtn');
+  if (localStorage.getItem(RAIL_KEY) === 'true') {
+    document.documentElement.classList.add('is-rail');
+  }
+  if (railToggleBtn) {
+    railToggleBtn.addEventListener('click', () => {
+      const isRail = document.documentElement.classList.toggle('is-rail');
+      localStorage.setItem(RAIL_KEY, String(isRail));
+    });
+  }
 
   // Greeting based on local hour
   const greetingTitle = document.getElementById('greetingTitle');
@@ -48,7 +90,7 @@
   updateClock();
   setInterval(updateClock, 15000);
 
-  // Month stats & sidebar progress
+  // Month stats & sidebar/KPI progress
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
   const daysRemaining = Math.max(0, daysInMonth - todayDate);
   const monthPct = Math.round((todayDate / daysInMonth) * 100);
@@ -61,6 +103,9 @@
   const calendarMonthTitle = document.getElementById('calendarMonthTitle');
   const daysRemainingVal = document.getElementById('daysRemainingVal');
   const monthPctVal = document.getElementById('monthPctVal');
+  const kpiMonthShort = document.getElementById('kpiMonthShort');
+  const kpiDayTag = document.getElementById('kpiDayTag');
+  const kpiTodoVal = document.getElementById('kpiTodoVal');
   const footerDateStamp = document.getElementById('footerDateStamp');
 
   if (sidebarDayBadge) sidebarDayBadge.textContent = `${todayDate}`;
@@ -71,65 +116,14 @@
   if (sidebarProgressFill) sidebarProgressFill.style.width = `${monthPct}%`;
   if (todayShortLabel) todayShortLabel.textContent = `Hari Ini · ${shortDateFormatter.format(now)}`;
   if (calendarMonthTitle) calendarMonthTitle.textContent = monthFormatter.format(now);
-  if (daysRemainingVal) daysRemainingVal.textContent = `${daysRemaining}`;
-  if (monthPctVal) monthPctVal.textContent = `${monthPct}%`;
-  if (footerDateStamp) footerDateStamp.textContent = `Aktif: ${fullDateFormatter.format(now)}`;
-
-  // Calendar rendering (Monday-first)
-  const calendarGrid = document.getElementById('calendarGrid');
-  const selectedDateHeading = document.getElementById('selectedDateHeading');
-  const selectedDateBadge = document.getElementById('selectedDateBadge');
-  const selectedDayNumber = document.getElementById('selectedDayNumber');
-  const selectedDateFull = document.getElementById('selectedDateFull');
-  const selectedDateNote = document.getElementById('selectedDateNote');
-  const resetTodayBtn = document.getElementById('resetTodayBtn');
-  const jumpTodayBtn = document.getElementById('jumpTodayBtn');
-  const todayPillBtn = document.getElementById('todayPillBtn');
-
-  function updateSelectedDatePanel(day) {
-    const picked = new Date(currentYear, currentMonth, day);
-    const isToday = day === todayDate;
-    const isPast = day < todayDate;
-
-    if (selectedDayNumber) selectedDayNumber.textContent = String(day).padStart(2, '0');
-    if (selectedDateFull) selectedDateFull.textContent = fullDateFormatter.format(picked);
-
-    if (isToday) {
-      if (selectedDateHeading) selectedDateHeading.textContent = 'Tanggal Aktif Hari Ini';
-      if (selectedDateBadge) {
-        selectedDateBadge.textContent = 'Hari Ini · Aktif';
-        selectedDateBadge.style.background = 'rgba(16, 185, 129, 0.18)';
-        selectedDateBadge.style.color = '#065f46';
-      }
-      if (selectedDateNote) {
-        selectedDateNote.textContent = 'Review harian aktif untuk seluruh cabang Region 4.';
-      }
-    } else if (isPast) {
-      if (selectedDateHeading) selectedDateHeading.textContent = `Arsip Tanggal ${day}`;
-      if (selectedDateBadge) {
-        selectedDateBadge.textContent = 'Selesai';
-        selectedDateBadge.style.background = 'rgba(14, 165, 233, 0.16)';
-        selectedDateBadge.style.color = '#075985';
-      }
-      if (selectedDateNote) {
-        selectedDateNote.textContent = `Menampilkan penanda tanggal ${shortDateFormatter.format(picked)} pada bulan berjalan.`;
-      }
-    } else {
-      if (selectedDateHeading) selectedDateHeading.textContent = `Jadwal Tanggal ${day}`;
-      if (selectedDateBadge) {
-        selectedDateBadge.textContent = 'Mendatang';
-        selectedDateBadge.style.background = 'rgba(245, 158, 11, 0.18)';
-        selectedDateBadge.style.color = '#92400e';
-      }
-      if (selectedDateNote) {
-        selectedDateNote.textContent = `Tanggal mendatang pada periode ${monthFormatter.format(now)}.`;
-      }
-    }
-
-    if (resetTodayBtn) {
-      resetTodayBtn.classList.toggle('active', isToday);
-    }
+  if (daysRemainingVal) {
+    daysRemainingVal.textContent = `${daysRemaining}`;
+    daysRemainingVal.setAttribute('data-count', String(daysRemaining));
   }
+  if (monthPctVal) monthPctVal.textContent = `${monthPct}%`;
+  if (kpiMonthShort) kpiMonthShort.textContent = monthOnlyShortFormatter.format(now);
+  if (kpiDayTag) kpiDayTag.textContent = `Hari ${todayDate}/${daysInMonth}`;
+  if (footerDateStamp) footerDateStamp.textContent = `Aktif: ${fullDateFormatter.format(now)}`;
 
   // To-Do List, Google Calendar & Alarm state
   const TODO_STORAGE_KEY = 'r4_todos_v1';
@@ -282,10 +276,10 @@
     const key = getDateKey(currentYear, currentMonth, day);
     const items = todosMap[key] || [];
     const doneCount = items.filter((t) => t.done).length;
+    const ratio = `${doneCount}/${items.length}`;
 
-    if (todoCountPill) {
-      todoCountPill.textContent = `${doneCount}/${items.length}`;
-    }
+    if (todoCountPill) todoCountPill.textContent = ratio;
+    if (kpiTodoVal) kpiTodoVal.textContent = ratio;
 
     todoListEl.innerHTML = '';
 
@@ -417,11 +411,66 @@
   }
   setInterval(checkScheduledAlarms, 5000);
 
+  // Calendar rendering (Monday-first)
+  const calendarGrid = document.getElementById('calendarGrid');
+  const selectedDateHeading = document.getElementById('selectedDateHeading');
+  const selectedDateBadge = document.getElementById('selectedDateBadge');
+  const selectedDayNumber = document.getElementById('selectedDayNumber');
+  const selectedDateFull = document.getElementById('selectedDateFull');
+  const selectedDateNote = document.getElementById('selectedDateNote');
+  const resetTodayBtn = document.getElementById('resetTodayBtn');
+  const jumpTodayBtn = document.getElementById('jumpTodayBtn');
+  const todayPillBtn = document.getElementById('todayPillBtn');
+
+  function updateSelectedDatePanel(day) {
+    const picked = new Date(currentYear, currentMonth, day);
+    const isToday = day === todayDate;
+    const isPast = day < todayDate;
+
+    if (selectedDayNumber) selectedDayNumber.textContent = String(day).padStart(2, '0');
+    if (selectedDateFull) selectedDateFull.textContent = fullDateFormatter.format(picked);
+
+    if (isToday) {
+      if (selectedDateHeading) selectedDateHeading.textContent = 'Tanggal Aktif Hari Ini';
+      if (selectedDateBadge) {
+        selectedDateBadge.textContent = 'Hari Ini · Aktif';
+        selectedDateBadge.style.background = 'rgba(116, 220, 168, 0.16)';
+        selectedDateBadge.style.color = 'var(--good)';
+      }
+      if (selectedDateNote) {
+        selectedDateNote.textContent = 'Review harian aktif untuk seluruh cabang Region 4.';
+      }
+    } else if (isPast) {
+      if (selectedDateHeading) selectedDateHeading.textContent = `Arsip Tanggal ${day}`;
+      if (selectedDateBadge) {
+        selectedDateBadge.textContent = 'Selesai';
+        selectedDateBadge.style.background = 'rgba(140, 199, 255, 0.16)';
+        selectedDateBadge.style.color = 'var(--info)';
+      }
+      if (selectedDateNote) {
+        selectedDateNote.textContent = `Menampilkan penanda tanggal ${shortDateFormatter.format(picked)} pada bulan berjalan.`;
+      }
+    } else {
+      if (selectedDateHeading) selectedDateHeading.textContent = `Jadwal Tanggal ${day}`;
+      if (selectedDateBadge) {
+        selectedDateBadge.textContent = 'Mendatang';
+        selectedDateBadge.style.background = 'rgba(242, 194, 107, 0.16)';
+        selectedDateBadge.style.color = 'var(--warn)';
+      }
+      if (selectedDateNote) {
+        selectedDateNote.textContent = `Tanggal mendatang pada periode ${monthFormatter.format(now)}.`;
+      }
+    }
+
+    if (resetTodayBtn) {
+      resetTodayBtn.classList.toggle('active', isToday);
+    }
+  }
+
   function renderCalendar() {
     if (!calendarGrid) return;
     calendarGrid.innerHTML = '';
 
-    // 0 = Sun..6 = Sat -> convert to Monday-first (0 = Mon..6 = Sun)
     const firstDayJs = new Date(currentYear, currentMonth, 1).getDay();
     const leadingBlanks = (firstDayJs + 6) % 7;
 
@@ -534,12 +583,142 @@
     });
   }
 
-  // Sidebar active highlight on click
-  const navItems = document.querySelectorAll('.nav-item');
+  // Sidebar & Mobile Tabbar active highlight + breadcrumb sync
+  const navItems = document.querySelectorAll('.snav__item');
+  const tabItems = document.querySelectorAll('.tabbar__item');
+  const crumbCurrent = document.getElementById('crumbCurrent');
+
   navItems.forEach((item) => {
     item.addEventListener('click', () => {
       navItems.forEach((n) => n.classList.remove('active'));
       item.classList.add('active');
+      const label = item.querySelector('.snav__text')?.textContent?.trim();
+      if (crumbCurrent && label) crumbCurrent.textContent = label;
     });
   });
+
+  tabItems.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabItems.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Sorvo-style Choreographed GSAP Motion System
+  function initSorvoMotion() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof window.gsap === 'undefined') return;
+
+    const gsap = window.gsap;
+
+    // 1. Character-split H1 entrance (Sorvo `ao`)
+    if (greetingTitle) {
+      const raw = greetingTitle.textContent || '';
+      greetingTitle.textContent = '';
+      const frag = document.createDocumentFragment();
+      Array.from(raw).forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'ch';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        frag.appendChild(span);
+      });
+      greetingTitle.appendChild(frag);
+
+      gsap.from(greetingTitle.querySelectorAll('.ch'), {
+        yPercent: 115,
+        rotation: 6,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power4.out',
+        stagger: 0.02,
+        clearProps: 'transform,opacity',
+      });
+    }
+
+    // 2. KPI tilt-clip entrance (Sorvo `uo`) + count-up
+    const kpiCards = document.querySelectorAll('.kpi');
+    if (kpiCards.length) {
+      gsap.from(kpiCards, {
+        y: 34,
+        scale: 0.95,
+        opacity: 0,
+        rotation: (i) => (i % 2 === 0 ? -2.2 : 2.2),
+        duration: 0.85,
+        ease: 'back.out(1.4)',
+        stagger: 0.07,
+        clearProps: 'transform,opacity',
+      });
+
+      document.querySelectorAll('.kpi__val[data-count]').forEach((el) => {
+        const target = Number(el.getAttribute('data-count') || '0');
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: target,
+          duration: 1.1,
+          ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = String(Math.round(counter.val));
+          },
+        });
+      });
+    }
+
+    // 3. Iris clip-path card reveal (Sorvo `so`)
+    const revealCards = document.querySelectorAll('[data-reveal]');
+    if (revealCards.length) {
+      gsap.from(revealCards, {
+        y: 26,
+        scale: 0.975,
+        opacity: 0,
+        clipPath: 'inset(10% 4% 10% 4% round 22px)',
+        duration: 0.9,
+        ease: 'expo.out',
+        stagger: 0.08,
+        clearProps: 'transform,opacity,clipPath',
+      });
+    }
+
+    // 4. Staggered dashboard cards entrance
+    if (dashCards.length) {
+      gsap.from(dashCards, {
+        y: 22,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        stagger: 0.06,
+        delay: 0.16,
+        clearProps: 'transform,opacity',
+      });
+    }
+
+    // 5. Hover lift (`[data-lift]`)
+    document.querySelectorAll('[data-lift]').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        gsap.to(el, { y: -4, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+      });
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, { y: 0, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
+      });
+    });
+
+    // 6. Magnetic pointer attraction (`.magnetic`)
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+        xTo(dx);
+        yTo(dy);
+      });
+      btn.addEventListener('mouseleave', () => {
+        xTo(0);
+        yTo(0);
+      });
+    });
+  }
+
+  initSorvoMotion();
 })();
