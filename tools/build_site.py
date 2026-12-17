@@ -30,12 +30,6 @@ for src, dst in MAP.items():
             j = json.load(open(p))
             if isinstance(j, dict) and 'meta' in j: j['meta'] = []
             json.dump(j, open(q, 'w'), ensure_ascii=False, separators=(',', ':'))
-        elif src == 'google' and f == 'newreviews.csv':
-            r = list(csv.reader(open(p, newline='', encoding='utf-8')))
-            i = r[0].index('reviewer')
-            for row in r[1:]:
-                if len(row) > i: row[i] = ''
-            with open(q, 'w', newline='', encoding='utf-8') as fh: csv.writer(fh, lineterminator='\n').writerows(r)
         else:
             shutil.copy(p, q)
     title = cfg['title'].replace('&', '&amp;').replace('<', '&lt;')
