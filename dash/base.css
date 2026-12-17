@@ -56,3 +56,11 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .dl-bv .bv-brand-bali{width:auto!important;max-width:100%}
 .dl-bv .bv-brand-bali>svg.bv-bali{width:120px!important;height:120px!important;flex:none}
 .dl-fx .fx-sidefoot:empty,.dl-bv .bv-sidefoot:empty{display:none!important}
+
+/* Frozen table columns: keep them opaque so scrolled cells never show through */
+.ra #leaderboard tbody td:nth-child(-n+3),.ra #stores tbody td:nth-child(-n+2){background:#141720!important}
+.ra #leaderboard tbody tr.r4 td:nth-child(-n+3),.ra #stores tbody tr.r4 td:nth-child(-n+2){background:linear-gradient(rgba(140,199,255,.2),rgba(140,199,255,.2)),#141720!important}
+.ra #leaderboard tbody tr:hover td:nth-child(-n+3),.ra #stores tbody tr:hover td:nth-child(-n+2){background:linear-gradient(rgba(255,255,255,.035),rgba(255,255,255,.035)),#141720!important}
+.ra #leaderboard tbody tr.r4:hover td:nth-child(-n+3),.ra #stores tbody tr.r4:hover td:nth-child(-n+2){background:linear-gradient(rgba(140,199,255,.24),rgba(140,199,255,.24)),#141720!important}
+.ra #leaderboard thead th:nth-child(-n+3),.ra #stores thead th:nth-child(-n+2){z-index:4!important;background:#1b1e2a!important}
+.ra #leaderboard tbody td:nth-child(-n+3),.ra #stores tbody td:nth-child(-n+2){z-index:2!important}
