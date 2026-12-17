@@ -11,6 +11,7 @@
   var ONDATA = [];
   var PARAMS = {}, DEFAULTS = {};
   var ROOT = null, BOOTED = false, GEN = 0, CALC_STACK = [];
+  var FAILED = [];
   var ELSTATE = new WeakMap(); // el -> {gen, made, mounted, width}
 
   function isRows(v) { return Array.isArray(v); }
@@ -39,10 +40,17 @@
     var ids = Object.keys(sets);
     return Promise.all(ids.map(function (id) {
       var s = sets[id];
-      return fetch(base + s.file, { cache: 'no-cache' }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + s.file);
-        return r.text();
-      }).then(function (t) {
+      var url = base + s.file + '?v=' + encodeURIComponent(s.updated || '');
+      var get = function (n) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + s.file);
+          return r.text();
+        }).catch(function (e) {
+          if (n <= 0) throw e;
+          return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return get(n - 1); });
+        });
+      };
+      return get(3).then(function (t) {
         var data, meta = null;
         if (s.format === 'csv' || s.format === 'tsv') data = parseCSV(t);
         else if (s.format === 'json') {
@@ -55,6 +63,7 @@
         DATA[id] = { status: 'ok', data: data, columns: colsOf(data), meta: meta, message: null };
       }).catch(function (e) {
         console.error(e);
+        FAILED.push(s.file + ' (' + String(e.message || e) + ')');
         DATA[id] = { status: 'error', data: [], columns: [], meta: null, message: String(e.message || e) };
       });
     }));
@@ -173,6 +182,7 @@
       return { status: d.status, data: d.data, columns: d.columns, message: d.message, refreshing: false, truncated: false, meta: d.meta };
     },
     calc: function (id, o) {
+      (window.__CALC_IDS = window.__CALC_IDS || []).push(id);
       CALCS[id] = { inputs: o.inputs || [], fn: o.fn, title: o.title, description: o.description, valid: false, status: 'loading', value: null };
     },
     loader: function () {},
@@ -264,6 +274,11 @@
       return runScripts(ROOT, base);
     }).then(function () {
       if (status) status.remove();
+      if (FAILED.length) {
+        var b = document.createElement('div'); b.className = 'dash-warn';
+        b.textContent = 'Sebagian data gagal dimuat: ' + FAILED.join(', ') + '. Coba muat ulang halaman.';
+        document.body.insertBefore(b, ROOT);
+      }
       BOOTED = true;
       drawAll();
       lastRootW = ROOT.clientWidth;
