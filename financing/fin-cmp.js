@@ -278,7 +278,7 @@
     let last = '';
     for (const r of rows) {
       if (secSel && r.sec !== secSel) continue;
-      if (r.sec !== last) { last = r.sec; const g = el('tr', 'grp'); const td = el('td', null, r.sec); td.colSpan = 8; g.append(td); frag.push(g); }
+      if (r.sec !== last) { last = r.sec; const g = el('tr', 'grp'); const td = el('td'); td.append(el('span', 'fx-grp-l', r.sec)); td.colSpan = 8; g.append(td); frag.push(g); }
       const tr = el('tr');
       const c0 = el('td', 'l'); if (r.fk) { const dot = el('i', 'fx-dot'); dot.style.background = window.FCOL.FC[r.fk]; c0.append(dot); } c0.append(document.createTextNode(r.label)); tr.append(c0);
       const ca = el('td', 'v-a', fmtV(r.fmt, r.a)), cb = el('td', 'v-b', fmtV(r.fmt, r.b));
