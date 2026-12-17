@@ -484,7 +484,7 @@
 
     /* Komparasi 2 TSH */
     const cm = rows('cmp'), cmd = rows('cmpday');
-    if (cm && cm.length && cm[0].B && X.cmpScore && X.cmpTop) {
+    if (cm && cm.length && cm[0].A && cm[0].B && X.cmpScore && X.cmpTop) {
       const r0 = cm[0], sc = X.cmpScore(cm), fv = (r, v) => (F[r.fmt] || F.int)(v);
       const { up, dn } = X.cmpTop(cm, 4);
       const SECS = ['Ringkasan', 'Review harian', 'Financing', 'Mingguan', 'Payment method', 'Bule vs lokal', 'CNP · SOB%', 'Trade-in'];

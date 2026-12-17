@@ -2,19 +2,11 @@
 (function () {
   const X = window.FX;
   const n = (v) => +v || 0;
-  const pickAB = (names, tsums, tg) => {
+  // default kosong: TSH A dan TSH B harus dipilih dua-duanya
+  const pickAB = (names) => {
     const p = dash.params();
-    const dA = p.tsh && p.tsh !== 'all' ? p.tsh : X.DEF_TSH;
-    let A = p.cmpA && names.includes(p.cmpA) ? p.cmpA : names.includes(dA) ? dA : names[0];
-    let B = p.cmpB && names.includes(p.cmpB) && p.cmpB !== A ? p.cmpB : null;
-    if (!B) {
-      // default lawan: TSH dengan sales MTD terbesar di grup (AM) yang sama, selain A
-      const g = tg.get(A) && tg.get(A).grp;
-      const pool = names.filter((t) => t !== A && (!g || (tg.get(t) && tg.get(t).grp === g)));
-      const all = pool.length ? pool : names.filter((t) => t !== A);
-      all.sort((a, b) => (tsums.get(b) || 0) - (tsums.get(a) || 0));
-      B = all[0] || null;
-    }
+    const A = p.cmpA && names.includes(p.cmpA) ? p.cmpA : null;
+    const B = p.cmpB && names.includes(p.cmpB) && p.cmpB !== A ? p.cmpB : null;
     return { A, B };
   };
   X.cmpPick = pickAB;
@@ -154,7 +146,7 @@
       const names = [...all.keys()].sort((a, b) => a.localeCompare(b));
       const tg = new Map([...all.values()].map((o) => [o.tsh, o]));
       const { A, B } = pickAB(names, new Map([...all.values()].map((o) => [o.tsh, o.sales])), tg);
-      const a = all.get(A), b = B ? all.get(B) : null;
+      const a = A && B ? all.get(A) : null, b = A && B ? all.get(B) : null;
       const lab = (s) => s.replace('{w1}', P.w1_lab).replace('{w2}', P.w2);
       return M.map(([sec, key, label, fmt, better, fk], i) => {
         const vals = [...all.values()].map((o) => o[key]).filter((v) => v != null && isFinite(v));
@@ -182,7 +174,8 @@
       const names = [...all.keys()].sort((a, b) => a.localeCompare(b));
       const tg = new Map([...all.values()].map((o) => [o.tsh, o]));
       const { A, B } = pickAB(names, new Map([...all.values()].map((o) => [o.tsh, o.sales])), tg);
-      const a = all.get(A), b = B ? all.get(B) : null; const out = [];
+      if (!A || !B) return [];
+      const a = all.get(A), b = all.get(B); const out = [];
       for (let d = P.mStart; d <= P.cut; d = X.add(d, 1)) {
         const x = a._day.get(d) || { s: 0, f: 0 }, y = (b && b._day.get(d)) || { s: 0, f: 0 };
         out.push({ date: d, A, B, sa: x.s, sb: y.s, fa: x.f, fb: y.f, ara: X.div(x.f, x.s), arb: X.div(y.f, y.s), is_cut: d === P.cut });
@@ -210,21 +203,21 @@
     if (d.status !== 'ok' || !d.data.length) return;
     const r = d.data[0]; const side = sel.dataset.side; const names = r.names || [];
     const cur = side === 'a' ? r.A : r.B; const other = side === 'a' ? r.B : r.A;
-    sel.replaceChildren(...names.filter((t) => t !== other).map((t) => new Option(t, t)));
+    sel.replaceChildren(new Option('Pilih TSH', ''), ...names.filter((t) => t !== other).map((t) => new Option(t, t)));
     sel.value = cur || '';
-    sel.onchange = () => dash.setParams(side === 'a' ? { cmpA: sel.value, cmpB: r.B === sel.value ? null : r.B } : { cmpB: sel.value, cmpA: r.A });
+    sel.onchange = () => { const v = sel.value || null; dash.setParams(side === 'a' ? { cmpA: v, cmpB: r.B === v ? null : r.B } : { cmpB: v, cmpA: r.A }); };
   });
   dash.draw('cmpswap', (btn) => {
     const d = dash.data('cmp');
     btn.textContent = '⇄ Tukar';
     if (d.status !== 'ok' || !d.data.length) { btn.disabled = true; return; }
-    const r = d.data[0]; btn.disabled = !r.B;
+    const r = d.data[0]; btn.disabled = !r.A || !r.B;
     btn.onclick = () => dash.setParams({ cmpA: r.B, cmpB: r.A });
   });
   dash.draw('cmpname', (e) => {
     const d = dash.data('cmp');
     if (d.status !== 'ok' || !d.data.length) { e.textContent = '—'; return; }
-    e.textContent = e.dataset.side === 'a' ? d.data[0].A : (d.data[0].B || '—');
+    e.textContent = (e.dataset.side === 'a' ? d.data[0].A : d.data[0].B) || '—';
   });
 
   const SEC_ORDER = ['Ringkasan', 'Review harian', 'Financing', 'Mingguan', 'Payment method', 'Bule vs lokal', 'CNP · SOB%', 'Trade-in'];
@@ -239,12 +232,17 @@
     const g = (r) => Math.abs(r.rank_a - r.rank_b);
     return { up: core.filter((r) => r.win === 'A').sort((x, y) => g(y) - g(x)).slice(0, k), dn: core.filter((r) => r.win === 'B').sort((x, y) => g(y) - g(x)).slice(0, k) };
   };
+  // grafik harian & tabel metrik baru muncul setelah TSH A dan B dipilih
+  const cmpShow = (on) => { for (const id of ['cmp-harian', 'cmp-detail']) { const x = document.getElementById(id); if (x) x.style.display = on ? '' : 'none'; } };
   dash.draw('cmpscore', (box) => {
     const d = dash.data('cmp');
     if (d.status === 'loading') return;
     box.classList.remove('dash-skeleton');
-    if (d.status !== 'ok' || !d.data.length) { box.replaceChildren(el('div', 'fx-empty', 'Belum ada data.')); return; }
-    const rows = d.data; const r0 = rows[0]; const s = X.cmpScore(rows);
+    if (d.status !== 'ok' || !d.data.length) { cmpShow(false); box.replaceChildren(el('div', 'fx-empty', 'Belum ada data.')); return; }
+    const rows = d.data; const r0 = rows[0];
+    cmpShow(!!(r0.A && r0.B));
+    if (!r0.A || !r0.B) { box.replaceChildren(el('div', 'fx-empty fx-cmp-ask', 'Pilih TSH A dan TSH B untuk membandingkan.')); return; }
+    const s = X.cmpScore(rows);
     const tot = s.A + s.B + s.seri || 1;
     const head = el('div', 'fx-vs-head');
     const side = (nm, lab, v, c, cls) => { const x = el('div', 'fx-vs-side ' + cls); x.style.setProperty('--c', c); x.append(el('span', 'nm', nm), el('small', null, lab !== nm ? lab : ''), el('b', null, String(v)), el('em', null, 'metrik unggul')); return x; };
@@ -274,7 +272,7 @@
   dash.draw('cmptable', (tb) => {
     const d = dash.data('cmp');
     if (d.status === 'loading') return;
-    if (d.status !== 'ok' || !d.data.length) { tb.replaceChildren(); return; }
+    if (d.status !== 'ok' || !d.data.length || !d.data[0].A || !d.data[0].B) { tb.replaceChildren(); return; }
     const rows = d.data; const r0 = rows[0]; const frag = [];
     const secSel = (window.FSORT.cmp && window.FSORT.cmp.sec) || '';
     let last = '';
