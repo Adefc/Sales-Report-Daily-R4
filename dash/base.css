@@ -21,3 +21,38 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .dash-skeleton{position:relative}
 @media print{.dash-back{display:none}}
 .dash-warn{margin:12px 16px 0;padding:10px 14px;border-radius:10px;background:rgba(255,151,140,.14);border:1px solid rgba(255,151,140,.5);color:#ffd3ce;font:14px/1.4 system-ui,sans-serif}
+
+/* Bottom section bar (replaces the side menu) */
+.dl-on body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.dl-on .dash-back:not(.dash-bnav-back){display:none}
+.dash-bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(13,17,23,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.dash-bnav-track{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center;max-width:1400px;margin:0 auto}
+.dash-bnav-track::-webkit-scrollbar{display:none}
+.dash-bnav-i,.dash-bnav-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e6e9ef;font:600 13.5px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.dash-bnav-i svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dash-bnav-i i{font-style:normal}
+.dash-bnav-i.on{background:linear-gradient(135deg,#ff8c42,#ffa264);color:#1b120c;border-color:transparent;box-shadow:0 6px 18px rgba(255,140,66,.35)}
+.dash-bnav-back{position:sticky;left:0;z-index:1;background:#1b2130;color:#adb5c2;margin-right:2px;box-shadow:6px 0 10px rgba(13,17,23,.9)}
+.dash-bnav-back.dash-back{bottom:auto}
+@media print{.dash-bnav{display:none!important}.dl-on body{padding-bottom:0}}
+
+/* Pages: one column, side menu becomes a header with the logo */
+.dl-ra .ra-shell,.dl-fx .fx-shell,.dl-bv .bv-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+.dl-ra .ra-side,.dl-fx .fx-side,.dl-bv .bv-side{position:relative!important;top:auto!important;width:auto!important;min-height:0!important;max-height:none!important;height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 16px!important;margin-bottom:var(--cds-gap-lg,16px);overflow:visible!important}
+.dl-ra .ra-nav,.dl-fx .fx-nav,.dl-bv .bv-nav{display:none!important}
+.dl-gx .gx{grid-template-columns:minmax(0,1fr)!important}
+.dl-gx .gx>*{grid-column:1!important}
+.dl-gx .gx>.sb{grid-row:auto!important;position:relative!important;top:auto!important;max-height:none!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px 16px!important;padding:12px 16px!important}
+.dl-gx .gx>.sb .sb-i,.dl-gx .gx>.sb .sb-line{display:none!important}
+.dl-gx .gx>.sb .sb-logo{width:180px;flex:none}
+.dl-fx .fx-brand,.dl-bv .bv-brand{display:flex!important}
+.dl-fx .fx-sidefoot,.dl-bv .bv-sidefoot{display:block!important}
+.dl-gx .gx>.sb .sb-logo{display:flex!important}
+.dl-gx .gx>.sb .sb-title,.dl-gx .gx>.sb .sb-sub{display:block!important;margin-top:0;text-align:left}
+.dl-gx .gx>.sb{position:relative!important}
+.dl-fx .fx-brand,.dl-bv .bv-brand{flex-direction:row!important;align-items:center;gap:14px;text-align:left;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+.dl-fx .fx-logoimg,.dl-bv .bv-logoimg{width:170px!important;max-width:45vw;flex:none;margin:0!important}
+.dl-fx .fx-logoimg img,.dl-bv .bv-logoimg svg,.dl-bv .bv-logoimg img{width:100%!important;height:auto!important}
+.dl-bv .bv-brand-bali{width:auto!important;max-width:100%}
+.dl-bv .bv-brand-bali>svg.bv-bali{width:120px!important;height:120px!important;flex:none}
+.dl-fx .fx-sidefoot:empty,.dl-bv .bv-sidefoot:empty{display:none!important}

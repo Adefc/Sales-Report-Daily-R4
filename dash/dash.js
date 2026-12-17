@@ -280,6 +280,7 @@
         document.body.insertBefore(b, ROOT);
       }
       BOOTED = true;
+      try { window.DashBottomNav && window.DashBottomNav(ROOT); } catch (e) { console.error('bottom nav', e); }
       drawAll();
       lastRootW = ROOT.clientWidth;
       new MutationObserver(function (recs) {
@@ -302,5 +303,74 @@
       console.error(e);
       if (status) status.textContent = 'Gagal memuat dashboard: ' + (e.message || e);
     });
+  };
+})();
+
+/* Bottom section bar: replaces each page's side menu with a horizontal bar fixed at the bottom. */
+(function () {
+  var LAYOUTS = [
+    { side: '.ra-side', nav: '.ra-nav', item: '.ra-navi', cls: 'dl-ra' },
+    { side: '.fx-side', nav: '.fx-nav', item: '.fx-nav a', cls: 'dl-fx' },
+    { side: '.bv-side', nav: '.bv-nav', item: '.bv-nav a', cls: 'dl-bv' },
+    { side: '#sidemenu', nav: null, item: '#sidemenu .sb-i', cls: 'dl-gx' }
+  ];
+  function targetOf(it) {
+    var id = it.getAttribute('data-go') || it.getAttribute('data-nav') || (it.getAttribute('href') || '').replace(/^#/, '');
+    return id ? document.getElementById(id) : null;
+  }
+  window.DashBottomNav = function (root) {
+    var L = null;
+    for (var i = 0; i < LAYOUTS.length; i++) if (root.querySelector(LAYOUTS[i].side)) { L = LAYOUTS[i]; break; }
+    if (!L) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll(L.item));
+    if (!items.length) return;
+    document.documentElement.classList.add('dl-on', L.cls);
+    var bar = document.createElement('nav');
+    bar.className = 'dash-bnav'; bar.setAttribute('aria-label', 'Bagian dashboard');
+    var track = document.createElement('div'); track.className = 'dash-bnav-track'; bar.appendChild(track);
+    var back = document.querySelector('.dash-back');
+    if (back) { back.classList.add('dash-bnav-back'); track.appendChild(back); }
+    var clones = items.map(function (it) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'dash-bnav-i';
+      Array.prototype.forEach.call(it.childNodes, function (n) { c.appendChild(n.cloneNode(true)); });
+      c.addEventListener('click', function () {
+        it.click();
+        var t = targetOf(it);
+        if (t) setTimeout(function () { var r = t.getBoundingClientRect(); if (Math.abs(r.top) > 40 && !it.href) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+        setActive(clones.indexOf(c), true); hold = 1; clearTimeout(holdT); holdT = setTimeout(function () { hold = 2; }, 1200);
+      });
+      track.appendChild(c);
+      return c;
+    });
+    root.appendChild(bar);
+    var cur = -1, hold = 0, holdT = 0;
+    function setActive(i, force) {
+      if (i === cur && !force) return;
+      cur = i;
+      clones.forEach(function (c, k) { c.classList.toggle('on', k === i); if (k === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+      var c = clones[i]; if (!c) return;
+      var left = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+    function spy() {
+      var line = Math.min(window.innerHeight * 0.3, 200), best = 0;
+      items.forEach(function (it, k) {
+        var t = targetOf(it); if (!t || !t.getClientRects().length) return;
+        if (t.getBoundingClientRect().top <= line) best = k;
+      });
+      var se = document.scrollingElement || document.documentElement;
+      if (se.scrollTop + window.innerHeight >= se.scrollHeight - 4) {
+        for (var k = items.length - 1; k >= 0; k--) { var t = targetOf(items[k]); if (t && t.getClientRects().length) { best = Math.max(best, k); break; } }
+      }
+      setActive(best);
+    }
+    var raf = 0;
+    window.addEventListener('scroll', function () {
+      if (hold === 1) { clearTimeout(holdT); holdT = setTimeout(function () { hold = 2; }, 250); return; }
+      if (hold === 2) hold = 0;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
+    window.addEventListener('resize', function () { var c = cur; cur = -1; setActive(c < 0 ? 0 : c); });
+    spy(); if (cur < 0) setActive(0);
   };
 })();
