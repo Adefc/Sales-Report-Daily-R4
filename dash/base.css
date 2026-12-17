@@ -1,0 +1,22 @@
+/* Base tokens for the dashboard pages (dark theme). */
+:root{color-scheme:dark;
+  --font-anthropic-sans:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-anthropic-serif:"Instrument Serif",Georgia,serif;
+  --color-bg:#0d1117;--color-bg-subtle:#121722;--color-panel:#161a24;--color-fg:#f4f0ee;--color-fg-muted:#adb5c2;
+  --color-border:rgba(255,255,255,.12);--color-border-line:rgba(255,255,255,.12);
+  --color-ok:#5fe0b8;--color-warn:#f2c26b;--color-bad:#ff8a80;
+  --cds-gap-sm:6px;--cds-gap-md:12px;--cds-gap-lg:18px;--cds-gap-xl:28px;--cds-pad-md:12px;--cds-pad-lg:18px;
+  --cds-radius:12px;--cds-border:rgba(255,255,255,.12);--cds-font-weight-medium:600;
+  --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:18px;
+  --cds-text-secondary:#adb5c2;--cds-chart-grid:rgba(255,255,255,.08);--cds-chart-axis:rgba(255,255,255,.35);
+  --cds-chart-reference:rgba(255,255,255,.55);--cds-surface-popover:#1d2230;--cds-shadow-popover:0 10px 30px rgba(0,0,0,.45);
+  --cds-ease-out:cubic-bezier(.2,.8,.2,1)}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:14px}
+#dash-root{--dash-gutter:16px;padding:var(--dash-gutter);min-height:100vh;box-sizing:border-box}
+#dash-loading{padding:48px 16px;text-align:center;color:var(--color-fg-muted);font:14px var(--font-anthropic-sans)}
+.dash-back{position:fixed;left:12px;bottom:12px;z-index:50;background:rgba(22,26,36,.88);color:#f4f0ee;border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:8px 14px;font:600 13px var(--font-anthropic-sans);text-decoration:none;backdrop-filter:blur(8px)}
+.dash-back:hover{background:rgba(40,46,62,.95)}
+.dash-select{appearance:auto;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);max-width:100%}
+.dash-skeleton{position:relative}
+@media print{.dash-back{display:none}}
