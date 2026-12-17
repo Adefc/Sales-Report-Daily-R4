@@ -6,7 +6,7 @@
    "file": "cust.csv",
    "format": "csv",
    "title": "Tipe customer per site per hari",
-   "updated": "2026-12-17T12:10:00+08:00"
+   "updated": "2026-12-18T08:05:00+08:00"
   },
   "sites": {
    "file": "sites.csv",
@@ -18,13 +18,13 @@
    "file": "ti.csv",
    "format": "csv",
    "title": "Trade-in per site per hari",
-   "updated": "2026-12-17T12:10:00+08:00"
+   "updated": "2026-12-18T08:05:00+08:00"
   },
   "tidev": {
    "file": "tidev.csv",
    "format": "csv",
    "title": "HP baru yang dibeli dengan trade-in",
-   "updated": "2026-12-17T12:10:00+08:00"
+   "updated": "2026-12-18T08:05:00+08:00"
   },
   "titarget": {
    "file": "titarget.csv",
@@ -36,7 +36,7 @@
    "file": "trx.csv",
    "format": "csv",
    "title": "Penjualan per site per hari",
-   "updated": "2026-12-17T12:10:00+08:00"
+   "updated": "2026-12-18T08:05:00+08:00"
   }
  }
 }
