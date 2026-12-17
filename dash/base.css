@@ -65,3 +65,32 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ra #leaderboard thead th,.ra #stores thead th{z-index:3!important}
 .ra #leaderboard thead th:nth-child(-n+3),.ra #stores thead th:nth-child(-n+2){z-index:4!important;background:#1b1e2a!important}
 .ra #leaderboard tbody td:nth-child(-n+3),.ra #stores tbody td:nth-child(-n+2){z-index:2!important}
+
+/* ===== Header beku di atas (Racing Apple, Financing, Google Review) ===== */
+.dash-hdr-ph{display:none;flex:0 0 auto;max-width:100%}
+.dash-hdr.dash-hdr-fix{position:fixed!important;top:6px!important;z-index:45!important;margin:0!important;transform:none!important;opacity:1!important;animation:none!important;
+  background-color:#141824!important;box-shadow:0 12px 28px rgba(0,0,0,.5)!important;max-height:calc(100vh - 80px);overflow:auto;scrollbar-width:none}
+.dash-hdr.dash-hdr-fix::-webkit-scrollbar{display:none}
+.dash-hdr.dash-hdr-fix::before,.dash-hdr.dash-hdr-fix::after{pointer-events:none}
+.ra-top.dash-hdr-fix{background-color:#161925!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.gx > header#head.dash-hdr-fix #takeaway{display:none!important}
+html.dl-hdr [id]{scroll-margin-top:calc(var(--dash-hhf,0px) + 14px)!important}
+html.dl-hdr table.dash-vs thead th{top:var(--dash-hh,0px)!important}
+html.dl-hdr table.dash-vs thead tr.g + tr th{top:calc(var(--dash-hh,0px) + 31px)!important}
+/* ringkas di HP: satu baris kontrol yang bisa digeser */
+.dash-hdr-cmp{padding:8px 10px!important;min-height:0!important;gap:6px!important;border-radius:14px!important}
+.ra-top.dash-hdr-cmp .ra-crumb{display:none!important}
+.ra-top.dash-hdr-cmp .ra-topr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;width:100%;gap:6px!important}
+.ra-top.dash-hdr-cmp .ra-topr>*{flex:0 0 auto!important;width:auto!important}
+.fx-top.dash-hdr-cmp p{display:none!important}
+.fx-top.dash-hdr-cmp h1{font-size:13px!important;line-height:1.2!important;margin:0!important}
+.fx-top.dash-hdr-cmp .fx-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}
+.fx-top.dash-hdr-cmp .fx-pills>*{flex:0 0 auto!important;width:auto!important}
+.gx > header#head.dash-hdr-cmp p.sub{display:none!important}
+.gx > header#head.dash-hdr-cmp h1{font-size:13px!important;line-height:1.2!important;margin:0!important}
+.gx > header#head.dash-hdr-cmp .top{gap:6px!important;flex-direction:column;align-items:stretch}
+.gx > header#head.dash-hdr-cmp .ctl{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important;width:100%}
+.gx > header#head.dash-hdr-cmp .ctl>*{flex:0 0 auto!important;width:auto!important}
+.gx > header#head.dash-hdr-cmp .ctl label{display:none!important}
+.ra-topr::-webkit-scrollbar,.fx-pills::-webkit-scrollbar,.gx .ctl::-webkit-scrollbar{display:none}
+@media print{.dash-hdr-ph{display:none!important}.dash-hdr.dash-hdr-fix{position:static!important;box-shadow:none!important}}

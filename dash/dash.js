@@ -281,6 +281,7 @@
       }
       BOOTED = true;
       try { window.DashBottomNav && window.DashBottomNav(ROOT); } catch (e) { console.error('bottom nav', e); }
+      try { window.DashFreezeHeader && window.DashFreezeHeader(ROOT); } catch (e) { console.error('freeze header', e); }
       drawAll();
       lastRootW = ROOT.clientWidth;
       new MutationObserver(function (recs) {
@@ -354,7 +355,8 @@
       track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
     }
     function spy() {
-      var line = Math.min(window.innerHeight * 0.3, 200), best = 0;
+      var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dash-hhf')) || 0;
+      var line = Math.max(Math.min(window.innerHeight * 0.3, 200), hh + 40), best = 0;
       items.forEach(function (it, k) {
         var t = targetOf(it); if (!t || !t.getClientRects().length) return;
         if (t.getBoundingClientRect().top <= line) best = k;
@@ -372,5 +374,74 @@
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
     window.addEventListener('resize', function () { var c = cur; cur = -1; setActive(c < 0 ? 0 : c); });
     spy(); if (cur < 0) setActive(0);
+  };
+})();
+
+/* Frozen top header: after the page header scrolls off, it stays fixed at the top (compact on phones). */
+(function () {
+  var HEADS = [
+    { sel: '.ra-top', cls: 'dl-ra' },
+    { sel: '.fx-top', cls: 'dl-fx' },
+    { sel: '.gx > header#head', cls: 'dl-gx' }
+  ];
+  window.DashFreezeHeader = function (root) {
+    var H = null, hd = null;
+    for (var i = 0; i < HEADS.length; i++) { hd = root.querySelector(HEADS[i].sel); if (hd) { H = HEADS[i]; break; } }
+    if (!hd) return;
+    var de = document.documentElement;
+    de.classList.add('dl-hdr');
+    hd.classList.add('dash-hdr');
+    var ph = document.createElement('div'); ph.className = 'dash-hdr-ph'; ph.setAttribute('aria-hidden', 'true');
+    hd.parentNode.insertBefore(ph, hd);
+    var stuck = false, fullH = 0, fixH = 0, GAP = 6;
+    function narrow() { return window.innerWidth < 720; }
+    function measureFix() {
+      var was = stuck; if (!was) hd.classList.add('dash-hdr-fix');
+      hd.classList.toggle('dash-hdr-cmp', narrow());
+      fixH = hd.offsetHeight;
+      if (!was) hd.classList.remove('dash-hdr-fix', 'dash-hdr-cmp');
+      de.style.setProperty('--dash-hhf', (fixH + GAP) + 'px');
+    }
+    function place() {
+      var r = ph.getBoundingClientRect();
+      hd.style.left = r.left + 'px'; hd.style.width = r.width + 'px';
+    }
+    function markTables() {
+      Array.prototype.forEach.call(root.querySelectorAll('table'), function (t) {
+        var th = t.querySelector('thead th'); if (!th || getComputedStyle(th).position !== 'sticky') return;
+        var vp = true;
+        for (var p = t.parentElement; p && p !== document.body; p = p.parentElement) {
+          var o = getComputedStyle(p).overflowY; if (o === 'auto' || o === 'scroll') { vp = false; break; }
+        }
+        t.classList.toggle('dash-vs', vp);
+      });
+    }
+    function setStuck(on) {
+      if (on === stuck) return;
+      if (on) {
+        var hr = hd.getBoundingClientRect(); fullH = hd.offsetHeight; ph.style.height = fullH + 'px'; ph.style.width = hr.width + 'px'; ph.style.display = 'block';
+        hd.classList.add('dash-hdr-fix'); hd.classList.toggle('dash-hdr-cmp', narrow()); place();
+        fixH = hd.offsetHeight;
+        de.style.setProperty('--dash-hh', (fixH + GAP) + 'px');
+        de.style.setProperty('--dash-hhf', (fixH + GAP) + 'px');
+      } else {
+        hd.classList.remove('dash-hdr-fix', 'dash-hdr-cmp'); hd.style.left = ''; hd.style.width = '';
+        ph.style.display = ''; ph.style.height = ''; ph.style.width = '';
+        de.style.setProperty('--dash-hh', '0px');
+      }
+      stuck = on;
+    }
+    function check() {
+      if (window.matchMedia && window.matchMedia('print').matches) return;
+      var ref = stuck ? ph : hd;
+      var top = ref.getBoundingClientRect().top;
+      setStuck(top < GAP - 1 && top + (stuck ? fullH : hd.offsetHeight) > -1e6);
+    }
+    var raf = 0;
+    function req() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); }); }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', function () { setStuck(false); measureFix(); markTables(); req(); });
+    window.addEventListener('beforeprint', function () { setStuck(false); });
+    measureFix(); markTables(); setTimeout(markTables, 1500); check();
   };
 })();
