@@ -99,7 +99,7 @@
 .bv-tbl td{padding:9px 10px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
 .bv-tbl tr:last-child td{border-bottom:0}
 .bv-tbl tr.tot td{font-weight:var(--cds-font-weight-medium);background:color-mix(in srgb,var(--color-fg) 5%,transparent);border-top:1px solid var(--color-border-line)}
-.bv-tbl th.sortable{cursor:pointer;user-select:none}.bv-tbl th.sorted{color:var(--color-fg)}
+.bv-tbl th.sortable{cursor:pointer;user-select:none}.bv-tbl th.sorted{color:var(--color-fg)}.bv-tbl th.sortable:not(.sorted)::after{content:" ↕";opacity:.4;font-weight:400}.bv-tbl th.sortable:hover{color:var(--color-fg)}
 .bv-store{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:block}
 .bv-tag{font-size:11px;color:var(--color-fg-muted)}
 .bv-cb{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
@@ -255,6 +255,14 @@
 .op-pdfmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:280px;background:var(--color-panel,#fff);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:12px;box-shadow:0 14px 34px rgba(20,35,75,.28);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
 .op-pdfmenu[hidden]{display:none}
 .op-idlec{margin:14px 0}
+.op-pvbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}.op-pvbar .op-iopf{margin:0}
+.op-pvt td,.op-pvt th{white-space:nowrap}
+.op-pvt tr.op-pvtot td{font-weight:700;border-top:2px solid var(--color-border-line);background:var(--sv-sec2,transparent)}
+.op-pvt td.op-z{background:color-mix(in srgb,#e0457b 15%,transparent);color:var(--color-bad)}
+.op-pvt td.op-pvhl{background:color-mix(in srgb,#f5b800 14%,transparent)}
+.op-pvt .op-wk{border-left:2px solid #f08c2e}
+.op-pvt th.op-wkh{text-align:center;color:#d9741c;font-weight:700}
+.op-pvd td small{opacity:.75;font-size:11px}.op-pvd td.op-pvsum{font-weight:600}
 .op-iopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
 .op-iopf>span{font-size:12px;font-weight:600;color:var(--color-fg-muted,#6b7385);margin-right:2px}
 .op-iop{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--color-border-line);font-size:12.5px;font-weight:600;background:var(--sv-sec2,var(--color-panel));color:var(--color-fg)}
@@ -483,6 +491,7 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <a href="#provider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v8"/></svg>Provider × TSH</a>
       <a href="#channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v6H4z"/><path d="M4 14h7v6H4z"/><path d="M15 14h5v6h-5z"/></svg>Per Channel</a>
       <a href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Per Store</a>
+      <a href="#provstore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Provider per Store</a>
       <a href="#ero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><path d="M14 15c3.5-.5 7 1 7 5"/></svg>Produktivitas ERO</a>
       <a href="#insentif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.5 0-2.7-.6-3.1-1.7"/><path d="M12 6v2M12 16v2"/></svg>Insentif ERO</a>
       <a href="#sorotan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg>Sorotan</a>
@@ -644,6 +653,24 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
     <div class="bv-scroll" style="max-height:620px" data-draw="stores" data-source="stores" data-fetchpriority="low"></div>
     </div>
 
+    <div class="bv-sec" id="provstore"><h2>Analisis provider per store</h2><p>Pilih TSH dan provider. Threshold Indosat &amp; XL 80%, Telkomsel 70%. Gap = kekurangan ke threshold (angka dalam kurung hijau = sudah lewat). Butuh/hari = sisa yang perlu dijual per hari sampai akhir bulan. Klik judul kolom untuk mengurutkan.</p></div>
+    <div class="op-pvbar">
+      <label class="bv-pill sel">TSH <select data-draw="pvtsh" aria-label="TSH untuk analisis provider" data-source="tsh"></select></label>
+      <div class="op-iopf" role="group" aria-label="Provider analisis per store"><span>Provider</span><button type="button" class="op-iop op-pvb" data-pvop="SEMUA" aria-pressed="false">Semua</button><button type="button" class="op-iop op-pvb tsel" data-pvop="Telkomsel" aria-pressed="false">Telkomsel</button><button type="button" class="op-iop op-pvb isat" data-pvop="Indosat" aria-pressed="false">Indosat</button><button type="button" class="op-iop op-pvb xl" data-pvop="XL Axiata" aria-pressed="true">XL</button></div>
+    </div>
+    <h3 class="op-sub">Tenor 6 · 12 · 24 bulan per provider<small data-draw="pvtensub">—</small></h3>
+    <div style="overflow:auto" data-draw="pvten" data-source="storesku"></div>
+    <h3 class="op-sub">Pencapaian provider per store<small data-draw="pvsub">—</small></h3>
+    <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
+    <div class="bv-scroll" style="max-height:620px" data-draw="pvstores" data-source="stores storesku info"></div>
+    </div>
+    <h3 class="op-sub">Review harian per store<small data-draw="pvdsub">—</small></h3>
+    <div class="op-fw" id="fw-pvd" data-title="Review harian per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pvd" aria-label="Tampilkan review harian per store layar penuh"></button></div>
+    <div class="bv-scroll" style="max-height:620px" data-draw="pvdaily" data-source="storedaily stores"></div>
+    </div>
+    <h3 class="op-sub">Ranking SKU terjual<small>unit dan value per SKU, ikut filter TSH &amp; provider di atas</small></h3>
+    <div class="bv-scroll" style="max-height:520px" data-draw="pvsku" data-source="storesku"></div>
+
     <div class="bv-sec" id="ero"><h2>Produktivitas &amp; kontribusi ERO</h2><p>ERO = Sales Name di Master, per store. Ikut filter territory, operator dan TSH. AR = unit operator ÷ unit handphone/iPhone (tanpa tablet) yang dijual ERO tersebut; % dari store = kontribusi revenue ERO terhadap store-nya. Insentif ERO = insentif per unit sesuai skema provider × unit terjual.</p></div>
     <div class="bv-erok">
       <div class="bv-card"><h3>ERO bertransaksi</h3><b data-draw="erokpi" data-k="ero">—</b></div>
@@ -691,3 +718,4 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
 <script src="op-app.js"></script>
 <script src="op-pdf.js"></script>
 <script src="op-cmp.js"></script>
+<script src="op-prov.js"></script>

@@ -353,7 +353,9 @@
     let d = storeBase(); if (!d) return null; const st = OP.st;
     if (st.status) d = d.filter((x) => OP.stat(x.est_pct) === st.status);
     if (st.q) d = d.filter((x) => (x.store + ' ' + x.code + ' ' + x.tsh + ' ' + x.bu).toLowerCase().includes(st.q));
-    return d.slice().sort((a, b) => { const x = a[st.sort], y = b[st.sort]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * st.dir; });
+    const pk = typeof st.sort === 'string' && st.sort.startsWith('p:') ? st.sort.slice(2) : null, px = pk ? provIdx() : null;
+    const gv = (r) => { if (!pk) return r[st.sort]; const x = px.get(r.code + '|' + pk); return x && x.target ? x.ach : null; };
+    return d.slice().sort((a, b) => { const x = gv(a), y = gv(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * st.dir; });
   }
   dash.draw('storecount', (el) => { const d = filtered(), all = storeBase(); el.textContent = d ? `${d.length} dari ${all.length} store` : '—'; });
   dash.draw('stores', (el) => {
@@ -363,9 +365,13 @@
     const t = OP.el('table', 'bv-tbl'); t.setAttribute('data-source', 'stores'); t.setAttribute('data-row-key', 'code,operator');
     const cols = [['Store', 'store', ''], ['TSH', 'tsh', 'l opt'], ['Target', 'target', 'opt'], ['MTD', 'mtd', ''], ['% Ach', 'ach', ''], ['% Est', 'est_pct', ''], ['Butuh/hari', 'need_daily', 'opt'], ['WoW', 'wow', 'opt'], [momLabel(), 'mom', ''], ['AR', 'ar', ''], ['Unit', 'qty', 'opt'], ...(semua ? [['Mix I · X · T', null, 'opt']] : []), ['No-sale', 'nosale_days', 'opt']];
     const hr = t.createTHead().insertRow(); const px = semua ? provIdx() : null;
+    if (!semua && typeof st.sort === 'string' && st.sort.startsWith('p:')) { st.sort = 'est_pct'; st.dir = -1; }
+    const sortTh = (th, f) => { th.tabIndex = 0; th.setAttribute('role', 'button');
+      const go = () => { if (st.sort === f) st.dir = -st.dir; else { st.sort = f; st.dir = ['store', 'tsh'].includes(f) ? 1 : -1; } dash.draw('stores'); dash.draw('storecount'); };
+      th.addEventListener('click', go); th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); };
     cols.forEach(([l, f, c]) => { const th = OP.el('th', ((f ? 'sortable ' : '') + c + (st.sort === f ? ' sorted' : '')).trim() || null, l + (st.sort === f ? (st.dir < 0 ? ' ↓' : ' ↑') : '')); if (f) { th.setAttribute('data-field', f);
-      th.addEventListener('click', () => { if (st.sort === f) st.dir = -st.dir; else { st.sort = f; st.dir = ['store', 'tsh'].includes(f) ? 1 : -1; } dash.draw('stores'); }); } hr.append(th);
-      if (semua && f === 'est_pct') OPS3.forEach((o) => hr.append(provTh(o))); });
+      sortTh(th, f); } hr.append(th);
+      if (semua && f === 'est_pct') OPS3.forEach((o) => { const pf = 'p:' + o, ph = provTh(o); ph.classList.add('sortable'); if (st.sort === pf) { ph.classList.add('sorted'); ph.append(st.dir < 0 ? ' ↓' : ' ↑'); } ph.title += ' · klik untuk urutkan % ach'; sortTh(ph, pf); hr.append(ph); }); });
     const tb = t.createTBody();
     for (const r of d) {
       const tr = tb.insertRow(); tr.setAttribute('data-key', r.code + ',' + r.operator);
