@@ -178,7 +178,7 @@
     try { const r = await render(btn); if (!r || !r.parts.length) throw new Error('kosong');
       cap.parts = r.parts; cap.total = r.total; cap.name = r.name;
       try { cap.files = r.parts.map((p) => new File([p.blob], p.name, { type: 'image/png' })); } catch (e) { cap.files = []; }
-      dash.draw('gxcapview'); dash.draw('gxcapinfo'); const can = acts(true); msg(can.share || can.copy || can.save ? 'ready' : 'hold'); }
+      dash.draw('gxcapview'); const can = acts(true); msg(can.share || can.copy || can.save ? 'ready' : 'hold'); dash.draw('gxcapinfo'); }
     catch (e) { console.error(e); msg('err'); }
     finally { busy = false; btn.removeAttribute('aria-busy'); }
   }, true);
