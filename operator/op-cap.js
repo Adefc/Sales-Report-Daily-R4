@@ -48,6 +48,13 @@
     return rows;
   }
 
+  // simpan kolom pertama (store), N kolom sebelum kolom terakhir (hari terakhir) dan kolom terakhir (Total)
+  function lastCols(rows, N) {
+    const n = Math.max(...rows.map((r) => r.cells.reduce((a, c) => a + c.span, 0))); if (n - 2 <= N) return false;
+    const keep = (j) => j === 0 || j === n - 1 || j >= n - 1 - N;
+    rows.forEach((r) => { let k = 0; r.cells = r.cells.filter((c) => { let cnt = 0; for (let j = k; j < k + c.span; j++) if (keep(j)) cnt++; k += c.span; c.span = cnt; return cnt > 0; }); });
+    return true;
+  }
   function layout(rows) {
     const n = Math.max(...rows.map((r) => r.cells.reduce((a, c) => a + c.span, 0)));
     const cw = new Array(n).fill(0);
@@ -62,16 +69,18 @@
   async function render(btn) {
     const ids = (btn.getAttribute('data-cap') || '').split(/\s+/).filter(Boolean);
     const titles = (btn.getAttribute('data-captitles') || '').split('|'), subs = (btn.getAttribute('data-capsubs') || '').split('|');
+    const lasts = (btn.getAttribute('data-caplast') || '').split('|').map((x) => parseInt(x, 10) || 0);
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* font default */ }
     const info = OP.rows ? (OP.rows('info') || [])[0] : null;
     const defSub = info ? 'data s/d ' + (OP.dshort ? OP.dshort(info.cutoff) : info.cutoff) + ' · sisa ' + info.days_left + ' hari' : '';
     const headOf = (t, box) => { for (let el = t.parentElement; el && el !== box.parentElement; el = el.parentElement) { const h = el.querySelector(':scope > .hd b, :scope > h2, :scope > h3'); if (h) return (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent).trim(); } return ''; };
     const secs = []; ids.forEach((id, k) => { const w = document.getElementById(id); if (!w) return;
       const tabs = Array.from(w.querySelectorAll('table')).filter((t) => t.offsetParent !== null || t.getClientRects().length);
-      tabs.forEach((t, j) => { const rows = readTable(t); if (!rows.length) return; const cw = layout(rows);
+      tabs.forEach((t, j) => { const rows = readTable(t); if (!rows.length) return; const cut = lasts[k] ? lastCols(rows, lasts[k]) : false; const cw = layout(rows);
         const se = subs[k] ? document.querySelector('[data-draw="' + subs[k] + '"]') : null;
         const ttl = titles[k] || (tabs.length > 1 ? headOf(t, w) : '');
-        const sub = se ? se.textContent.trim() : (ids.length > 1 && !j ? defSub : '');
+        let sub = se ? se.textContent.trim() : (ids.length > 1 && !j ? defSub : '');
+        if (cut) sub = lasts[k] + ' hari terakhir · Total = semua hari bulan ini (MTD)' + (sub ? ' · ' + sub : '');
         secs.push({ t, rows, cw, tw: cw.reduce((a, b) => a + b, 0), th: rows.reduce((a, r) => a + r.h, 0), title: ttl, sub }); }); });
     if (!secs.length) return null;
     const t0 = secs[0].t; const root = t0.closest('.bv') || document.body; const rcs = getComputedStyle(root);
