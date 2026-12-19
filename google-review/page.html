@@ -332,6 +332,29 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   .gx #daily,.gx #ar7,.gx #highlights,.gx #detail{break-before:page}
   .gx .printnote{display:block}
 }
+/* Capture HD: tombol di tiap tabel + jendela hasil */
+.gx .gcb{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:var(--color-fg);background:color-mix(in srgb,var(--o1) 16%,transparent);border:1px solid var(--o1);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.gx .gcb::before{content:'';width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.gx .gcb:hover{background:color-mix(in srgb,var(--o1) 28%,transparent)}
+.gx .gcb[aria-busy="true"]{opacity:.6;cursor:progress}
+.gx .gcb + .fsb{margin-left:0}
+.gx .tuBox h3{display:flex;align-items:center;gap:8px}
+.gx .gx-capwrap{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:14px;z-index:120;background:rgba(5,8,14,.62);display:flex;align-items:center;justify-content:center;color:var(--color-fg)}
+.gx .gx-capwrap[hidden]{display:none}
+.gx .gx-capwrap::backdrop{background:transparent}
+.gx .gx-capcard{width:100%;max-width:620px;max-height:100%;overflow:auto;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gx .gx-caphd{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px}
+.gx .gx-capx{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--color-border-line)}
+.gx .gx-capimg{min-height:60px;display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:center;color:var(--color-fg-muted);background:var(--color-bg);border-radius:10px;overflow:auto;max-height:55vh;padding:4px}
+.gx .gx-capimg img{display:block;width:100%;height:auto;border-radius:6px}
+.gx .gx-capn{font-size:11.5px;color:var(--color-fg-muted);text-align:center;margin-bottom:4px}
+.gx .gx-capmsg{margin:0;font-size:12.5px;color:var(--color-fg-muted)}.gx .gx-capmsg.bad{color:var(--color-bad)}
+.gx .gx-capacts{display:flex;flex-wrap:wrap;gap:8px}
+.gx .gx-capb{all:unset;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--color-border-line);font-weight:600;font-size:13px;background:color-mix(in srgb,var(--color-fg) 6%,var(--color-panel));color:var(--color-fg);text-align:center;flex:1 1 140px}
+.gx .gx-capb.main{background:var(--o1);border-color:var(--o1);color:#220e02}
+.gx .gx-capb[hidden]{display:none}
+@media (max-width:640px){.gx .gcb{font-size:10.5px;padding:3px 9px;gap:4px}.gx .gcb::before{width:11px;height:11px}}
+@media print{.gx .gcb,.gx .gx-capwrap{display:none !important}}
 </style>
 <div class="gx">
   <nav class="sb" id="sidemenu" aria-label="Menu dashboard">
@@ -387,19 +410,19 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="weekly">
-    <h2>Progress area Bali per minggu · bintang<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Progress area Bali per minggu · bintang<button type="button" class="gcb" data-cap="tw-wk" aria-label="Capture HD tabel progress per minggu untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="lead" id="wk-take">Rating area Bali bergerak dari <b data-draw="wkFrom" data-source="weekly" data-field="ratingEnd" data-row="0">—</b> di akhir <b data-draw="wkFromW">—</b> ke <b data-draw="wkTo" data-source="weekly" data-field="ratingEnd">—</b> per <b data-draw="wkToW">—</b> (<b data-draw="wkDelta">—</b>). Minggu ini: <b data-draw="wkNow" data-source="weekly" data-field="reviews">—</b> ulasan baru, rata-rata <b data-draw="wkNowStar" data-source="weekly" data-field="avgStar">—</b>, ulasan buruk <b data-draw="wkNowBad" data-source="weekly" data-field="badPct">—</b>.</p>
     <p class="note">% buruk = porsi ulasan ★1–3. Rata ★ = rata-rata bintang ulasan baru minggu itu. Rating = rating gabungan 11 store di akhir minggu (dihitung mundur dari rating hari ini). Minggu Senin–Minggu. AR% = ulasan ÷ transaksi POS minggu itu. Growth/hari = perubahan ulasan per hari dibanding minggu sebelumnya (minggu berjalan dibagi jumlah hari yang sudah ada datanya, jadi adil walau belum 7 hari). Data ulasan sebelum W46 belum lengkap, jadi growth W41–W46 kurang bisa dipercaya.</p>
     <div class="legend"><span><i style="background:var(--b1)"></i>Ulasan ★4–5</span><span><i style="background:var(--r1)"></i>Ulasan ★1–3</span><span><i style="background:var(--g1);border-radius:50%"></i>Rating area akhir minggu (sumbu kanan)</span></div>
     <div class="chart" data-draw="wkChart" data-source="weekly" style="min-height:280px"></div>
-    <div class="tw" style="margin-top:10px">
+    <div class="tw" id="tw-wk" style="margin-top:10px">
       <table data-source="weekly" data-row-key="week">
         <thead><tr><th data-field="week">Minggu</th><th data-field="reviews">Ulasan</th><th data-field="s5">★5</th><th data-field="s4">★4</th><th data-field="s3">★3</th><th data-field="s2">★2</th><th data-field="s1">★1</th><th data-field="badPct">% buruk</th><th data-field="avgStar">Rata ★</th><th data-field="trx">Trx</th><th data-field="ar">AR%</th><th data-field="perDay">Ulasan/hari</th><th data-field="growth">Growth/hari</th><th data-field="ratingEnd">Rating</th><th data-field="dRating">Δ</th></tr></thead>
         <tbody data-draw="wkT"></tbody>
       </table>
     </div>
-    <h2 style="margin-top:16px;font-size:13.5px">Rating akhir minggu per store</h2>
-    <div class="tw" data-draw="wkStoreT" data-source="weeklyStore"></div>
+    <h2 style="margin-top:16px;font-size:13.5px">Rating akhir minggu per store<button type="button" class="gcb" data-cap="tw-wkst" aria-label="Capture HD tabel rating akhir minggu per store untuk dibagikan ke WhatsApp">Capture HD</button></h2>
+    <div class="tw" id="tw-wkst" data-draw="wkStoreT" data-source="weeklyStore"></div>
   </section>
 
   <section class="glass" id="daily">
@@ -409,9 +432,9 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="scorecard">
-    <h2>Rating Google saat ini<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Rating Google saat ini<button type="button" class="gcb" data-cap="tw-now" aria-label="Capture HD tabel rating Google saat ini untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">Urut dari Kritis (rating &lt; 4,2) → Waspada (4,2–4,4) → Aman (≥ 4,5); dalam status yang sama, rating terendah di atas. Baris terakhir = total area Bali.</p>
-    <div class="tw">
+    <div class="tw" id="tw-now">
       <table data-source="storeNow" data-row-key="store">
         <thead><tr><th data-field="store">Store</th><th data-field="status" style="text-align:center">Status</th><th data-field="rating">Rating</th><th data-field="pct1">% ★1</th><th data-field="need5">Butuh ★5 untuk +0,1</th><th data-field="reviews">Total ulasan</th><th data-field="dReviews">Δ vs update lalu</th><th data-field="pct5">% ★5</th></tr></thead>
         <tbody data-draw="nowT"></tbody>
@@ -420,9 +443,9 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="dod">
-    <h2>Perbandingan harian (DoD)<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Perbandingan harian (DoD)<button type="button" class="gcb" data-cap="tw-dod" data-capf="sp" aria-label="Capture HD tabel perbandingan harian untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">Δ = selisih dibanding hari sebelumnya. Hari terbaru di atas.</p>
-    <div class="tw" style="max-height:420px;overflow-y:auto">
+    <div class="tw" id="tw-dod" style="max-height:420px;overflow-y:auto">
       <table data-source="dailyTotal" data-row-key="date">
         <thead><tr><th data-field="date">Tanggal</th><th data-field="reviews">Ulasan baru</th><th data-field="dReviews">Δ ulasan</th><th data-field="good">★4–5</th><th data-field="bad">★1–3</th><th data-field="trx">Transaksi</th><th data-field="dTrx">Δ transaksi</th><th data-field="ar">AR%</th><th data-field="dAr">Δ AR% (poin)</th></tr></thead>
         <tbody data-draw="dodT"></tbody>
@@ -431,9 +454,9 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="okt-nov">
-    <h2><span data-draw="cmpTitle" data-source="storeCompare">—</span><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2><span data-draw="cmpTitle" data-source="storeCompare">—</span><button type="button" class="gcb" data-cap="tw-cmp" aria-label="Capture HD tabel bulan berjalan vs bulan lalu untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">Selalu bulan berjalan dibanding bulan lalu, dan bergeser otomatis saat ganti bulan. Bulan berjalan dihitung sampai <b data-draw="cmpUpto" data-source="storeCompare">—</b> (tanggal transaksi POS terakhir); ulasan dihitung sampai tanggal yang sama. % Improve Ulasan = perubahan rata-rata ulasan baru per hari bulan berjalan vs bulan lalu (adil walau jumlah hari berbeda); "baru" = bulan lalu belum ada ulasan. Baris terakhir = total area Bali (11 store).</p>
-    <div class="tw">
+    <div class="tw" id="tw-cmp">
       <table data-source="storeCompare" data-row-key="store">
         <thead><tr><th data-field="store">Store</th><th data-field="revPrev">Ulasan <span data-draw="cmpP">—</span></th><th data-field="revCur">Ulasan <span data-draw="cmpC">—</span></th><th data-field="revImp">% Improve Ulasan</th><th data-field="trxPrev">Trx <span data-draw="cmpP">—</span></th><th data-field="trxCur">Trx <span data-draw="cmpC">—</span></th><th data-field="arPrev">AR% <span data-draw="cmpP">—</span></th><th data-field="arCur">AR% <span data-draw="cmpC">—</span></th><th data-field="dAr">Δ AR%</th><th data-field="badCur">Buruk <span data-draw="cmpC">—</span></th><th data-field="rating">Rating saat ini</th></tr></thead>
         <tbody data-draw="cmpT"></tbody>
@@ -442,22 +465,22 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="ar7">
-    <h2>AR% harian 7 hari terakhir per store<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>AR% harian 7 hari terakhir per store<button type="button" class="gcb" data-cap="tw-ar7" aria-label="Capture HD tabel AR% 7 hari terakhir untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">AR% = ulasan baru ÷ transaksi × 100 per hari. Angka kecil = ulasan / transaksi. Hijau ≥ 10%, kuning 5–10%, merah &lt; 5%. 7 hari terakhir yang punya data transaksi.</p>
-    <div class="tw" style="max-height:520px;overflow-y:auto" data-draw="ar7T" data-source="ar7"></div>
+    <div class="tw" id="tw-ar7" style="max-height:520px;overflow-y:auto" data-draw="ar7T" data-source="ar7"></div>
   </section>
 
   <section class="glass" id="heat">
-    <h2>Peta AR% harian per store<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Peta AR% harian per store<button type="button" class="gcb" data-cap="tw-heat" data-capf="p" aria-label="Capture HD tabel peta AR% harian untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">Semakin oranye semakin tinggi AR%; abu = tidak ada ulasan hari itu. Arahkan kursor untuk detail.</p>
-    <div class="tw hmw" data-draw="heatT" data-source="daily"></div>
+    <div class="tw hmw" id="tw-heat" data-draw="heatT" data-source="daily"></div>
   </section>
 
   <section class="glass" id="coverage">
-    <h2>Coverage store &amp; PIC · Region 4 Bali<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Coverage store &amp; PIC · Region 4 Bali<button type="button" class="gcb" data-cap="tw-cov" data-capf="p" aria-label="Capture HD tabel coverage store untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note" data-draw="covHier" data-source="coverage2">—</p>
     <p class="note">Sumber: file UPDATE STO ALL REGION (sheet Region 4). AR% dan ulasan mengikuti periode di atas; rating dari snapshot Google Maps terbaru.</p>
-    <div class="tw">
+    <div class="tw" id="tw-cov">
       <table data-source="coverage2" data-row-key="store">
         <thead><tr><th data-field="store">Store</th><th data-field="site" style="text-align:left">Kode</th><th data-field="sl" style="text-align:left">SL / JSL</th><th data-field="status" style="text-align:center">Status</th><th data-field="rating">Rating</th><th data-field="reviews">Ulasan</th><th data-field="trx">Transaksi</th><th data-field="ar">AR%</th></tr></thead>
         <tbody data-draw="covT"></tbody>
@@ -477,10 +500,10 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   </section>
 
   <section class="glass" id="detail">
-    <h2>Detail semua ulasan Google · iBox Bali<button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
+    <h2>Detail semua ulasan Google · iBox Bali<button type="button" class="gcb" data-cap="tw-det" data-capf="sp" aria-label="Capture HD tabel detail ulasan untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="fsb" data-fs aria-pressed="false" aria-label="Layar penuh"></button></h2>
     <p class="note">Semua ulasan baru sejak 1 Okt 2026 untuk store dan periode terpilih, paling baru di atas. Isi ulasan tersimpan untuk ulasan ★1–3 dan ulasan 3 hari terakhir; ulasan ★4–5 lama hanya tanggal dan bintang.</p>
     <p class="printnote note">Dicetak dari dashboard Google Review Analysis iBox Bali. Data ulasan sampai <span data-draw="detTo" data-source="newreviews" data-field="date">—</span>.</p>
-    <div class="tw" style="max-height:520px;overflow-y:auto">
+    <div class="tw" id="tw-det" style="max-height:520px;overflow-y:auto">
       <table class="det">
         <thead><tr><th>Store</th><th style="text-align:left">Tanggal</th><th>Bintang</th><th style="text-align:left">Nama</th><th style="text-align:left">Isi ulasan</th></tr></thead>
         <tbody data-draw="detT" data-source="newreviews"></tbody>
@@ -491,6 +514,24 @@ body{background:radial-gradient(60% 50% at 88% 6%,rgba(255,140,66,.16),transpare
   <details id="notes"><summary>Definisi & sumber</summary>
     <p>AR% = jumlah ulasan Google baru ÷ jumlah transaksi × 100. Transaksi = nomor POS unik per store per hari dari export POS. Ulasan baru diambil dari Google Maps (urutan Terbaru) dengan tanggal posting. Rating saat ini dari snapshot harian Google Maps. Discovery Mall memakai listing toko retail, bukan listing servis AASP. Mulai 4 Des 2026 jumlah transaksi diambil dari file offline.xlsx; coverage (SL/JSL per store) dari file UPDATE STO ALL REGION, sheet Region 4.</p>
   </details>
+  <div class="gx-capwrap" id="gx-cap" popover="manual" hidden role="dialog" aria-label="Capture HD">
+    <div class="gx-capcard">
+      <div class="gx-caphd"><b>Capture HD</b><button type="button" class="gx-capx" data-capact="close" aria-label="Tutup">✕</button></div>
+      <div class="gx-capimg" data-draw="gxcapview">—</div>
+      <p class="gx-capmsg" data-capmsg="busy">Membuat gambar HD…</p>
+      <p class="gx-capmsg" data-capmsg="ready" hidden>Gambar siap: semua baris dan kolom tabel, resolusi tinggi. <span data-draw="gxcapinfo">—</span></p>
+      <p class="gx-capmsg" data-capmsg="hold" hidden>Tekan lama gambar di atas untuk menyimpan atau membagikannya.</p>
+      <p class="gx-capmsg" data-capmsg="shared" hidden>Gambar sudah dikirim ke menu bagikan.</p>
+      <p class="gx-capmsg" data-capmsg="copied" hidden>Gambar tersalin. Tempel (paste) di chat WhatsApp.</p>
+      <p class="gx-capmsg" data-capmsg="saved" hidden>Gambar tersimpan. Buka WhatsApp, lalu lampirkan dari galeri atau file.</p>
+      <p class="gx-capmsg" data-capmsg="wait" hidden>Masih ada jendela simpan yang terbuka. Coba lagi sebentar.</p>
+      <p class="gx-capmsg bad" data-capmsg="noshare" hidden>Menu bagikan tidak tersedia di tampilan ini. Pakai Simpan PNG atau Salin gambar.</p>
+      <p class="gx-capmsg bad" data-capmsg="nocopy" hidden>Salin gambar tidak didukung di tampilan ini. Pakai Simpan PNG.</p>
+      <p class="gx-capmsg bad" data-capmsg="nosave" hidden>Simpan tidak tersedia di tampilan ini. Tekan lama gambar di atas untuk menyimpannya.</p>
+      <p class="gx-capmsg bad" data-capmsg="err" hidden>Gambar gagal dibuat. Tutup lalu tekan Capture HD lagi.</p>
+      <div class="gx-capacts"><button type="button" class="gx-capb main" data-capact="share" hidden>Bagikan ke WhatsApp</button><button type="button" class="gx-capb main" data-capact="save" hidden>Simpan PNG</button><button type="button" class="gx-capb" data-capact="copy" hidden>Salin gambar</button></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1302,11 +1343,13 @@ dash.draw('tuBox', el => {
   el.append(kg);
   const tbl = (head, rows, bar) => { const w = mk('div','tw'), t = mk('table'); w.append(t); const hr = t.createTHead().insertRow(); head.forEach(h => hr.append(mk('th',null,h)));
     const tb = t.createTBody(); rows.forEach(r => { const tr = tb.insertRow(); r.forEach((c,i) => { const td = tr.insertCell(); if (c && c.bar!=null){ td.style.minWidth = '90px'; const b = mk('div','tuBar'); b.style.width = Math.max(3,c.bar)+'%'; td.append(b); } else { td.textContent = c; } }); }); return w; };
+  const h3c = (s, id) => { const h = mk('h3',null,s), b = mk('button','gcb','Capture HD'); b.type = 'button'; b.setAttribute('data-cap', id); b.setAttribute('aria-label', 'Capture HD tabel '+s+' untuk dibagikan ke WhatsApp'); h.append(b); return h; };
+  const tid = (w, id) => { w.id = id; return w; };
   const two = mk('div','row1');
-  const a = mk('div'); a.append(mk('h3',null,'Ulasan ★1–3 per tema'), tbl(['Tema','Jumlah','% dari ★1–3',''], x.tema.map(t => [NM[t.name]||t.name, fmt(t.n), P(t.n,x.bad), {bar:100*t.n/x.bad}])));
-  const b = mk('div'); b.append(mk('h3',null,'Keluhan servis per sub-tema'), tbl(['Sub-tema','Jumlah','% dari servis',''], x.sub.map(t => [t.name, fmt(t.n), P(t.n,x.svc), {bar:100*t.n/x.svc}])));
+  const a = mk('div'); a.append(h3c('Ulasan ★1–3 per tema','tw-tu1'), tid(tbl(['Tema','Jumlah','% dari ★1–3',''], x.tema.map(t => [NM[t.name]||t.name, fmt(t.n), P(t.n,x.bad), {bar:100*t.n/x.bad}])), 'tw-tu1'));
+  const b = mk('div'); b.append(h3c('Keluhan servis per sub-tema','tw-tu2'), tid(tbl(['Sub-tema','Jumlah','% dari servis',''], x.sub.map(t => [t.name, fmt(t.n), P(t.n,x.svc), {bar:100*t.n/x.svc}])), 'tw-tu2'));
   two.append(a,b); el.append(two);
-  el.append(mk('h3',null,'Tren mingguan'), tbl(['Minggu','Ulasan baru','★1–3','Servis','CS tak terhubung','% servis dari ★1–3'], x.weeks.map(w => [w.week+' · '+w.range, fmt(w.all), fmt(w.bad), fmt(w.svc), fmt(w.contact), P(w.svc,w.bad)])));
+  el.append(h3c('Tren mingguan','tw-tu3'), tid(tbl(['Minggu','Ulasan baru','★1–3','Servis','CS tak terhubung','% servis dari ★1–3'], x.weeks.map(w => [w.week+' · '+w.range, fmt(w.all), fmt(w.bad), fmt(w.svc), fmt(w.contact), P(w.svc,w.bad)])), 'tw-tu3'));
   el.append(mk('h3',null,`Semua ulasan servis (${x.list.length})`));
   const ul = mk('ul','rl'); ul.style.maxHeight = '420px';
   x.list.forEach(it => { const li = mk('li','bad'), h1 = mk('div','h1'); h1.append(mk('span','who',it.who||'Tanpa nama tersimpan'), mk('span','sr',stars(it.stars))); li.append(h1, mk('div','m',fs(p(it.date))+(it.sub?' · '+it.sub:''))); if (it.text) li.append(mk('div','tx',it.text)); ul.append(li); });
@@ -1371,3 +1414,4 @@ dash.draw('nowT', tb => {
   });
 })();
 </script>
+<script src="gr-cap.js"></script>
