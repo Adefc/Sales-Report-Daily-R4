@@ -659,17 +659,17 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <div class="op-iopf" role="group" aria-label="Provider analisis per store"><span>Provider</span><button type="button" class="op-iop op-pvb" data-pvop="SEMUA" aria-pressed="false">Semua</button><button type="button" class="op-iop op-pvb tsel" data-pvop="Telkomsel" aria-pressed="false">Telkomsel</button><button type="button" class="op-iop op-pvb isat" data-pvop="Indosat" aria-pressed="false">Indosat</button><button type="button" class="op-iop op-pvb xl" data-pvop="XL Axiata" aria-pressed="true">XL</button></div>
     </div>
     <h3 class="op-sub">Tenor 6 · 12 · 24 bulan per provider<small data-draw="pvtensub">—</small></h3>
-    <div style="overflow:auto" data-draw="pvten" data-source="storesku"></div>
+    <div style="overflow:auto" data-draw="pvten" data-source="storesku storesku_awal"></div>
     <h3 class="op-sub">Pencapaian provider per store<small data-draw="pvsub">—</small></h3>
     <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
-    <div class="bv-scroll" style="max-height:620px" data-draw="pvstores" data-source="stores storesku info"></div>
+    <div class="bv-scroll" style="max-height:620px" data-draw="pvstores" data-source="stores storesku storesku_awal info"></div>
     </div>
     <h3 class="op-sub">Review harian per store<small data-draw="pvdsub">—</small></h3>
     <div class="op-fw" id="fw-pvd" data-title="Review harian per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pvd" aria-label="Tampilkan review harian per store layar penuh"></button></div>
-    <div class="bv-scroll" style="max-height:620px" data-draw="pvdaily" data-source="storedaily stores"></div>
+    <div class="bv-scroll" style="max-height:620px" data-draw="pvdaily" data-source="storedaily storedaily_awal stores"></div>
     </div>
     <h3 class="op-sub">Ranking SKU terjual<small>unit dan value per SKU, ikut filter TSH &amp; provider di atas</small></h3>
-    <div class="bv-scroll" style="max-height:520px" data-draw="pvsku" data-source="storesku"></div>
+    <div class="bv-scroll" style="max-height:520px" data-draw="pvsku" data-source="storesku storesku_awal"></div>
 
     <div class="bv-sec" id="ero"><h2>Produktivitas &amp; kontribusi ERO</h2><p>ERO = Sales Name di Master, per store. Ikut filter territory, operator dan TSH. AR = unit operator ÷ unit handphone/iPhone (tanpa tablet) yang dijual ERO tersebut; % dari store = kontribusi revenue ERO terhadap store-nya. Insentif ERO = insentif per unit sesuai skema provider × unit terjual.</p></div>
     <div class="bv-erok">

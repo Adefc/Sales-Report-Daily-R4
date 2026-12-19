@@ -31,7 +31,12 @@
   const cmp = (va, vb, dir) => { if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * dir; };
 
   // ---------- data per store
-  function skuRows() { const r = OP.rows('storesku'); return r; }
+  // 1-14 Des ada di dataset *_awal (file Region 4); hari yang sudah ada di dataset utama selalu dipakai dari dataset utama
+  const early = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : d.status === 'loading' ? null : []; };
+  function sdRows() { const r = OP.rows('storedaily'), e = early('storedaily_awal'); if (!r || !e) return null;
+    const have = new Set(r.map((x) => x.date)); return e.length ? r.concat(e.filter((x) => !have.has(x.date))) : r; }
+  function skuRows() { const r = OP.rows('storesku'), sd = OP.rows('storedaily'), e = early('storesku_awal'), ed = early('storedaily_awal'); if (!r || !sd || !e || !ed) return null;
+    if (!e.length) return r; const eds = new Set(ed.map((x) => x.date)); return sd.some((x) => eds.has(x.date)) ? r : r.concat(e); }
   function storeList() {
     const r = OP.rows('stores'), i = info(); if (!r || !i) return null; const op = pvOp(), left = i.days_left;
     const base = r.filter((x) => x.operator === 'SEMUA' && inScope(x));
@@ -117,10 +122,10 @@
   });
 
   // ---------- daily review
-  dash.draw('pvdsub', (el) => { const r = OP.rows('storedaily'); if (!r) { el.textContent = '—'; return; }
+  dash.draw('pvdsub', (el) => { const r = sdRows(); if (!r) { el.textContent = '—'; return; }
     const ds = [...new Set(r.map((x) => x.date))].sort(); el.textContent = 'value juta (AR%) · data harian per store: ' + fmtDays(ds) + ' · angka 0 ditandai merah'; });
   dash.draw('pvdaily', (el) => {
-    const r = OP.rows('storedaily'), s = OP.rows('stores'); if (!r || !s) return OP.wait(el, 'storedaily');
+    const r = sdRows(), s = OP.rows('stores'); if (!r || !s) return OP.wait(el, 'storedaily');
     const sx = SDX[pvOp()]; const stores = s.filter((x) => x.operator === 'SEMUA' && inScope(x));
     const ds = [...new Set(r.map((x) => x.date))].sort(); el.replaceChildren();
     if (!ds.length || !stores.length) { el.append(OP.el('p', 'bv-empty', 'Belum ada data harian per store.')); return; }
@@ -150,7 +155,7 @@
   });
 
   // ---------- SKU ranking
-  dash.draw('pvtensub', (el) => { const r = OP.rows('storedaily'); if (!r) { el.textContent = '—'; return; } const ds = [...new Set(r.map((x) => x.date))].sort(); el.textContent = 'unit & value tenor, data ' + fmtDays(ds); });
+  dash.draw('pvtensub', (el) => { const r = sdRows(); if (!r) { el.textContent = '—'; return; } const ds = [...new Set(r.map((x) => x.date))].sort(); el.textContent = 'unit & value tenor, data ' + fmtDays(ds); });
   dash.draw('pvsku', (el) => {
     const sk = skuRows(), s = OP.rows('stores'); if (!sk || !s) return OP.wait(el, 'storesku');
     const codes = new Set(s.filter((x) => x.operator === 'SEMUA' && inScope(x)).map((x) => x.code)); const op = pvOp();
