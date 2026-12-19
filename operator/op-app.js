@@ -557,8 +557,13 @@
     return { ero: d.length, sold: sold.length, nosold: d.length - sold.length, avg_qty: d.length ? (totq / d.length).toFixed(1).replace('.', ',') : '—', idle7: idle7.length, ar: totd ? OP.pct(totq / totd) : '—', inc: OP.rp(d3.sum(d, (x) => x.inc || 0)) };
   }
   dash.draw('erokpi', (el) => { const s = eroSum(); if (!s) return OP.wait(el, 'ero'); const v = s[el.dataset.k]; el.textContent = typeof v === 'number' ? OP.num(v) : v; });
+  // filter provider khusus Review ERO per store (sendiri, default Semua, tidak ikut filter Operator di atas)
+  OP.st.eop = 'SEMUA';
+  const eroP = () => ({ ...P(), op: OP.st.eop || 'SEMUA' });
+  const eopMark = () => document.querySelectorAll('.op-iop[data-eop]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.eop === (OP.st.eop || 'SEMUA') ? 'true' : 'false'));
+  document.querySelectorAll('.op-iop[data-eop]').forEach((b) => b.addEventListener('click', () => { OP.st.eop = b.dataset.eop; eopMark(); dash.draw('erorows'); dash.draw('erocount'); }));
   function eroList() {
-    const r = OP.rows('ero'); if (!r) return null; const p = P(); const st = OP.st;
+    const r = OP.rows('ero'); if (!r) return null; const p = eroP(); const st = OP.st;
     let d = eroBase(r, p);
     if (st.eq) d = d.filter((x) => (x.ero + ' ' + x.store + ' ' + x.code).toLowerCase().includes(st.eq));
     const k = st.esort; return d.sort((a, b) => { const x = a[k], y = b[k]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * st.edir; });
@@ -577,7 +582,7 @@
   dash.draw('erocount', (el) => { const g = eroStores(); el.textContent = g ? g.length + ' store · ' + d3.sum(g, (x) => x.n) + ' ERO' : '—'; });
   dash.draw('erorows', (el) => {
     const gs = eroStores(), i = info(); if (!gs) return OP.wait(el, 'ero');
-    el.replaceChildren(); const p = P(), st = OP.st, s = OP.sfx(p.op); st.eopen = st.eopen || new Set();
+    eopMark(); el.replaceChildren(); const p = eroP(), st = OP.st, s = OP.sfx(p.op); st.eopen = st.eopen || new Set();
     const t = OP.el('table', 'bv-tbl op-erot'); t.setAttribute('data-source', 'ero'); t.setAttribute('data-row-key', 'code,ero');
     const cols = [['Store / ERO', 'store', ''], ['TSH · % store', 'tsh', 'l opt'], ['ERO jual · hari jual', 'n', 'opt'], ['HP/iPhone', 'dev', 'opt'], ['Unit operator', 'qty', ''], ['AR', 'ar', ''], ['Revenue', 'rev', ''], ['Idle ≥3 hr · terakhir jual', 'idle', ''], ['Insentif ERO', 'inc', '']];
     const hr = t.createTHead().insertRow(); const semua = p.op === 'SEMUA', px = semua ? provIdx() : null;
