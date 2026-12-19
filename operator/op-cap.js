@@ -57,12 +57,17 @@
     return cw;
   }
 
+  // satu gambar berisi satu atau beberapa tabel bertumpuk (data-cap: id wrapper dipisah spasi)
   async function render(btn) {
-    const w = document.getElementById(btn.getAttribute('data-cap')); const t = w && w.querySelector('table'); if (!t) return null;
+    const ids = (btn.getAttribute('data-cap') || '').split(/\s+/).filter(Boolean);
+    const titles = (btn.getAttribute('data-captitles') || '').split('|'), subs = (btn.getAttribute('data-capsubs') || '').split('|');
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* font default */ }
-    const rows = readTable(t); const cw = layout(rows);
-    const root = t.closest('.bv') || document.body; const rcs = getComputedStyle(root);
-    const bg = solidBg(t.parentElement || t); const fg = rgba(rcs.getPropertyValue('--color-fg').trim()) || rgba(getComputedStyle(t).color) || '#f4f0ee';
+    const secs = []; ids.forEach((id, k) => { const w = document.getElementById(id); const t = w && w.querySelector('table'); if (!t) return;
+      const rows = readTable(t); const cw = layout(rows); const se = document.querySelector('[data-draw="' + (subs[k] || '') + '"]');
+      secs.push({ t, rows, cw, tw: cw.reduce((a, b) => a + b, 0), th: rows.reduce((a, r) => a + r.h, 0), title: titles[k] || '', sub: se ? se.textContent.trim() : '' }); });
+    if (!secs.length) return null;
+    const t0 = secs[0].t; const root = t0.closest('.bv') || document.body; const rcs = getComputedStyle(root);
+    const bg = solidBg(t0.parentElement || t0); const fg = rgba(rcs.getPropertyValue('--color-fg').trim()) || rgba(getComputedStyle(t0).color) || '#f4f0ee';
     const muted = rgba(rcs.getPropertyValue('--color-fg-muted').trim()) || fg; const line = rgba(rcs.getPropertyValue('--color-border-line').trim()) || 'rgba(128,128,128,.3)';
     const head = rcs.getPropertyValue('--bv-head').trim() || rcs.fontFamily; const body = rcs.getPropertyValue('--bv-sans').trim() || rcs.fontFamily;
     // judul & filter
@@ -70,12 +75,11 @@
     const opName = SHORT[(OP.pv && OP.pv.op) || 'SEMUA'] || '';
     const terr = terrSel && terrSel.selectedOptions[0] ? terrSel.selectedOptions[0].text : (p.region || '');
     const tsh = tshSel && tshSel.selectedOptions[0] ? tshSel.selectedOptions[0].text : '';
-    const title = btn.getAttribute('data-captitle') || 'Tabel';
+    const title = btn.getAttribute('data-captitle') || secs[0].title || 'Tabel';
     const filt = ['Territory ' + terr, tsh ? (/^Semua/.test(tsh) ? tsh : 'TSH ' + tsh) : '', opName ? (opName === 'Semua provider' ? opName : 'Provider ' + opName) : ''].filter(Boolean).join('  ·  ');
-    const subEl = document.querySelector('[data-draw="' + btn.getAttribute('data-capsub') + '"]'); const sub = subEl ? subEl.textContent.trim() : '';
     const now = new Date(); const stamp = 'Operator Performance Dashboard  ·  dibuat ' + now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    const PAD = 24, tw = cw.reduce((a, b) => a + b, 0), th = rows.reduce((a, r) => a + r.h, 0);
-    const W = Math.max(tw + PAD * 2, 560), HH = 96, H = HH + th + PAD + 34;
+    const PAD = 24, HH = 78, SH = 50, GAP = 26;
+    const W = Math.max(...secs.map((s) => s.tw)) + PAD * 2, H = HH + secs.reduce((a, s) => a + SH + s.th + GAP, 0) - GAP + PAD + 30;
     const S = Math.max(1, Math.min(3, Math.sqrt(30e6 / (W * H)), 16000 / W, 16000 / H));
     const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
     const g = cv.getContext('2d'); g.scale(S, S); g.textBaseline = 'middle';
@@ -83,31 +87,37 @@
     g.fillStyle = '#ff8c42'; g.fillRect(PAD, 22, 4, 26);
     g.fillStyle = fg; g.font = '700 20px ' + head; g.fillText(title, PAD + 14, 36);
     g.fillStyle = fg; g.font = '600 13px ' + body; g.fillText(filt, PAD, 64);
-    g.fillStyle = muted; g.font = '400 12px ' + body; g.fillText(sub, PAD, 84);
-    // tabel
-    const x0 = PAD; let y = HH;
-    g.save(); g.beginPath(); g.rect(x0, y, tw, th); g.clip();
-    rows.forEach((r) => {
-      if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, y, tw, r.h); }
-      r.cells.forEach((c) => {
-        const cx = x0 + cw.slice(0, c.col).reduce((a, b) => a + b, 0), w2 = cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0);
-        if (c.bg) { g.fillStyle = c.bg; g.fillRect(cx, y, w2, r.h); }
-        const ln = (b, x1, y1, x2, y2) => { if (!b) return; g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
-        ln(c.bt, cx, y + c.bt?.w / 2, cx + w2, y + c.bt?.w / 2); ln(c.bb, cx, y + r.h - (c.bb?.w || 0) / 2, cx + w2, y + r.h - (c.bb?.w || 0) / 2);
-        ln(c.bl, cx + (c.bl?.w || 0) / 2, y, cx + (c.bl?.w || 0) / 2, y + r.h); ln(c.br, cx + w2 - (c.br?.w || 0) / 2, y, cx + w2 - (c.br?.w || 0) / 2, y + r.h);
-        const tot = c.lines.length * c.lh; let ly = y + (r.h - tot) / 2 + c.lh / 2;
-        c.lines.forEach((l) => { const lw = l.reduce((a, q) => a + q.w, 0);
-          let lx = c.align === 'left' ? cx + c.pl : c.align === 'center' ? cx + (w2 - lw) / 2 : cx + w2 - c.pr - lw;
-          l.forEach((q) => { g.globalAlpha = q.alpha; g.fillStyle = q.color; g.font = q.font; g.fillText(q.t, lx, ly); lx += q.w; }); g.globalAlpha = 1; ly += c.lh; });
+    const ln = (b, x1, y1, x2, y2) => { if (!b) return; g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    let y = HH;
+    secs.forEach((s) => {
+      g.fillStyle = fg; g.font = '700 15px ' + head; g.fillText(s.title, PAD, y + 16);
+      g.fillStyle = muted; g.font = '400 12px ' + body; g.fillText(s.sub, PAD, y + 36);
+      y += SH; const x0 = PAD, top = y;
+      g.save(); g.beginPath(); g.rect(x0, top, s.tw, s.th); g.clip();
+      s.rows.forEach((r) => {
+        if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, y, s.tw, r.h); }
+        r.cells.forEach((c) => {
+          const cx = x0 + s.cw.slice(0, c.col).reduce((a, b) => a + b, 0), w2 = s.cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0);
+          if (c.bg) { g.fillStyle = c.bg; g.fillRect(cx, y, w2, r.h); }
+          if (c.bt) ln(c.bt, cx, y + c.bt.w / 2, cx + w2, y + c.bt.w / 2);
+          if (c.bb) ln(c.bb, cx, y + r.h - c.bb.w / 2, cx + w2, y + r.h - c.bb.w / 2);
+          if (c.bl) ln(c.bl, cx + c.bl.w / 2, y, cx + c.bl.w / 2, y + r.h);
+          if (c.br) ln(c.br, cx + w2 - c.br.w / 2, y, cx + w2 - c.br.w / 2, y + r.h);
+          const tot = c.lines.length * c.lh; let ly = y + (r.h - tot) / 2 + c.lh / 2;
+          c.lines.forEach((l) => { const lw = l.reduce((a, q) => a + q.w, 0);
+            let lx = c.align === 'left' ? cx + c.pl : c.align === 'center' ? cx + (w2 - lw) / 2 : cx + w2 - c.pr - lw;
+            l.forEach((q) => { g.globalAlpha = q.alpha; g.fillStyle = q.color; g.font = q.font; g.fillText(q.t, lx, ly); lx += q.w; }); g.globalAlpha = 1; ly += c.lh; });
+        });
+        y += r.h;
       });
-      y += r.h;
+      g.restore();
+      g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.roundRect ? g.roundRect(x0 + .5, top + .5, s.tw - 1, s.th - 1, 10) : g.rect(x0 + .5, top + .5, s.tw - 1, s.th - 1); g.stroke();
+      y += GAP;
     });
-    g.restore();
-    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.roundRect ? g.roundRect(x0 + .5, HH + .5, tw - 1, th - 1, 10) : g.rect(x0 + .5, HH + .5, tw - 1, th - 1); g.stroke();
-    g.fillStyle = muted; g.font = '400 11px ' + body; g.fillText(stamp, PAD, HH + th + 22);
+    g.fillStyle = muted; g.font = '400 11px ' + body; g.fillText(stamp, PAD, y - GAP + 22);
     const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
     const url = cv.toDataURL('image/png');
-    const clean = (s) => String(s || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const clean = (x) => String(x || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
     const i = OP.rows ? (OP.rows('info') || [])[0] : null;
     const name = [clean(title), clean(opName), tsh && !/^Semua/.test(tsh) ? 'TSH_' + clean(tsh) : clean(terr), i ? clean(OP.dshort ? OP.dshort(i.cutoff) : i.cutoff) : ''].filter(Boolean).join('_') + '.png';
     return { blob, url, name, w: cv.width, h: cv.height };
