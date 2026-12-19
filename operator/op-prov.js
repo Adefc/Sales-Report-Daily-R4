@@ -19,6 +19,16 @@
     const y = new Date(Date.UTC(d.getUTCFullYear(), 0, 4)); return 1 + Math.round(((d - y) / 864e5 - 3 + ((y.getUTCDay() + 6) % 7)) / 7); };
   const fmtDays = (ds) => (ds.length ? (ds.length === 1 ? OP.dshort(ds[0]) : OP.dshort(ds[0]) + ' – ' + OP.dshort(ds[ds.length - 1])) + ' (' + ds.length + ' hari)' : 'belum ada');
 
+  // minggu berjalan (Senin–Minggu, dipotong di batas bulan): target minggu = target bulan × hari minggu itu ÷ hari sebulan
+  const addD = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  function weekInfo(i) {
+    if (!i || !i.cutoff) return null; const m0 = i.cutoff.slice(0, 8) + '01', dim = i.days_in_month || 30, mEnd = addD(m0, dim - 1);
+    let ref = i.cutoff; const dow = (new Date(ref + 'T00:00:00Z').getUTCDay() + 6) % 7; if (dow === 6 && ref < mEnd) ref = addD(ref, 1);
+    const dw = (new Date(ref + 'T00:00:00Z').getUTCDay() + 6) % 7; let from = addD(ref, -dw), to = addD(from, 6);
+    if (from < m0) from = m0; if (to > mEnd) to = mEnd;
+    const days = Math.round((new Date(to) - new Date(from)) / 864e5) + 1, left = to > i.cutoff ? Math.round((new Date(to) - new Date(i.cutoff)) / 864e5) : 0;
+    return { from, to, days, left, f: days / dim, label: 'W' + isoWeek(from) };
+  }
   // sortable header cell
   const sortTh = (label, key, cls, s, ks, kd, redraw) => {
     const on = s[ks] === key;
@@ -38,7 +48,9 @@
   function skuRows() { const r = OP.rows('storesku'), sd = OP.rows('storedaily'), e = early('storesku_awal'), ed = early('storedaily_awal'); if (!r || !sd || !e || !ed) return null;
     if (!e.length) return r; const eds = new Set(ed.map((x) => x.date)); return sd.some((x) => eds.has(x.date)) ? r : r.concat(e); }
   function storeList() {
-    const r = OP.rows('stores'), i = info(); if (!r || !i) return null; const op = pvOp(), left = i.days_left;
+    const r = OP.rows('stores'), i = info(); if (!r || !i) return null; const op = pvOp(), wk = weekInfo(i), left = wk ? wk.left : 0;
+    const sd = sdRows(), wsold = new Map(), sx = SDX[op];
+    if (sd && wk) sd.forEach((x) => { if (x.date >= wk.from && x.date <= i.cutoff) wsold.set(x.code, (wsold.get(x.code) || 0) + (x['rev_' + sx] || 0)); });
     const base = r.filter((x) => x.operator === 'SEMUA' && inScope(x));
     const byOp = new Map(); r.forEach((x) => { if (x.operator !== 'SEMUA') byOp.set(x.code + '|' + x.operator, x); });
     const sk = skuRows() || []; const ten = new Map();
@@ -52,7 +64,9 @@
       const t = ten.get(s.code) || { '6 Bulan': 0, '12 Bulan': 0, '24 Bulan': 0, unit: 0 };
       const gap = target ? thrT - mtd : null;
       return { code: s.code, store: s.store, tsh: s.tsh, target, mtd, ach: target ? mtd / target : null, est, est_pct: target ? est / target : null,
-        gap, need100: target && left > 0 ? Math.max(0, target - mtd) / left : null, needthr: target && left > 0 ? Math.max(0, gap) / left : null,
+        gap, wt: target * (wk ? wk.f : 0), wthr: thrT * (wk ? wk.f : 0), ws: wsold.get(s.code) || 0,
+        need100: target && left > 0 && sd ? Math.max(0, target * wk.f - (wsold.get(s.code) || 0)) / left : null,
+        needthr: target && left > 0 && sd ? Math.max(0, thrT * wk.f - (wsold.get(s.code) || 0)) / left : null,
         t6: t['6 Bulan'], t12: t['12 Bulan'], t24: t['24 Bulan'], unit: t.unit };
     });
   }
@@ -69,8 +83,8 @@
   const redrawAll = () => ['pvsub', 'pvten', 'pvstores', 'pvdsub', 'pvdaily', 'pvsku', 'pvtensub'].forEach((n) => dash.draw(n));
 
   // ---------- subtitle
-  dash.draw('pvsub', (el) => { const i = info(); const op = pvOp(); markOp();
-    el.textContent = (op === 'SEMUA' ? 'semua provider · threshold Indosat & XL 80%, Telkomsel 70%' : SHORT[op] + ' · threshold ' + Math.round(THR[op] * 100) + '%') + (i ? ' · data s/d ' + OP.dshort(i.cutoff) + ' · sisa ' + i.days_left + ' hari' : ''); });
+  dash.draw('pvsub', (el) => { const i = info(); const op = pvOp(); const wk = weekInfo(i); markOp();
+    el.textContent = (op === 'SEMUA' ? 'semua provider · threshold Indosat & XL 80%, Telkomsel 70%' : SHORT[op] + ' · threshold ' + Math.round(THR[op] * 100) + '%') + (i ? ' · data s/d ' + OP.dshort(i.cutoff) + ' · sisa ' + i.days_left + ' hari' : '') + (wk ? ' · butuh/hari = target ' + wk.label + ' (' + OP.dshort(wk.from) + '–' + OP.dshort(wk.to) + ') dibagi sisa ' + wk.left + ' hari minggu ini' : ''); });
 
   // ---------- tenor summary per provider
   dash.draw('pvten', (el) => {
@@ -94,11 +108,12 @@
     const d = storeList(); if (!d) return OP.wait(el, 'stores');
     el.replaceChildren(); if (!d.length) { el.append(OP.el('p', 'bv-empty', 'Tidak ada store untuk TSH ini.')); return; }
     const op = pvOp(); const thrLbl = op === 'SEMUA' ? 'threshold' : Math.round(THR[op] * 100) + '%';
+    const wk0 = weekInfo(info()); const wkLbl = wk0 ? wk0.label + ' (' + wk0.left + ' hr)' : '';
     d.sort((a, b) => cmp(a[st.sort], b[st.sort], st.dir) || a.store.localeCompare(b.store));
     const t = OP.el('table', 'bv-tbl op-pvt'); t.setAttribute('data-source', 'stores'); t.setAttribute('data-row-key', 'code');
     const hr = t.createTHead().insertRow(); const rd = () => dash.draw('pvstores');
     hr.append(OP.el('th', null, '#'));
-    [['Store', 'store', 'l'], ['Target', 'target'], ['MTD', 'mtd'], ['% Ach', 'ach'], ['Estimasi', 'est'], ['% Est', 'est_pct'], ['Gap ke ' + thrLbl, 'gap'], ['Butuh/hari 100%', 'need100'], ['Butuh/hari ' + thrLbl, 'needthr'], ['6 bln', 't6'], ['12 bln', 't12'], ['24 bln', 't24'], ['Unit', 'unit']]
+    [['Store', 'store', 'l'], ['Target', 'target'], ['MTD', 'mtd'], ['% Ach', 'ach'], ['Estimasi', 'est'], ['% Est', 'est_pct'], ['Gap ke ' + thrLbl, 'gap'], ['Butuh/hari 100% ' + wkLbl, 'need100'], ['Butuh/hari ' + thrLbl + ' ' + wkLbl, 'needthr'], ['6 bln', 't6'], ['12 bln', 't12'], ['24 bln', 't24'], ['Unit', 'unit']]
       .forEach(([l, k, c]) => hr.append(sortTh(l, k, c, st, 'sort', 'dir', rd)));
     const tb = t.createTBody();
     const pc = (v) => OP.el('b', v == null ? 'mute' : v >= 1 ? 'ok' : v >= (op === 'SEMUA' ? 0.8 : THR[op]) ? 'warn' : 'bad', OP.pct(v));
@@ -112,11 +127,12 @@
       add(x.needthr == null ? '—' : x.needthr <= 0 ? 'tercapai' : OP.rp(x.needthr), x.needthr == null ? 'mute' : x.needthr <= 0 ? 'ok' : 'warn op-pvhl');
       [x.t6, x.t12, x.t24].forEach((v) => add(OP.num(v), v ? '' : 'op-z')); add(OP.el('b', null, OP.num(x.unit))); };
     d.forEach((x, k) => line(x, String(k + 1)));
-    const i = info(), left = i ? i.days_left : 0; const T = { store: 'GRAND TOTAL (' + d.length + ' store)' };
+    const i = info(), wkT = weekInfo(i), left = wkT ? wkT.left : 0; const T = { store: 'GRAND TOTAL (' + d.length + ' store)' };
     ['target', 'mtd', 'est', 't6', 't12', 't24', 'unit'].forEach((k) => { T[k] = d3.sum(d, (x) => x[k] || 0); });
     const thrT = d3.sum(d, (x) => (x.target ? x.gap + x.mtd : 0));
     T.ach = T.target ? T.mtd / T.target : null; T.est_pct = T.target ? T.est / T.target : null; T.gap = T.target ? thrT - T.mtd : null;
-    T.need100 = T.target && left > 0 ? Math.max(0, T.target - T.mtd) / left : null; T.needthr = T.target && left > 0 ? Math.max(0, T.gap) / left : null;
+    const hasW = d.some((x) => x.need100 != null); ['wt', 'wthr', 'ws'].forEach((k) => { T[k] = d3.sum(d, (x) => (x.target ? x[k] || 0 : 0)); });
+    T.need100 = T.target && left > 0 && hasW ? Math.max(0, T.wt - T.ws) / left : null; T.needthr = T.target && left > 0 && hasW ? Math.max(0, T.wthr - T.ws) / left : null;
     line(T, 'Σ', true);
     el.append(t);
   });
