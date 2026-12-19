@@ -124,6 +124,23 @@
 .ra-card:fullscreen .ra-tw{max-height:calc(100vh - 230px)}
 .ra-card:fullscreen .ra-fs .t-enter{display:none}
 .ra-card:fullscreen .ra-fs .t-exit{display:inline}
+.ra-cap{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(255,140,66,.14);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:auto;white-space:nowrap}
+.ra-cap:hover{background:rgba(255,140,66,.26)}
+.ra-cap[aria-busy="true"]{opacity:.6;cursor:progress}
+.ra-capwrap{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:14px;z-index:120;background:rgba(5,8,14,.66);display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif}
+.ra-capwrap[hidden]{display:none}
+.ra-capwrap::backdrop{background:transparent}
+.ra-capcard{width:100%;max-width:620px;max-height:100%;overflow:auto;background:#161a24;border:1px solid var(--rim);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.ra-caphd{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
+.ra-capx{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--rim-low)}
+.ra-capimg{min-height:60px;display:grid;place-items:center;color:var(--muted);background:var(--bg);border-radius:12px;overflow:auto;max-height:55vh}
+.ra-capimg img{display:block;width:100%;height:auto}
+.ra-capmsg{margin:0;font-size:12.5px;color:var(--muted)}.ra-capmsg.bad{color:var(--bad)}
+.ra-capacts{display:flex;flex-wrap:wrap;gap:8px}
+.ra-capb{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid var(--rim-low);font-size:13px;font-weight:700;background:var(--glass-soft);color:var(--ink);text-align:center;flex:1 1 140px}
+.ra-capb.main{background:linear-gradient(135deg,var(--accent),var(--accent-hi));border-color:var(--accent);color:var(--accent-ink)}
+.ra-capb[hidden]{display:none}
+@media print{.ra-cap,.ra-capwrap{display:none!important}}
 @container (max-width:900px){.ra-shell{grid-template-columns:minmax(0,1fr)}.ra-side{position:relative;top:0;max-height:none;padding:14px}.ra-nav{flex-direction:row;overflow-x:auto}.ra-navg{flex-direction:row}.ra-navl,.ra-prog{display:none}.ra-navi{white-space:nowrap;padding:8px 12px}.ra-top{position:relative;top:0}}
 </style>
 
@@ -227,7 +244,7 @@
         <div class="ra-eyebrow">NASIONAL</div>
         <h2 class="ra-title">Pencapaian nasional harian &amp; mingguan</h2>
         <p class="ra-sub">Sales dibanding Target Periode (Target Racing pro-rata per hari). Minggu = 7 hari sejak 1 Des; minggu berjalan dibanding target sesuai hari yang sudah lewat. Mengikuti filter region &amp; channel.</p>
-        <div class="ra-bar"><div class="ra-tabs" style="margin:0" role="tablist" aria-label="Periode"><button class="ra-tab" data-per="d">Harian</button><button class="ra-tab" data-per="w">Mingguan</button></div></div>
+        <div class="ra-bar"><div class="ra-tabs" style="margin:0" role="tablist" aria-label="Periode"><button class="ra-tab" data-per="d">Harian</button><button class="ra-tab" data-per="w">Mingguan</button></div><button class="ra-cap" type="button" data-cap="periods" data-captitle="Pencapaian nasional harian &amp; mingguan" aria-label="Capture HD tabel pencapaian nasional, gambar PNG semua baris dan kolom untuk dibagikan ke WhatsApp">📷 Capture HD</button></div>
         <div class="ra-tw"><table data-source="periods" data-row-key="key" aria-label="Pencapaian nasional per periode">
           <thead><tr><th data-col="label">Periode</th><th class="n" data-col="ibox">iBox</th><th class="n" data-col="era">Erafone</th><th class="n" data-col="sales">Total Sales</th><th class="n" data-col="target">Target Periode</th><th class="n" data-col="ach">Ach %</th><th class="n" data-col="d_ach">Naik/Turun vs sebelumnya</th><th class="n" data-col="cum">Sales MTD</th><th class="n" data-col="cum_ach">Est. % Kumulatif</th></tr></thead>
           <tbody data-draw="periodrows"></tbody>
@@ -243,7 +260,7 @@
         <div class="ra-regs" data-draw="regioncards" data-source="regions"></div>
         <h3 class="ra-title" style="margin:22px 0 4px">Ach % per region, harian &amp; mingguan</h3>
         <p class="ra-sub">Sales dibanding Target Periode per region (minggu = 7 hari sejak 1 Des, minggu berjalan sesuai hari yang sudah lewat). Mengikuti filter channel.</p>
-        <div class="ra-bar"><div class="ra-tabs" style="margin:0" role="tablist" aria-label="Periode region"><button class="ra-tab" data-per="d">Harian</button><button class="ra-tab" data-per="w">Mingguan</button></div></div>
+        <div class="ra-bar"><div class="ra-tabs" style="margin:0" role="tablist" aria-label="Periode region"><button class="ra-tab" data-per="d">Harian</button><button class="ra-tab" data-per="w">Mingguan</button></div><button class="ra-cap" type="button" data-cap="regions" data-captitle="Ach % per region, harian &amp; mingguan" aria-label="Capture HD tabel Ach per region, gambar PNG semua baris dan kolom untuk dibagikan ke WhatsApp">📷 Capture HD</button></div>
         <div class="ra-tw"><table data-source="regperiods" data-row-key="key" aria-label="Ach per region per periode">
           <thead><tr><th>Periode</th><th class="n">Nasional</th><th class="n">Region 1</th><th class="n">Region 2</th><th class="n">Region 3</th><th class="n">Region 4</th><th class="n">Region 5</th><th class="n">Region 6</th></tr></thead>
           <tbody data-draw="regperrows"></tbody>
@@ -265,7 +282,7 @@
         <div class="ra-bar"><div class="ra-tabs" style="margin:0" role="tablist" aria-label="Periode naik/turun"><button class="ra-tab" data-mv="d">Harian</button><button class="ra-tab" data-mv="w">Mingguan</button></div><span class="ra-sub" style="margin:0" data-draw="mvnote_l"></span><span class="ra-badge" style="background:rgba(140,199,255,.22);color:#8cc7ff" data-draw="r4note" hidden></span><label class="ra-search">⌕ <input id="l-q" type="search" placeholder="Cari nama (mis. Ade Fajri)" aria-label="Cari nama di leaderboard"></label>
           <select class="dash-select" id="f-region" aria-label="Region">
             <option value="">Nasional</option><option>Region 1</option><option>Region 2</option><option>Region 3</option><option>Region 4</option><option>Region 5</option><option>Region 6</option><option>Belum terpetakan</option>
-          </select></div>
+          </select><button class="ra-cap" type="button" data-cap="leaderboard" data-captitle="Leaderboard racing per layer" aria-label="Capture HD tabel leaderboard, gambar PNG semua baris dan kolom untuk dibagikan ke WhatsApp">📷 Capture HD</button></div>
         <div class="ra-tw"><table data-source="layer" data-row-key="key" aria-label="Leaderboard">
           <thead><tr><th data-field="grp">Grup</th><th class="n" data-field="rank">#</th><th data-field="name">Nama</th><th data-field="region">Region</th><th class="n" data-field="stores">Store</th><th class="n" data-field="target_13wk">Target Racing</th><th class="n" data-field="sales">Sales MTD</th><th class="n" data-field="est_sales">Est. Sales Racing</th><th class="n" data-field="ach">Est. %</th><th class="n" data-field="mv">Naik/Turun</th><th data-field="status">Status</th><th data-field="tier">Tier</th><th data-field="reward">Reward</th></tr></thead>
           <tbody data-draw="layerrows"></tbody>
@@ -290,6 +307,7 @@
           <select class="dash-select" id="f-bu" aria-label="Channel">
             <option value="">iBox + Erafone</option><option>iBox</option><option>Erafone</option>
           </select>
+          <button class="ra-cap" type="button" data-cap="stores" data-captitle="Detail per store" aria-label="Capture HD tabel detail per store, gambar PNG semua baris dan kolom untuk dibagikan ke WhatsApp">📷 Capture HD</button>
         </div>
         <div class="ra-tw"><table data-source="storelist" data-row-key="site_code" aria-label="Detail per store">
           <thead><tr><th data-field="site_code">Kode</th><th data-field="site_desc">Store</th><th data-field="bu">Channel</th><th data-field="region">Region</th><th data-field="lob">LOB</th><th data-field="tsh">TSH</th><th data-field="sl">SL/JSL</th><th class="n" data-field="target_13wk">Target Racing</th><th class="n" data-field="sales">Sales MTD</th><th class="n" data-field="est_sales">Est. Sales Racing</th><th class="n" data-field="ach">Est. %</th><th class="n" data-field="need100_day">Daily Need (100%)</th><th class="n" data-field="rank">Rank Store</th><th class="n" data-field="mv_rank">Naik/Turun Store</th><th class="n" data-field="qty">Qty</th><th class="n" data-field="sh_iphone">iPhone %</th><th class="n" data-field="sh_ipad">iPad %</th><th class="n" data-field="sh_mac">Mac %</th><th class="n" data-field="sh_watch">Watch %</th><th class="n" data-field="sh_airpods">AirPods %</th><th class="n" data-field="acc_share">Acc %</th><th data-field="remark">Status Racing</th><th data-field="tier">Tier</th><th class="n" data-field="rank_sl">Rank SL</th><th class="n" data-field="mv_rank_sl">Naik/Turun SL</th></tr></thead>
@@ -306,6 +324,27 @@
 
       <div class="ra-foot"><span>Racing Apple · Erafone &amp; iBox · Region 1–6</span><span>Sumber: Target Racing Apple, STO Des 2026, SLS-007</span></div>
     </main>
+  </div>
+  <div class="ra-capwrap" id="ra-cap" popover="manual" hidden role="dialog" aria-label="Capture HD">
+    <div class="ra-capcard">
+      <div class="ra-caphd"><b>Capture HD</b><button type="button" class="ra-capx" data-capact="close" aria-label="Tutup">✕</button></div>
+      <div class="ra-capimg" data-draw="capview">—</div>
+      <p class="ra-capmsg" data-capmsg="busy">Membuat gambar HD…</p>
+      <p class="ra-capmsg" data-capmsg="ready" hidden>Gambar siap: <b data-draw="caprows">—</b> baris dan semua kolom tabel, resolusi tinggi.</p>
+      <p class="ra-capmsg" data-capmsg="shared" hidden>Gambar sudah dikirim ke menu bagikan.</p>
+      <p class="ra-capmsg" data-capmsg="copied" hidden>Gambar tersalin. Tempel (paste) di chat WhatsApp.</p>
+      <p class="ra-capmsg" data-capmsg="saved" hidden>Gambar tersimpan. Buka WhatsApp, lalu lampirkan dari galeri atau file.</p>
+      <p class="ra-capmsg" data-capmsg="wait" hidden>Masih ada jendela simpan yang terbuka. Coba lagi sebentar.</p>
+      <p class="ra-capmsg bad" data-capmsg="noshare" hidden>Menu bagikan tidak tersedia di tampilan ini. Pakai Simpan PNG atau Salin gambar.</p>
+      <p class="ra-capmsg bad" data-capmsg="nocopy" hidden>Salin gambar tidak didukung di tampilan ini. Pakai Simpan PNG.</p>
+      <p class="ra-capmsg bad" data-capmsg="nosave" hidden>Simpan tidak tersedia di tampilan ini. Tekan lama gambar di atas untuk menyimpannya.</p>
+      <p class="ra-capmsg bad" data-capmsg="err" hidden>Gambar gagal dibuat. Tutup lalu tekan Capture HD lagi.</p>
+      <div class="ra-capacts">
+        <button type="button" class="ra-capb main" data-capact="share" hidden>Bagikan ke WhatsApp</button>
+        <button type="button" class="ra-capb" data-capact="save" hidden>Simpan PNG</button>
+        <button type="button" class="ra-capb" data-capact="copy" hidden>Salin gambar</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1066,4 +1105,185 @@ dash.draw('catchart', (box) => {
     .on('pointermove', (ev, r) => showTip(box, tip, ev, [r.category, 'Sales ' + rp(r.sales), 'Qty ' + window.RA.f0(r.qty), 'Share ' + pct(r.share)]))
     .on('pointerleave', () => { tip.hidden = true; });
 });
+</script>
+
+<script>
+// ---- Capture HD: gambar PNG tajam (sampai 3x) dari seluruh tabel (semua baris yang tampil & semua kolom), dengan judul, filter dan tanggal data, untuk dibagikan ke WhatsApp ----
+(() => {
+  const box = () => document.getElementById('ra-cap');
+  const cap = {blob: null, url: '', name: '', file: null, rows: 0};
+  let dl = null; try { if (window.claude && window.claude.use) window.claude.use('downloads').then((x) => { dl = x; }).catch(() => {}); } catch (e) { /* tanpa downloads */ }
+
+  // warna dari getComputedStyle (rgb/rgba/color(srgb ...)) jadi rgba() yang pasti dibaca canvas
+  const rgba = (c) => {
+    if (!c) return null; let m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); const a = p.length > 3 ? p[3] : 1; return a <= 0 ? null : 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + a + ')'; }
+    m = c.match(/^color\(srgb\s+([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number); const a = p.length > 3 ? p[3] : 1; return a <= 0 ? null : 'rgba(' + Math.round(p[0] * 255) + ',' + Math.round(p[1] * 255) + ',' + Math.round(p[2] * 255) + ',' + a + ')'; }
+    return c === 'transparent' ? null : c;
+  };
+  const fontOf = (cs) => (cs.fontStyle === 'italic' ? 'italic ' : '') + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+  const solidBg = (el) => { for (let p = el; p; p = p.parentElement) { const b = rgba(getComputedStyle(p).backgroundColor); if (b && !/,\s*0?\.\d+\)$/.test(b)) return b; } return '#0d1117'; };
+
+  // baca tabel: tiap sel jadi teks (run) dengan warna/tebal/latar masing-masing, termasuk badge status
+  function readTable(t) {
+    const rows = []; const ctx = document.createElement('canvas').getContext('2d');
+    const measure = (font, s) => { ctx.font = font; return ctx.measureText(s).width; };
+    Array.from(t.rows).forEach((tr) => {
+      if (getComputedStyle(tr).display === 'none') return;
+      const cells = [];
+      Array.from(tr.cells).forEach((td) => {
+        const cs = getComputedStyle(td); const line = [];
+        const run = (el, text) => { const s = getComputedStyle(el); const op = parseFloat(s.opacity); const r = {t: text, font: fontOf(s), color: rgba(s.color) || '#f4f0ee', alpha: isNaN(op) ? 1 : op, size: parseFloat(s.fontSize)};
+          if (el !== td) { const b = rgba(s.backgroundColor); if (b) { r.bg = b; r.pl = parseFloat(s.paddingLeft) || 0; r.pr = parseFloat(s.paddingRight) || 0; r.pv = parseFloat(s.paddingTop) || 0; r.rad = parseFloat(s.borderTopLeftRadius) || 0; } }
+          return r; };
+        td.childNodes.forEach((n) => { if (n.nodeType === 3) { if (n.textContent) line.push(run(td, n.textContent)); } else if (n.nodeType === 1) { const s = n.textContent; if (s) line.push(run(n, s)); } });
+        if (line.length) { if (!line[0].bg) line[0].t = line[0].t.replace(/^\s+/, ''); const l = line[line.length - 1]; if (!l.bg) l.t = l.t.replace(/\s+$/, ''); }
+        if (td.tagName === 'TH' && (td.classList.contains('asc') || td.classList.contains('desc'))) { const r = run(td, td.classList.contains('asc') ? ' ▲' : ' ▼'); r.color = rgba(getComputedStyle(td).getPropertyValue('--accent').trim()) || '#ff8c42'; line.push(r); }
+        line.forEach((r) => { r.tw = measure(r.font, r.t); r.w = r.tw + (r.bg ? r.pl + r.pr : 0); });
+        const lines = line.some((r) => r.t) ? [line] : [];
+        const bd = (side) => { const w = parseFloat(cs['border' + side + 'Width']); const c = rgba(cs['border' + side + 'Color']); return w > 0 && c && cs['border' + side + 'Style'] !== 'none' ? {w, c} : null; };
+        cells.push({lines, span: td.colSpan || 1, align: cs.textAlign === 'center' ? 'center' : cs.textAlign === 'right' || cs.textAlign === 'end' ? 'right' : 'left',
+          bg: rgba(cs.backgroundColor), pl: parseFloat(cs.paddingLeft) || 8, pr: parseFloat(cs.paddingRight) || 8, pt: parseFloat(cs.paddingTop) || 8, pb: parseFloat(cs.paddingBottom) || 8,
+          lh: Math.max(12, ...line.map((r) => r.size + (r.bg ? r.pv * 2 : 0))) * 1.32,
+          bt: bd('Top'), bb: bd('Bottom'), bl: bd('Left'), br: bd('Right')});
+      });
+      rows.push({cells, bg: rgba(getComputedStyle(tr).backgroundColor), head: !!tr.closest('thead')});
+    });
+    return rows;
+  }
+
+  function layout(rows) {
+    const n = Math.max(...rows.map((r) => r.cells.reduce((a, c) => a + c.span, 0)));
+    const cw = new Array(n).fill(0);
+    const need = (c) => Math.ceil(c.pl + c.pr + Math.max(0, ...c.lines.map((ln) => ln.reduce((a, r) => a + r.w, 0)))) + 2;
+    rows.forEach((r) => { let k = 0; r.cells.forEach((c) => { c.col = k; if (c.span === 1) cw[k] = Math.max(cw[k], need(c)); k += c.span; }); });
+    rows.forEach((r) => r.cells.forEach((c) => { if (c.span > 1) { const have = cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0); const ex = need(c) - have; if (ex > 0) for (let j = 0; j < c.span; j++) cw[c.col + j] += Math.ceil(ex / c.span); } }));
+    rows.forEach((r) => { r.h = Math.ceil(Math.max(...r.cells.map((c) => c.pt + c.pb + Math.max(1, c.lines.length) * c.lh))); });
+    return cw;
+  }
+
+  // filter yang aktif, sesuai tabelnya
+  function filters(card) {
+    const p = dash.params(), id = card.id, st = window.RA.state, out = [];
+    const tabOn = (sel) => { const b = card.querySelector(sel + '.on'); return b ? b.textContent.trim() : ''; };
+    const colName = (s) => { const th = s && card.querySelector('thead th[data-field="' + s.f + '"]'); return th ? th.textContent.trim() + (s.dir === 'asc' ? ' (naik)' : ' (turun)') : ''; };
+    if (id !== 'regions') out.push(p.region || 'Nasional');
+    out.push('Channel ' + (p.bu || 'iBox + Erafone'));
+    if (id === 'periods' || id === 'regions') out.push(p.per === 'w' ? 'Mingguan' : 'Harian');
+    if (id === 'leaderboard') {
+      out.push('Layer ' + tabOn('.ra-tab[data-layer]'));
+      out.push('Naik/turun ' + (p.mv === 'w' ? 'mingguan' : 'harian'));
+      if (st.sortL) out.push('Urut ' + colName(st.sortL));
+      if (st.lq) out.push('Cari "' + st.lq + '"');
+    }
+    if (id === 'stores') {
+      const s = card.querySelector('#f-sort');
+      if (st.sortS) out.push('Urut ' + colName(st.sortS)); else if (s && s.selectedOptions[0]) out.push('Urut ' + s.selectedOptions[0].text);
+      out.push('Naik/turun ' + (p.mv === 'w' ? 'mingguan' : 'harian'));
+      if (st.q) out.push('Cari "' + st.q + '"');
+      const more = card.querySelector('#store-more'); if (more && !more.hidden) out.push(st.storeAll ? 'Semua store' : '50 teratas');
+    }
+    return out.join('  ·  ');
+  }
+
+  async function render(btn) {
+    const card = document.getElementById(btn.getAttribute('data-cap')); const t = card && card.querySelector('.ra-tw table'); if (!t) return null;
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* font bawaan */ }
+    const rows = readTable(t); const cw = layout(rows);
+    const tw = cw.reduce((a, b) => a + b, 0), th = rows.reduce((a, r) => a + r.h, 0);
+    const root = t.closest('.ra') || document.body; const rcs = getComputedStyle(root); const v = (k, d) => rgba(rcs.getPropertyValue(k).trim()) || d;
+    const bg = solidBg(t.parentElement || t), fg = v('--ink', '#f4f0ee'), muted = v('--muted', '#b5adac'), line = v('--rim', 'rgba(255,255,255,.14)'), acc = v('--accent', '#ff8c42');
+    const fam = rcs.fontFamily;
+    const title = btn.getAttribute('data-captitle') || 'Tabel';
+    const filt = filters(card);
+    const ld = document.querySelector('[data-draw="lastday"]'); const last = ld ? ld.textContent.trim() : '';
+    const dline = 'Racing Apple · Erafone & iBox · Excl. PPN' + (last && last !== '—' ? '  ·  Data s.d. ' + last : '');
+    const now = new Date(); const stamp = 'Racing Apple Dashboard  ·  dibuat ' + now.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'}) + ' ' + now.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+    const PAD = 24, HH = 104;
+    const mctx = document.createElement('canvas').getContext('2d'); const mw = (font, s) => { mctx.font = font; return mctx.measureText(s).width; };
+    const W = Math.ceil(Math.max(tw, mw('700 20px ' + fam, title) + 14, mw('600 13px ' + fam, filt), mw('400 12px ' + fam, dline)) + PAD * 2), H = HH + th + PAD + 26;
+    const S = Math.max(0.5, Math.min(3, Math.sqrt(30e6 / (W * H)), 16000 / W, 16000 / H));
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+    const g = cv.getContext('2d'); g.scale(S, S); g.textBaseline = 'middle';
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = acc; g.fillRect(PAD, 22, 4, 26);
+    g.fillStyle = fg; g.font = '700 20px ' + fam; g.fillText(title, PAD + 14, 36);
+    g.fillStyle = fg; g.font = '600 13px ' + fam; g.fillText(filt, PAD, 66);
+    g.fillStyle = muted; g.font = '400 12px ' + fam; g.fillText(dline, PAD, 86);
+    const ln = (b, x1, y1, x2, y2) => { if (!b) return; g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    const rr = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.min(r, h / 2)); else g.rect(x, y, w, h); };
+    let y = HH; const x0 = PAD, top = y;
+    g.save(); rr(x0, top, tw, th, 14); g.clip();
+    rows.forEach((r) => {
+      if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, y, tw, r.h); }
+      r.cells.forEach((c) => {
+        const cx = x0 + cw.slice(0, c.col).reduce((a, b) => a + b, 0), w2 = cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0);
+        if (c.bg) { g.fillStyle = c.bg; g.fillRect(cx, y, w2, r.h); }
+        if (c.bt) ln(c.bt, cx, y + c.bt.w / 2, cx + w2, y + c.bt.w / 2);
+        if (c.bb) ln(c.bb, cx, y + r.h - c.bb.w / 2, cx + w2, y + r.h - c.bb.w / 2);
+        if (c.bl) ln(c.bl, cx + c.bl.w / 2, y, cx + c.bl.w / 2, y + r.h);
+        if (c.br) ln(c.br, cx + w2 - c.br.w / 2, y, cx + w2 - c.br.w / 2, y + r.h);
+        const tot = c.lines.length * c.lh; let ly = y + (r.h - tot) / 2 + c.lh / 2;
+        c.lines.forEach((l) => { const lw = l.reduce((a, q) => a + q.w, 0);
+          let lx = c.align === 'left' ? cx + c.pl : c.align === 'center' ? cx + (w2 - lw) / 2 : cx + w2 - c.pr - lw;
+          l.forEach((q) => {
+            if (q.bg) { g.fillStyle = q.bg; const bh = q.size + q.pv * 2 + 2; rr(lx, ly - bh / 2, q.w, bh, q.rad); g.fill(); }
+            g.globalAlpha = q.alpha; g.fillStyle = q.color; g.font = q.font; g.fillText(q.t, lx + (q.bg ? q.pl : 0), ly); lx += q.w; });
+          g.globalAlpha = 1; ly += c.lh; });
+      });
+      y += r.h;
+    });
+    g.restore();
+    g.strokeStyle = line; g.lineWidth = 1; rr(x0 + .5, top + .5, tw - 1, th - 1, 14); g.stroke();
+    g.fillStyle = muted; g.font = '400 11px ' + fam; g.fillText(stamp, PAD, y + 22);
+    const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+    const url = cv.toDataURL('image/png');
+    const clean = (x) => String(x || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const p = dash.params();
+    const name = ['Racing-Apple', clean(title), card.id === 'regions' ? '' : clean(p.region || 'Nasional'), clean(p.bu), last && last !== '—' ? clean(last) : ''].filter(Boolean).join('_') + '.png';
+    return {blob, url, name, rows: t.tBodies[0] ? Array.from(t.tBodies[0].rows).length : 0, w: cv.width, h: cv.height};
+  }
+
+  // jendela hasil
+  const msg = (k) => { const b = box(); if (!b) return; b.querySelectorAll('[data-capmsg]').forEach((m) => { m.hidden = m.getAttribute('data-capmsg') !== k; }); };
+  const acts = (on) => { const b = box(); if (!b) return {}; const f = cap.file;
+    const can = {share: !!(on && f && navigator.canShare && (() => { try { return navigator.canShare({files: [f]}); } catch (e) { return false; } })()),
+      copy: !!(on && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write), save: !!on};
+    b.querySelectorAll('[data-capact]').forEach((x) => { const a = x.getAttribute('data-capact'); if (a in can) x.hidden = !can[a]; });
+    return can; };
+  const open = () => { const b = box(); if (!b) return; b.hidden = false; if (typeof b.showPopover === 'function' && b.hasAttribute('popover')) { try { if (!b.matches(':popover-open')) b.showPopover(); } catch (e) { /* tampil biasa */ } } };
+  const close = () => { const b = box(); if (!b) return; try { if (b.matches(':popover-open')) b.hidePopover(); } catch (e) { /* sudah tertutup */ } b.hidden = true; };
+
+  dash.draw('capview', (el) => {
+    el.replaceChildren(); if (!cap.url) { el.textContent = '—'; return; }
+    const img = document.createElement('img'); img.src = cap.url; img.alt = 'Pratinjau ' + cap.name; el.append(img);
+  });
+  dash.draw('caprows', (el) => { el.textContent = cap.url ? String(cap.rows) : '—'; });
+
+  let busy = false;
+  document.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest && ev.target.closest('.ra-cap'); if (!btn || busy) return;
+    busy = true; btn.setAttribute('aria-busy', 'true'); cap.url = ''; cap.file = null; cap.blob = null; open(); acts(false); msg('busy'); dash.draw('capview'); dash.draw('caprows');
+    try { const r = await render(btn); if (!r || !r.blob) throw new Error('kosong');
+      Object.assign(cap, r); try { cap.file = new File([r.blob], r.name, {type: 'image/png'}); } catch (e) { cap.file = null; }
+      dash.draw('capview'); dash.draw('caprows'); acts(true); msg('ready'); }
+    catch (e) { console.error(e); msg('err'); }
+    finally { busy = false; btn.removeAttribute('aria-busy'); }
+  });
+  document.addEventListener('click', async (ev) => {
+    const a = ev.target.closest && ev.target.closest('[data-capact]'); if (!a || !a.closest('#ra-cap')) return; const k = a.getAttribute('data-capact');
+    if (k === 'close') { close(); return; }
+    if (!cap.blob) return;
+    if (k === 'share') { try { await navigator.share({files: [cap.file], title: cap.name.replace(/\.png$/, '')}); msg('shared'); }
+      catch (e) { if (e && e.name === 'AbortError') return; msg('noshare'); a.hidden = true; } return; }
+    if (k === 'copy') { try { await navigator.clipboard.write([new ClipboardItem({'image/png': cap.blob})]); msg('copied'); }
+      catch (e) { msg('nocopy'); a.hidden = true; } return; }
+    if (k === 'save' && !dl) { try { const u = URL.createObjectURL(cap.blob); const x = document.createElement('a'); x.href = u; x.download = cap.name; x.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); msg('saved'); } catch (e) { msg('nosave'); a.hidden = true; } return; }
+    if (k === 'save' && dl) { try { const r = await dl.save({filename: cap.name, data: cap.blob}); if (r === true || (r && r.status === 'saved')) msg('saved'); }
+      catch (e) { const c = e && e.code; if (c === 'declined') return; if (c === 'rate_limited') { msg('wait'); return; } msg('nosave'); a.hidden = true; } }
+  });
+  document.addEventListener('keydown', (ev) => { const b = box(); if (ev.key === 'Escape' && b && !b.hidden) close(); });
+  document.addEventListener('click', (ev) => { const b = box(); if (b && !b.hidden && ev.target === b) close(); });
+})();
 </script>
