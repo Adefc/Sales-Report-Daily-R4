@@ -475,6 +475,26 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
 .op-idb.warn,.bv-chip.warn,.op-pc.warn b,.op-pc.warn small{color:var(--color-warn)}
 .op-inck b{color:#ffa264}
 .bv-tip[hidden]{display:none}
+
+.op-fbar{gap:8px}
+.op-cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #ff8c42;background:color-mix(in srgb,#ff8c42 14%,transparent);color:var(--color-fg);border-radius:8px;padding:4px 10px;font:600 12px var(--bv-head);cursor:pointer}
+.op-cbtn::before{content:'';width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.op-cbtn:hover{background:color-mix(in srgb,#ff8c42 24%,transparent)}
+.op-cbtn[aria-busy="true"]{opacity:.6;cursor:progress}
+.op-capwrap{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:14px;z-index:120;background:var(--sv-dim,rgba(5,8,14,.6));display:flex;align-items:center;justify-content:center;color:var(--color-fg)}
+.op-capwrap[hidden]{display:none}
+.op-capwrap::backdrop{background:transparent}
+.op-capcard{width:100%;max-width:620px;max-height:100%;overflow:auto;background:var(--sv-solid,var(--color-panel));border:1px solid var(--color-border-line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.op-caphd{display:flex;align-items:center;justify-content:space-between;font:700 15px var(--bv-head)}
+.op-capx{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--color-border-line)}
+.op-capimg{min-height:60px;display:grid;place-items:center;color:var(--color-fg-muted);background:var(--color-bg);border-radius:10px;overflow:auto;max-height:55vh}
+.op-capimg img{display:block;width:100%;height:auto}
+.op-capmsg{margin:0;font-size:12.5px;color:var(--color-fg-muted)}.op-capmsg.bad{color:var(--color-bad)}
+.op-capacts{display:flex;flex-wrap:wrap;gap:8px}
+.op-capb{all:unset;cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--color-border-line);font:600 13px var(--bv-head);background:var(--sv-sec2,var(--color-panel));color:var(--color-fg);text-align:center;flex:1 1 140px}
+.op-capb.main{background:#ff8c42;border-color:#ff8c42;color:var(--sv-ink,#220e02)}
+.op-capb[hidden]{display:none}
+@media print{.op-cbtn,.op-capwrap{display:none!important}}
 </style>
 
 <div class="bv" lang="id">
@@ -661,12 +681,30 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
     <h3 class="op-sub">Tenor 6 · 12 · 24 bulan per provider<small data-draw="pvtensub">—</small></h3>
     <div style="overflow:auto" data-draw="pvten" data-source="storesku storesku_awal"></div>
     <h3 class="op-sub">Pencapaian provider per store<small data-draw="pvsub">—</small></h3>
-    <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
+    <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-pv" data-captitle="Pencapaian provider per store" data-capsub="pvsub" aria-label="Capture HD tabel pencapaian provider per store, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
     <div class="bv-scroll" style="max-height:620px" data-draw="pvstores" data-source="stores storesku storesku_awal info"></div>
     </div>
     <h3 class="op-sub">Review harian per store<small data-draw="pvdsub">—</small></h3>
-    <div class="op-fw" id="fw-pvd" data-title="Review harian per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-pvd" aria-label="Tampilkan review harian per store layar penuh"></button></div>
+    <div class="op-fw" id="fw-pvd" data-title="Review harian per store"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-pvd" data-captitle="Review harian per store" data-capsub="pvdsub" aria-label="Capture HD tabel review harian per store, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-pvd" aria-label="Tampilkan review harian per store layar penuh"></button></div>
     <div class="bv-scroll" style="max-height:620px" data-draw="pvdaily" data-source="storedaily storedaily_awal stores"></div>
+    </div>
+    <div class="op-capwrap" id="op-cap" popover="manual" hidden role="dialog" aria-label="Capture HD">
+      <div class="op-capcard">
+        <div class="op-caphd"><b>Capture HD</b><button type="button" class="op-capx" data-capact="close" aria-label="Tutup">✕</button></div>
+        <div class="op-capimg" data-draw="capview">—</div>
+        <p class="op-capmsg" data-capmsg="busy">Membuat gambar HD…</p>
+        <p class="op-capmsg" data-capmsg="ready" hidden>Gambar siap: semua baris dan kolom, resolusi 3x.</p>
+        <p class="op-capmsg" data-capmsg="hold" hidden>Tekan lama gambar di atas untuk menyimpan atau membagikannya.</p>
+        <p class="op-capmsg" data-capmsg="shared" hidden>Gambar sudah dikirim ke menu bagikan.</p>
+        <p class="op-capmsg" data-capmsg="copied" hidden>Gambar tersalin. Tempel (paste) di chat WhatsApp.</p>
+        <p class="op-capmsg" data-capmsg="saved" hidden>Gambar tersimpan. Buka WhatsApp, lalu lampirkan dari galeri atau file.</p>
+        <p class="op-capmsg" data-capmsg="wait" hidden>Masih ada jendela simpan yang terbuka. Coba lagi sebentar.</p>
+        <p class="op-capmsg bad" data-capmsg="noshare" hidden>Menu bagikan tidak tersedia di tampilan ini. Pakai Simpan PNG atau Salin gambar.</p>
+        <p class="op-capmsg bad" data-capmsg="nocopy" hidden>Salin gambar tidak didukung di tampilan ini. Pakai Simpan PNG.</p>
+        <p class="op-capmsg bad" data-capmsg="nosave" hidden>Simpan tidak tersedia di tampilan ini. Tekan lama gambar di atas untuk menyimpannya.</p>
+        <p class="op-capmsg bad" data-capmsg="err" hidden>Gambar gagal dibuat. Tutup lalu tekan Capture HD lagi.</p>
+        <div class="op-capacts"><button type="button" class="op-capb main" data-capact="share" hidden>Bagikan ke WhatsApp</button><button type="button" class="op-capb main" data-capact="save" hidden>Simpan PNG</button><button type="button" class="op-capb" data-capact="copy" hidden>Salin gambar</button></div>
+      </div>
     </div>
     <h3 class="op-sub">Ranking SKU terjual<small>unit dan value per SKU, ikut filter TSH &amp; provider di atas</small></h3>
     <div class="bv-scroll" style="max-height:520px" data-draw="pvsku" data-source="storesku storesku_awal"></div>
@@ -719,3 +757,4 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
 <script src="op-pdf.js"></script>
 <script src="op-cmp.js"></script>
 <script src="op-prov.js"></script>
+<script src="op-cap.js"></script>
