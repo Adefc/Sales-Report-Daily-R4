@@ -475,7 +475,8 @@
     rows.forEach(x=>{ var e=x.e, cls=x.ds>=7?'bad':'warn'; var st=B.mk('span','bv-store',e.store); st.title=e.store;
       var tr=row([[e.ero],[st],[e.tsh],[B.mk('b',cls,x.ds+' hari')],[x.never?B.mk('span','bad','belum jual bulan ini'):B.mk('span',null,dfmt(e.last_sale))],[B.f0(+e.tec)+' unit']]);
       tr.children[1].style.textAlign='left'; tr.children[2].style.textAlign='left'; body.append(tr); });
-    tb.append(body); wrap.append(tb); el.append(wrap); });
+    tb.append(body); wrap.append(tb); el.append(wrap);
+    var fw=el.closest&&el.closest('.bv-fswrap.bv-full'); if(fw&&B.fsRefit) setTimeout(()=>B.fsRefit(fw),30); });
   DW('erocount',el=>{ var f=eroFiltered(); el.textContent=f?f.length+' ERO':'—'; });
   DW('erorows',el=>{ var d=DD('ero'), sd=DD('stores'); el.replaceChildren(); if(d.status==='error'){ failRow(el,'Data ERO gagal dimuat.'); return; }
     var f=eroFiltered(); if(!f) return; var mtd={}; if(sd.status==='ok') sd.data.forEach(s=>mtd[s.store]=Number(s.mtd));
@@ -1115,7 +1116,7 @@
       setZ(w,Math.min(1.25,all?Math.min(zw,zh):zw)); if(box){ box.scrollTop=0; box.scrollLeft=0; } }
     function open(w){ if(cur&&cur!==w) close(cur); cur=w; w.classList.add('bv-full'); try{ w.querySelectorAll('table').forEach(t=>{ var hr=t.tHead&&t.tHead.rows[0], br=t.tBodies[0]&&t.tBodies[0].rows[0]; if(!hr||!br||hr.cells.length!==br.cells.length) return; for(var i=0;i<hr.cells.length;i++){ var a=getComputedStyle(br.cells[i]).textAlign; hr.cells[i].style.textAlign=a==='start'?'left':a==='end'?'right':a; } }); }catch(e){} if(root) root.classList.add('bv-hasfull');
       w.__fs=false; try{ if(w.requestFullscreen){ var p=w.requestFullscreen({navigationUI:'hide'}); w.__fs=true; if(p&&p.catch) p.catch(()=>{ w.__fs=false; }); } }catch(e){ w.__fs=false; }
-      setTimeout(()=>fit(w,false),60); setTimeout(()=>{ if(cur===w) fit(w,false); },420); }
+      var fa=w.getAttribute('data-fsfit')==='all'; setTimeout(()=>fit(w,fa),60); setTimeout(()=>{ if(cur===w) fit(w,fa); },420); }
     function close(w){ if(!w) return; w.classList.remove('bv-full'); var c=content(w); if(c) c.style.zoom=''; w.__z=1;
       if(cur===w) cur=null; if(root&&!document.querySelector('.bv-fswrap.bv-full')) root.classList.remove('bv-hasfull');
       try{ if(document.fullscreenElement===w&&document.exitFullscreen) document.exitFullscreen(); }catch(e){}
@@ -1125,7 +1126,8 @@
       if(a==='open') open(w); else if(a==='close') close(w); else if(a==='fitw') fit(w,false); else if(a==='fit') fit(w,true);
       else if(a==='in') setZ(w,(w.__z||1)*1.15); else if(a==='out') setZ(w,(w.__z||1)/1.15); });
     document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&cur) close(cur); });
-    document.addEventListener('fullscreenchange',()=>{ if(cur&&cur.__fs&&document.fullscreenElement!==cur) close(cur); else if(cur) setTimeout(()=>fit(cur,false),80); });
+    document.addEventListener('fullscreenchange',()=>{ if(cur&&cur.__fs&&document.fullscreenElement!==cur) close(cur); else if(cur) setTimeout(()=>{ if(cur) fit(cur,cur.getAttribute('data-fsfit')==='all'); },80); });
+    B.fsRefit=w=>{ if(cur===w) fit(w,w.getAttribute('data-fsfit')==='all'); };
   })();
 
   /* ===== Analisis tambahan (15/12): review harian, estimasi tertimbang hari, peluang insentif, diagnosis store, potensi AR ERO, kualitas data ===== */

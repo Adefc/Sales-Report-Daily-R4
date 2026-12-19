@@ -297,6 +297,12 @@
 .bv-eronos-sum span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 11px;border-radius:99px;border:1px solid currentColor;font-size:12px}
 .bv-eronos-sum b{font-family:var(--bv-head);font-size:14px}
 .bv-eronos-scroll{max-height:460px}
+/* layar penuh tabel ERO belum jual: semua baris tampil tanpa scroll dalam (untuk screenshot) */
+.bv-card.bv-fswrap.bv-eronos.bv-full{overflow:hidden}
+.bv-fswrap.bv-eronos.bv-full>h2,.bv-fswrap.bv-eronos.bv-full .bv-eronos-sum{flex:none}
+.bv-fswrap.bv-eronos.bv-full>[data-draw='eronosale']{flex:1;min-height:0;display:flex;flex-direction:column}
+.bv-fswrap.bv-eronos.bv-full .bv-eronos-scroll{flex:1;min-height:0;max-height:none!important;overflow:auto;opacity:1!important;transform:none!important}
+.bv .bv-fswrap.bv-eronos.bv-full .bv-eronos-scroll{background:#10141d}
 /* komparasi 2 TSH */
 .bv-cmp{min-height:120px}
 .bv-cmp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
@@ -724,7 +730,7 @@
         <tbody data-draw='erorows'></tbody>
       </table>
     </div></div>
-    <div class='bv-card bv-eronos bv-noprint' id='ero-nosale'><h2>ERO belum jual TecPro ≥ 3 hari<small>urut dari yang paling lama · 1–2 hari masih wajar (off / libur) · ikut filter TSH</small></h2><div data-draw='eronosale' data-source='ero info'></div></div>
+    <div class='bv-card bv-eronos bv-fswrap bv-noprint' id='ero-nosale' data-fsfit='all'><div class='bv-fsbar bv-noprint'><button type='button' class='bv-fsbtn' data-fs='open' title='Lihat tabel ini layar penuh (untuk screenshot)' aria-label='Layar penuh'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/></svg></button><span class='bv-fsctl'><button type='button' data-fs='fitw'>Pas lebar</button><button type='button' data-fs='fit'>Semua 1 layar</button><button type='button' data-fs='out' aria-label='Perkecil'>−</button><button type='button' data-fs='in' aria-label='Perbesar'>+</button><button type='button' data-fs='close' class='x'>Tutup ✕</button></span></div><h2>ERO belum jual TecPro ≥ 3 hari<small>urut dari yang paling lama · 1–2 hari masih wajar (off / libur) · ikut filter TSH</small></h2><div data-draw='eronosale' data-source='ero info'></div></div>
 
     <div class='bv-sec' id='sorotan'><h2>Sorotan</h2><p>Ikut filter TSH di atas.</p></div>
     <div class='bv-grid4'>
