@@ -15,6 +15,7 @@
   const fontOf = (cs, px) => (cs.fontStyle === 'italic' ? 'italic ' : '') + cs.fontWeight + ' ' + (px || cs.fontSize) + ' ' + cs.fontFamily;
   const solidBg = (el) => { for (let p = el; p; p = p.parentElement) { const b = rgba(getComputedStyle(p).backgroundColor); if (b && !/,\s*0?\.\d+\)$/.test(b)) return b; } return '#161a24'; };
 
+  const HINT = /\s*(?:·\s*)?\(?klik[^·)]*\)?/gi;
   function readTable(t) {
     const rows = []; const ctx = document.createElement('canvas').getContext('2d');
     const measure = (font, s) => { ctx.font = font; return ctx.measureText(s).width; };
@@ -22,18 +23,24 @@
       if (tr.hidden || getComputedStyle(tr).display === 'none') return;
       const cells = [];
       Array.from(tr.cells).forEach((td) => {
-        const cs = getComputedStyle(td); const lines = []; if (cs.display === 'none') return;
+        const cs = getComputedStyle(td); if (cs.display === 'none') return;
         const run = (el, text) => { const s = getComputedStyle(el); const op = parseFloat(s.opacity); return { t: text, font: fontOf(s), color: rgba(s.color) || '#fff', alpha: isNaN(op) ? 1 : op, size: parseFloat(s.fontSize) }; };
-        {
-          const line = []; td.childNodes.forEach((n) => { if (n.nodeType === 3) { if (n.textContent) line.push(run(td, n.textContent.replace(/\s+/g, ' '))); } else if (n.nodeType === 1 && getComputedStyle(n).display !== 'none') { const s = n.textContent.replace(/\s+/g, ' '); if (s.trim()) line.push(run(n, s)); } });
-          let txt = line.map((r) => r.t).join('');
-          if (td.classList.contains('sortable') && !td.classList.contains('sorted')) txt = txt.trim();
-          if (line.length) { line[0].t = line[0].t.replace(/^\s+/, ''); line[line.length - 1].t = line[line.length - 1].t.replace(/\s+$/, ''); }
-          lines.push(txt ? line : []);
-        }
+        // satu baris per blok; antar elemen inline diberi spasi; teks petunjuk "klik untuk ..." dibuang
+        const lines = []; let line = [];
+        const push = (r) => { r.t = r.t.replace(HINT, '').replace(/\s*·\s*$/, ''); if (!r.t.trim()) return;
+          const prev = line[line.length - 1]; if (prev && !/\s$/.test(prev.t) && !/^\s/.test(r.t)) r.t = ' ' + r.t; line.push(r); };
+        const brk = () => { if (line.length) { line[0].t = line[0].t.replace(/^\s+/, ''); line[line.length - 1].t = line[line.length - 1].t.replace(/\s+$/, ''); lines.push(line); } line = []; };
+        td.childNodes.forEach((n) => {
+          if (n.nodeType === 3) { const x = n.textContent.replace(/\s+/g, ' '); if (x.trim()) push(run(td, x)); return; }
+          if (n.nodeType !== 1) return; const ns = getComputedStyle(n); if (ns.display === 'none' || n.hidden) return;
+          const x = (n.textContent || '').replace(/\s+/g, ' ').trim(); if (!x) return;
+          const block = /^(block|flex|grid|list-item|table)$/.test(ns.display) || n.tagName === 'BR';
+          if (block) brk(); push(run(n, x)); if (block) brk();
+        });
+        brk();
         lines.forEach((ln) => ln.forEach((r) => { r.w = measure(r.font, r.t); }));
         const bd = (side) => { const w = parseFloat(cs['border' + side + 'Width']); const c = rgba(cs['border' + side + 'Color']); return w > 0 && c && cs['border' + side + 'Style'] !== 'none' ? { w, c } : null; };
-        cells.push({ lines, span: td.colSpan || 1, align: cs.textAlign === 'center' ? 'center' : (cs.textAlign === 'left' || cs.textAlign === 'start') ? 'left' : 'right',
+        cells.push({ lines, span: td.colSpan || 1, rspan: Math.max(1, td.rowSpan || 1), align: cs.textAlign === 'center' ? 'center' : (cs.textAlign === 'left' || cs.textAlign === 'start') ? 'left' : 'right',
           bg: rgba(cs.backgroundColor), pl: parseFloat(cs.paddingLeft) || 8, pr: parseFloat(cs.paddingRight) || 8, pt: parseFloat(cs.paddingTop) || 8, pb: parseFloat(cs.paddingBottom) || 8,
           lh: Math.max(...lines.map((ln) => Math.max(12, ...ln.map((r) => r.size))), 12) * 1.32,
           bt: bd('Top'), bb: bd('Bottom'), bl: bd('Left'), br: bd('Right') });
@@ -44,17 +51,32 @@
   }
 
   function layout(rows) {
-    const n = Math.max(...rows.map((r) => r.cells.reduce((a, c) => a + c.span, 0)));
+    // posisi kolom dengan memperhitungkan rowspan & colspan (sel dari baris atas yang menjorok ke bawah)
+    const occ = rows.map(() => []);
+    rows.forEach((r, i) => { let k = 0; r.cells.forEach((c) => {
+      while (occ[i][k]) k++; c.col = k; c.row = i; c.rspan = Math.min(c.rspan, rows.length - i);
+      for (let a = 0; a < c.rspan; a++) for (let b = 0; b < c.span; b++) occ[i + a][k + b] = true;
+      k += c.span; }); });
+    const n = Math.max(1, ...occ.map((o) => o.length));
     const cw = new Array(n).fill(0);
     const need = (c) => Math.ceil(c.pl + c.pr + Math.max(0, ...c.lines.map((ln) => ln.reduce((a, r) => a + r.w, 0)))) + 2;
-    rows.forEach((r) => { let k = 0; r.cells.forEach((c) => { c.col = k; if (c.span === 1) cw[k] = Math.max(cw[k], need(c)); k += c.span; }); });
+    const hNeed = (c) => Math.ceil(c.pt + c.pb + Math.max(1, c.lines.length) * c.lh);
+    rows.forEach((r) => r.cells.forEach((c) => { if (c.span === 1) cw[c.col] = Math.max(cw[c.col], need(c)); }));
     rows.forEach((r) => r.cells.forEach((c) => { if (c.span > 1) { const have = cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0); const ex = need(c) - have; if (ex > 0) for (let j = 0; j < c.span; j++) cw[c.col + j] += Math.ceil(ex / c.span); } }));
-    rows.forEach((r) => { r.h = Math.ceil(Math.max(...r.cells.map((c) => c.pt + c.pb + Math.max(1, c.lines.length) * c.lh))); });
+    rows.forEach((r) => { const one = r.cells.filter((c) => c.rspan === 1); r.h = one.length ? Math.max(...one.map(hNeed)) : 0; });
+    rows.forEach((r, i) => r.cells.forEach((c) => { if (c.rspan > 1) { const have = rows.slice(i, i + c.rspan).reduce((a, x) => a + x.h, 0); const ex = hNeed(c) - have; if (ex > 0) rows[i + c.rspan - 1].h += ex; } }));
+    rows.forEach((r) => { if (!r.h) r.h = 20; });
     return cw;
   }
 
+  // bungkus teks ke lebar maksimum (untuk judul / filter di atas tabel)
+  const wrap = (g, font, text, maxW) => { g.font = font; const out = []; let cur = '';
+    String(text || '').split(/(\s+·\s+|\s+)/).forEach((tok) => { const tryS = cur + tok; if (cur && g.measureText(tryS.trimEnd()).width > maxW && tok.trim()) { out.push(cur.trim()); cur = tok.replace(/^\s*·\s*/, '').trimStart(); } else cur = tryS; });
+    if (cur.trim()) out.push(cur.trim()); return out; };
+
   const txt = (el) => (el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '');
-  const selTxt = (s) => (s && s.selectedOptions && s.selectedOptions[0] ? txt(s.selectedOptions[0]) : '');
+  const selTxt = (s) => (s && s.selectedOptions && s.selectedOptions[0] ? txt(s.selectedOptions[0]).replace(HINT, '').trim() : '');
+  const labTxt = (s) => { const lab = s.closest('label'); if (!lab) return ''; let x = ''; lab.childNodes.forEach((n) => { if (n.nodeType === 3) x += n.textContent; else if (n.nodeType === 1 && n.tagName !== 'SELECT' && !n.contains(s)) x += n.textContent; }); return x.replace(/\s+/g, ' ').trim(); };
   const tableOf = (btn) => { const bar = btn.closest('.fx-fbar'); let n = bar && bar.nextElementSibling;
     while (n && !n.querySelector('table') && !n.matches('.fx-fbar')) n = n.nextElementSibling;
     return { bar, wrap: n, t: n && n.querySelector('table') }; };
@@ -67,58 +89,61 @@
     const { bar, t } = tableOf(btn); if (!t) return null;
     const rows = readTable(t); if (!rows.length) return null; const cw = layout(rows);
     const tb = toolOf(bar); const parts = [];
-    if (tb) { tb.querySelectorAll('select').forEach((s) => { const v = selTxt(s); const lab = s.closest('label'); const l = lab ? txt(lab).replace(v, '').trim() : '';
+    if (tb) { tb.querySelectorAll('select').forEach((s) => { const v = selTxt(s); const l = labTxt(s);
         if (v && !/^Semua/i.test(v)) parts.push((l ? l + ' ' : '') + v); });
       tb.querySelectorAll('input[type="search"]').forEach((i) => { if (i.value.trim()) parts.push('Cari "' + i.value.trim() + '"'); }); }
-    const card = bar.closest('.fx-card'); const small = card ? txt(card.querySelector('h3.t small')) : '';
+    const card = bar.closest('.fx-card'); const small = card ? txt(card.querySelector('h3.t small')).replace(HINT, '').replace(/\s*·\s*$/, '') : '';
     const secs = [{ t, rows, cw, tw: cw.reduce((a, b) => a + b, 0), th: rows.reduce((a, r) => a + r.h, 0), title: '', sub: [parts.join('  ·  '), small].filter(Boolean).join('  ·  ') }];
     const root = t.closest('.fx') || document.body; const rcs = getComputedStyle(root);
     const bg = solidBg(t.parentElement || t); const fg = rgba(rcs.getPropertyValue('--color-fg').trim()) || rgba(getComputedStyle(t).color) || '#f4f0ee';
     const muted = rgba(rcs.getPropertyValue('--color-fg-muted').trim()) || fg; const line = rgba(rcs.getPropertyValue('--color-border-line').trim()) || 'rgba(128,128,128,.3)';
     const head = rcs.getPropertyValue('--h').trim() || rcs.fontFamily; const body = rcs.getPropertyValue('--s').trim() || rcs.fontFamily;
-    const gf = []; document.querySelectorAll('select[data-draw="filter"][data-param]').forEach((s) => { const lab = s.closest('label'); const v = selTxt(s); const l = lab ? txt(lab).replace(v, '').trim() : s.getAttribute('data-param');
-      if (v) gf.push(l + ' ' + v); });
+    const gf = []; document.querySelectorAll('select[data-draw="filter"][data-param]').forEach((s) => { const v = selTxt(s); const l = labTxt(s) || s.getAttribute('data-param');
+      if (v && !/^Semua/i.test(v)) gf.push(l + ' ' + v); });
     const cut = cutLabel();
     const title = btn.getAttribute('data-captitle') || 'Tabel';
-    const filt = [cut ? 'Review ' + cut : '', gf.join('  ·  ')].filter(Boolean).join('  ·  ');
+    const filt = [cut ? 'Review ' + cut : '', gf.length ? gf.join('  ·  ') : 'Semua Region 4'].filter(Boolean).join('  ·  ');
     const now = new Date(); const stamp = 'Sales & Financing Daily Review  ·  dibuat ' + now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    const PAD = 24, HH = 78, SH = secs[0].sub ? 26 : 4, GAP = 26;
-    const mz = document.createElement('canvas').getContext('2d'); const tw = (f, x) => { mz.font = f; return mz.measureText(x || '').width; };
-    const W = Math.ceil(Math.max(...secs.map((s) => s.tw), 420, tw('700 20px ' + head, title) + 14, tw('600 13px ' + body, filt), ...secs.map((s) => tw('400 12px ' + body, s.sub)))) + PAD * 2, H = HH + secs.reduce((a, s) => a + SH + s.th + GAP, 0) - GAP + PAD + 30;
+    const PAD = 24, GAP = 26; const s0 = secs[0];
+    // lebar gambar = lebar tabel (min 420); judul, filter dan keterangan dibungkus ke lebar itu
+    const W = Math.max(s0.tw, 420) + PAD * 2, TW = W - PAD * 2;
+    const mz = document.createElement('canvas').getContext('2d');
+    const tl = wrap(mz, '700 20px ' + head, title, TW - 14), fl = wrap(mz, '600 13px ' + body, filt, TW), sl = wrap(mz, '400 12px ' + body, s0.sub, TW), stl = wrap(mz, '400 11px ' + body, stamp, TW);
+    const HH = 14 + tl.length * 26 + 6 + fl.length * 18 + (sl.length ? 4 + sl.length * 16 : 0) + 10;
+    const H = HH + s0.th + 14 + stl.length * 15 + PAD;
     const S = Math.max(1, Math.min(3, Math.sqrt(30e6 / (W * H)), 16000 / W, 16000 / H));
     const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
     const g = cv.getContext('2d'); g.scale(S, S); g.textBaseline = 'middle';
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#ff8c42'; g.fillRect(PAD, 22, 4, 26);
-    g.fillStyle = fg; g.font = '700 20px ' + head; g.fillText(title, PAD + 14, 36);
-    g.fillStyle = fg; g.font = '600 13px ' + body; g.fillText(filt, PAD, 64);
+    let y = 14;
+    g.fillStyle = '#ff8c42'; g.fillRect(PAD, y + 1, 4, tl.length * 26 - 2);
+    g.fillStyle = fg; g.font = '700 20px ' + head; tl.forEach((x) => { g.fillText(x, PAD + 14, y + 13); y += 26; });
+    y += 6; g.fillStyle = fg; g.font = '600 13px ' + body; fl.forEach((x) => { g.fillText(x, PAD, y + 9); y += 18; });
+    if (sl.length) { y += 4; g.fillStyle = muted; g.font = '400 12px ' + body; sl.forEach((x) => { g.fillText(x, PAD, y + 8); y += 16; }); }
+    y = HH;
     const ln = (b, x1, y1, x2, y2) => { if (!b) return; g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
-    let y = HH;
     secs.forEach((s) => {
-      if (s.sub) { g.fillStyle = muted; g.font = '400 12px ' + body; g.fillText(s.sub, PAD, y + 12); }
-      y += SH; const x0 = PAD, top = y;
+      const x0 = PAD, top = y; const ys = []; let yy = top; s.rows.forEach((r) => { ys.push(yy); yy += r.h; });
+      const cx = (c) => x0 + s.cw.slice(0, c.col).reduce((a, b) => a + b, 0), cwid = (c) => s.cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0);
+      const chh = (c) => s.rows.slice(c.row, c.row + c.rspan).reduce((a, r) => a + r.h, 0);
       g.save(); g.beginPath(); g.rect(x0, top, s.tw, s.th); g.clip();
-      s.rows.forEach((r) => {
-        if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, y, s.tw, r.h); }
-        r.cells.forEach((c) => {
-          const cx = x0 + s.cw.slice(0, c.col).reduce((a, b) => a + b, 0), w2 = s.cw.slice(c.col, c.col + c.span).reduce((a, b) => a + b, 0);
-          if (c.bg) { g.fillStyle = c.bg; g.fillRect(cx, y, w2, r.h); }
-          if (c.bt) ln(c.bt, cx, y + c.bt.w / 2, cx + w2, y + c.bt.w / 2);
-          if (c.bb) ln(c.bb, cx, y + r.h - c.bb.w / 2, cx + w2, y + r.h - c.bb.w / 2);
-          if (c.bl) ln(c.bl, cx + c.bl.w / 2, y, cx + c.bl.w / 2, y + r.h);
-          if (c.br) ln(c.br, cx + w2 - c.br.w / 2, y, cx + w2 - c.br.w / 2, y + r.h);
-          const tot = c.lines.length * c.lh; let ly = y + (r.h - tot) / 2 + c.lh / 2;
-          c.lines.forEach((l) => { const lw = l.reduce((a, q) => a + q.w, 0);
-            let lx = c.align === 'left' ? cx + c.pl : c.align === 'center' ? cx + (w2 - lw) / 2 : cx + w2 - c.pr - lw;
-            l.forEach((q) => { g.globalAlpha = q.alpha; g.fillStyle = q.color; g.font = q.font; g.fillText(q.t, lx, ly); lx += q.w; }); g.globalAlpha = 1; ly += c.lh; });
-        });
-        y += r.h;
-      });
+      s.rows.forEach((r, i) => { if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, ys[i], s.tw, r.h); } });
+      s.rows.forEach((r, i) => r.cells.forEach((c) => { const X = cx(c), w2 = cwid(c), Y = ys[i], h2 = chh(c);
+        if (c.bg) { g.fillStyle = c.bg; g.fillRect(X, Y, w2, h2); }
+        if (c.bt) ln(c.bt, X, Y + c.bt.w / 2, X + w2, Y + c.bt.w / 2);
+        if (c.bb) ln(c.bb, X, Y + h2 - c.bb.w / 2, X + w2, Y + h2 - c.bb.w / 2);
+        if (c.bl) ln(c.bl, X + c.bl.w / 2, Y, X + c.bl.w / 2, Y + h2);
+        if (c.br) ln(c.br, X + w2 - c.br.w / 2, Y, X + w2 - c.br.w / 2, Y + h2);
+        const tot = c.lines.length * c.lh; let ly = Y + (h2 - tot) / 2 + c.lh / 2;
+        c.lines.forEach((l) => { const lw = l.reduce((a, q) => a + q.w, 0);
+          let lx = c.align === 'left' ? X + c.pl : c.align === 'center' ? X + (w2 - lw) / 2 : X + w2 - c.pr - lw;
+          l.forEach((q) => { g.globalAlpha = q.alpha; g.fillStyle = q.color; g.font = q.font; g.fillText(q.t, lx, ly); lx += q.w; }); g.globalAlpha = 1; ly += c.lh; });
+      }));
       g.restore();
       g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.roundRect ? g.roundRect(x0 + .5, top + .5, s.tw - 1, s.th - 1, 10) : g.rect(x0 + .5, top + .5, s.tw - 1, s.th - 1); g.stroke();
-      y += GAP;
+      y += s.th;
     });
-    g.fillStyle = muted; g.font = '400 11px ' + body; g.fillText(stamp, PAD, y - GAP + 22);
+    y += 14; g.fillStyle = muted; g.font = '400 11px ' + body; stl.forEach((x) => { g.fillText(x, PAD, y + 7); y += 15; });
     const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
     const url = cv.toDataURL('image/png');
     const clean = (x) => String(x || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
