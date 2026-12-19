@@ -65,8 +65,8 @@
       const gap = target ? thrT - mtd : null;
       return { code: s.code, store: s.store, tsh: s.tsh, target, mtd, ach: target ? mtd / target : null, est, est_pct: target ? est / target : null,
         gap, wt: target * (wk ? wk.f : 0), wthr: thrT * (wk ? wk.f : 0), ws: wsold.get(s.code) || 0,
-        need100: target && left > 0 && sd ? Math.max(0, target * wk.f - (wsold.get(s.code) || 0)) / left : null,
-        needthr: target && left > 0 && sd ? Math.max(0, thrT * wk.f - (wsold.get(s.code) || 0)) / left : null,
+        need100: target && left > 0 ? Math.max(0, target - mtd) / left : null,
+        needthr: target && left > 0 ? Math.max(0, gap) / left : null,
         t6: t['6 Bulan'], t12: t['12 Bulan'], t24: t['24 Bulan'], unit: t.unit };
     });
   }
@@ -84,7 +84,7 @@
 
   // ---------- subtitle
   dash.draw('pvsub', (el) => { const i = info(); const op = pvOp(); const wk = weekInfo(i); markOp();
-    el.textContent = (op === 'SEMUA' ? 'semua provider · threshold Indosat & XL 80%, Telkomsel 70%' : SHORT[op] + ' · threshold ' + Math.round(THR[op] * 100) + '%') + (i ? ' · data s/d ' + OP.dshort(i.cutoff) + ' · sisa ' + i.days_left + ' hari' : '') + (wk ? ' · butuh/hari = target ' + wk.label + ' (' + OP.dshort(wk.from) + '–' + OP.dshort(wk.to) + ') dibagi sisa ' + wk.left + ' hari minggu ini' : ''); });
+    el.textContent = (op === 'SEMUA' ? 'semua provider · threshold Indosat & XL 80%, Telkomsel 70%' : SHORT[op] + ' · threshold ' + Math.round(THR[op] * 100) + '%') + (i ? ' · data s/d ' + OP.dshort(i.cutoff) + ' · sisa ' + i.days_left + ' hari' : '') + (wk ? ' · butuh/hari = kekurangan target bulan (100% / threshold) dibagi sisa ' + wk.left + ' hari ' + wk.label + ' (s/d ' + OP.dshort(wk.to) + ')' : ''); });
 
   // ---------- tenor summary per provider
   dash.draw('pvten', (el) => {
@@ -131,8 +131,7 @@
     ['target', 'mtd', 'est', 't6', 't12', 't24', 'unit'].forEach((k) => { T[k] = d3.sum(d, (x) => x[k] || 0); });
     const thrT = d3.sum(d, (x) => (x.target ? x.gap + x.mtd : 0));
     T.ach = T.target ? T.mtd / T.target : null; T.est_pct = T.target ? T.est / T.target : null; T.gap = T.target ? thrT - T.mtd : null;
-    const hasW = d.some((x) => x.need100 != null); ['wt', 'wthr', 'ws'].forEach((k) => { T[k] = d3.sum(d, (x) => (x.target ? x[k] || 0 : 0)); });
-    T.need100 = T.target && left > 0 && hasW ? Math.max(0, T.wt - T.ws) / left : null; T.needthr = T.target && left > 0 && hasW ? Math.max(0, T.wthr - T.ws) / left : null;
+    T.need100 = T.target && left > 0 ? Math.max(0, T.target - T.mtd) / left : null; T.needthr = T.target && left > 0 ? Math.max(0, T.gap) / left : null;
     line(T, 'Σ', true);
     el.append(t);
   });
