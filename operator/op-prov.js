@@ -8,7 +8,7 @@
   const SHORT = { Indosat: 'Indosat', 'XL Axiata': 'XL', Telkomsel: 'Telkomsel', SEMUA: 'Semua' };
   const THR = { Indosat: 0.8, 'XL Axiata': 0.8, Telkomsel: 0.7 };
   const TENS = ['6 Bulan', '12 Bulan', '24 Bulan'];
-  const st = OP.pv = { op: 'XL Axiata', tsh: null, sort: 'est_pct', dir: -1, dsort: 'total', ddir: -1, ksort: 'qty', kdir: -1 };
+  const st = OP.pv = { op: 'SEMUA', tsh: null, sort: 'est_pct', dir: -1, dsort: 'total', ddir: -1, ksort: 'qty', kdir: -1 };
 
   const pvOp = () => st.op;
   const pvTsh = () => (st.tsh == null ? P().tsh || '' : st.tsh);
