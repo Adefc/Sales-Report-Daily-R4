@@ -30,7 +30,7 @@
         const st = td.querySelector('.bv-store');
         if (st) { lines.push([run(st, (st.title || st.textContent || '').trim())]); const tg = td.querySelector('.bv-tag'); if (tg && tg.textContent.trim()) lines.push([run(tg, tg.textContent.trim())]); }
         else {
-          const line = []; td.childNodes.forEach((n) => { if (n.nodeType === 3) { if (n.textContent) line.push(run(td, n.textContent)); } else if (n.nodeType === 1) { const s = n.textContent; if (s) line.push(run(n, s)); } });
+          const line = []; const walk = (el) => el.childNodes.forEach((n) => { if (n.nodeType === 3) { if (n.textContent) line.push(run(el, n.textContent)); } else if (n.nodeType === 1) { if (n.children && n.children.length) walk(n); else if (n.textContent) line.push(run(n, n.textContent)); } }); walk(td);
           let txt = line.map((r) => r.t).join('');
           if (td.classList.contains('sortable') && !td.classList.contains('sorted')) txt = txt.trim();
           if (line.length) { line[0].t = line[0].t.replace(/^\s+/, ''); line[line.length - 1].t = line[line.length - 1].t.replace(/\s+$/, ''); }

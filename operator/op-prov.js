@@ -123,8 +123,9 @@
       const nm = OP.el('div'); const sn = OP.el('span', 'bv-store', x.store); sn.title = x.store; nm.append(sn); if (!tot) nm.append(OP.el('span', 'bv-tag', x.code)); add(nm, 'l');
       add(x.target ? OP.rp(x.target) : 'tanpa target', x.target ? '' : 'mute'); add(OP.el('b', null, OP.rp(x.mtd))); add(pc(x.ach)); add(OP.rp(x.est)); add(pc(x.est_pct));
       add(x.gap == null ? '—' : x.gap <= 0 ? '(' + OP.rp(-x.gap) + ')' : OP.rp(x.gap), x.gap == null ? 'mute' : x.gap <= 0 ? 'ok' : 'bad');
-      add(x.need100 == null ? '—' : x.need100 <= 0 ? 'tercapai' : OP.rp(x.need100), x.need100 == null ? 'mute' : x.need100 <= 0 ? 'ok' : '');
-      add(x.needthr == null ? '—' : x.needthr <= 0 ? 'tercapai' : OP.rp(x.needthr), x.needthr == null ? 'mute' : x.needthr <= 0 ? 'ok' : 'warn op-pvhl');
+      const withGap = (v, g) => { const sp = OP.el('span'); sp.append(document.createTextNode(OP.rp(v)), OP.el('small', 'op-gap', ' (gap ' + OP.rp(g) + ')')); return sp; };
+      add(x.need100 == null ? '—' : x.need100 <= 0 ? 'tercapai' : withGap(x.need100, x.target - x.mtd), x.need100 == null ? 'mute' : x.need100 <= 0 ? 'ok' : '');
+      add(x.needthr == null ? '—' : x.needthr <= 0 ? 'tercapai' : withGap(x.needthr, x.gap), x.needthr == null ? 'mute' : x.needthr <= 0 ? 'ok' : 'warn op-pvhl');
       [x.t6, x.t12, x.t24].forEach((v) => add(OP.num(v), v ? '' : 'op-z')); add(OP.el('b', null, OP.num(x.unit))); };
     d.forEach((x, k) => line(x, String(k + 1)));
     const i = info(), wkT = weekInfo(i), left = wkT ? wkT.left : 0; const T = { store: 'GRAND TOTAL (' + d.length + ' store)' };
