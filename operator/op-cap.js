@@ -22,6 +22,7 @@
     const rows = []; const ctx = document.createElement('canvas').getContext('2d');
     const measure = (font, s) => { ctx.font = font; return ctx.measureText(s).width; };
     Array.from(t.rows).forEach((tr) => {
+      if (tr.hidden || getComputedStyle(tr).display === 'none') return;
       const cells = [];
       Array.from(tr.cells).forEach((td) => {
         const cs = getComputedStyle(td); const lines = [];
@@ -62,37 +63,47 @@
     const ids = (btn.getAttribute('data-cap') || '').split(/\s+/).filter(Boolean);
     const titles = (btn.getAttribute('data-captitles') || '').split('|'), subs = (btn.getAttribute('data-capsubs') || '').split('|');
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* font default */ }
-    const secs = []; ids.forEach((id, k) => { const w = document.getElementById(id); const t = w && w.querySelector('table'); if (!t) return;
-      const rows = readTable(t); const cw = layout(rows); const se = document.querySelector('[data-draw="' + (subs[k] || '') + '"]');
-      secs.push({ t, rows, cw, tw: cw.reduce((a, b) => a + b, 0), th: rows.reduce((a, r) => a + r.h, 0), title: titles[k] || '', sub: se ? se.textContent.trim() : '' }); });
+    const info = OP.rows ? (OP.rows('info') || [])[0] : null;
+    const defSub = info ? 'data s/d ' + (OP.dshort ? OP.dshort(info.cutoff) : info.cutoff) + ' · sisa ' + info.days_left + ' hari' : '';
+    const headOf = (t, box) => { for (let el = t.parentElement; el && el !== box.parentElement; el = el.parentElement) { const h = el.querySelector(':scope > .hd b, :scope > h2, :scope > h3'); if (h) return (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent).trim(); } return ''; };
+    const secs = []; ids.forEach((id, k) => { const w = document.getElementById(id); if (!w) return;
+      const tabs = Array.from(w.querySelectorAll('table')).filter((t) => t.offsetParent !== null || t.getClientRects().length);
+      tabs.forEach((t, j) => { const rows = readTable(t); if (!rows.length) return; const cw = layout(rows);
+        const se = subs[k] ? document.querySelector('[data-draw="' + subs[k] + '"]') : null;
+        const ttl = titles[k] || (tabs.length > 1 ? headOf(t, w) : '');
+        const sub = se ? se.textContent.trim() : (ids.length > 1 && !j ? defSub : '');
+        secs.push({ t, rows, cw, tw: cw.reduce((a, b) => a + b, 0), th: rows.reduce((a, r) => a + r.h, 0), title: ttl, sub }); }); });
     if (!secs.length) return null;
     const t0 = secs[0].t; const root = t0.closest('.bv') || document.body; const rcs = getComputedStyle(root);
     const bg = solidBg(t0.parentElement || t0); const fg = rgba(rcs.getPropertyValue('--color-fg').trim()) || rgba(getComputedStyle(t0).color) || '#f4f0ee';
     const muted = rgba(rcs.getPropertyValue('--color-fg-muted').trim()) || fg; const line = rgba(rcs.getPropertyValue('--color-border-line').trim()) || 'rgba(128,128,128,.3)';
     const head = rcs.getPropertyValue('--bv-head').trim() || rcs.fontFamily; const body = rcs.getPropertyValue('--bv-sans').trim() || rcs.fontFamily;
     // judul & filter
-    const p = OP.p ? OP.p() : {}; const terrSel = document.getElementById('f-terr'); const tshSel = document.querySelector('select[data-draw="pvtsh"]');
-    const opName = SHORT[(OP.pv && OP.pv.op) || 'SEMUA'] || '';
+    const pvs = btn.getAttribute('data-capscope') === 'pv';
+    const p = OP.p ? OP.p() : {}; const terrSel = document.getElementById('f-terr'); const tshSel = pvs ? document.querySelector('select[data-draw="pvtsh"]') : document.getElementById('f-tsh');
+    const iop = btn.closest('.op-fw, .bv-card') && btn.closest('.op-fw, .bv-card').querySelector('.op-iop[aria-pressed="true"]');
+    const opName = pvs ? SHORT[(OP.pv && OP.pv.op) || 'SEMUA'] || '' : iop ? (/^All|^Semua/.test(iop.textContent.trim()) ? 'Semua provider' : iop.textContent.trim()) : SHORT[p.op || 'SEMUA'] || '';
     const terr = terrSel && terrSel.selectedOptions[0] ? terrSel.selectedOptions[0].text : (p.region || '');
     const tsh = tshSel && tshSel.selectedOptions[0] ? tshSel.selectedOptions[0].text : '';
     const title = btn.getAttribute('data-captitle') || secs[0].title || 'Tabel';
-    const filt = ['Territory ' + terr, tsh ? (/^Semua/.test(tsh) ? tsh : 'TSH ' + tsh) : '', opName ? (opName === 'Semua provider' ? opName : 'Provider ' + opName) : ''].filter(Boolean).join('  ·  ');
+    const filt = ['Territory ' + terr, btn.getAttribute('data-capscope') === 'cmp' ? '' : tsh ? (/^Semua/.test(tsh) ? tsh : 'TSH ' + tsh) : 'Semua TSH', opName ? (opName === 'Semua provider' ? opName : 'Provider ' + opName) : ''].filter(Boolean).join('  ·  ');
+    const filtLine = filt + (!secs.some((x) => x.sub) && defSub ? '  ·  ' + defSub : '');
     const now = new Date(); const stamp = 'Operator Performance Dashboard  ·  dibuat ' + now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     const PAD = 24, HH = 78, SH = 50, GAP = 26;
-    const W = Math.max(...secs.map((s) => s.tw)) + PAD * 2, H = HH + secs.reduce((a, s) => a + SH + s.th + GAP, 0) - GAP + PAD + 30;
+    const W = Math.max(...secs.map((s) => s.tw)) + PAD * 2, H = HH + secs.reduce((a, s) => a + (s.title && s.sub ? SH : s.title || s.sub ? 28 : 4) + s.th + GAP, 0) - GAP + PAD + 30;
     const S = Math.max(1, Math.min(3, Math.sqrt(30e6 / (W * H)), 16000 / W, 16000 / H));
     const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
     const g = cv.getContext('2d'); g.scale(S, S); g.textBaseline = 'middle';
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.fillStyle = '#ff8c42'; g.fillRect(PAD, 22, 4, 26);
     g.fillStyle = fg; g.font = '700 20px ' + head; g.fillText(title, PAD + 14, 36);
-    g.fillStyle = fg; g.font = '600 13px ' + body; g.fillText(filt, PAD, 64);
+    g.fillStyle = fg; g.font = '600 13px ' + body; g.fillText(filtLine, PAD, 64);
     const ln = (b, x1, y1, x2, y2) => { if (!b) return; g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
     let y = HH;
     secs.forEach((s) => {
-      g.fillStyle = fg; g.font = '700 15px ' + head; g.fillText(s.title, PAD, y + 16);
-      g.fillStyle = muted; g.font = '400 12px ' + body; g.fillText(s.sub, PAD, y + 36);
-      y += SH; const x0 = PAD, top = y;
+      if (s.title || s.sub) { g.fillStyle = fg; g.font = '700 15px ' + head; g.fillText(s.title, PAD, y + 16);
+        g.fillStyle = muted; g.font = '400 12px ' + body; g.fillText(s.sub, PAD, s.title ? y + 36 : y + 16); y += s.title && s.sub ? SH : 28; } else y += 4;
+      const x0 = PAD, top = y;
       g.save(); g.beginPath(); g.rect(x0, top, s.tw, s.th); g.clip();
       s.rows.forEach((r) => {
         if (r.bg) { g.fillStyle = r.bg; g.fillRect(x0, y, s.tw, r.h); }
@@ -118,7 +129,7 @@
     const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
     const url = cv.toDataURL('image/png');
     const clean = (x) => String(x || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
-    const i = OP.rows ? (OP.rows('info') || [])[0] : null;
+    const i = info;
     const name = [clean(title), clean(opName), tsh && !/^Semua/.test(tsh) ? 'TSH_' + clean(tsh) : clean(terr), i ? clean(OP.dshort ? OP.dshort(i.cutoff) : i.cutoff) : ''].filter(Boolean).join('_') + '.png';
     return { blob, url, name, w: cv.width, h: cv.height };
   }

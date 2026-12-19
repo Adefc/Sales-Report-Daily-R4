@@ -616,19 +616,19 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
     </div>
 
     <div class="bv-row bv-r4">
-      <div class="bv-card" id="heatmap"><h2>Operator × tenor<small>revenue MTD · makin pekat makin besar</small></h2><div style="overflow:auto" data-draw="heat" data-source="mix"></div></div>
+      <div class="bv-card" id="heatmap"><h2>Operator × tenor<small>revenue MTD · makin pekat makin besar</small></h2><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="heatmap" data-captitle="Operator × tenor (revenue MTD)" aria-label="Capture HD Operator × tenor (revenue MTD), untuk dibagikan ke WhatsApp">Capture HD</button></div><div style="overflow:auto" data-draw="heat" data-source="mix"></div></div>
       <div class="bv-card" id="ar-mingguan"><h2>AR% per minggu per TSH<small>unit operator ÷ unit HP/iPhone · hitam putus = total territory · minggu berjalan belum penuh</small></h2><div class="bv-chart" data-draw="archart" data-source="weekly tsh"></div></div>
     </div>
 
     <div class="bv-sec" id="scorecard"><h2>Scorecard per TSH</h2><p>Bar % ach dengan garis posisi ideal hari ini. Estimasi: hijau ≥100%, kuning 85–99%, merah &lt;85%.</p></div>
-    <div class="op-fw" id="fw-tsh" data-title="Scorecard per TSH"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-tsh" aria-label="Tampilkan tabel Scorecard per TSH layar penuh"></button></div>
+    <div class="op-fw" id="fw-tsh" data-title="Scorecard per TSH"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-tsh" data-captitle="Scorecard per TSH" aria-label="Capture HD Scorecard per TSH, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-tsh" aria-label="Tampilkan tabel Scorecard per TSH layar penuh"></button></div>
     <div class="bv-scroll" data-draw="tshtable" data-source="tsh kpi"></div>
     </div>
 
     <div class="bv-sec" id="komparasi"><h2>Komparasi TSH · head-to-head</h2><p>Pilih 2 TSH untuk diadu di semua isi dashboard. Ikut filter territory &amp; operator di atas. ✓ hijau = lebih unggul; kolom Selisih = TSH A dikurangi TSH B (hijau = A lebih baik).</p></div>
     <div class="cmp-pick" data-draw="cmppick" data-source="tsh"></div>
     <p class="cmp-subline" data-draw="cmpsub">—</p>
-    <div class="op-fw" id="fw-cmp" data-title="Komparasi TSH head-to-head"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-cmp" aria-label="Tampilkan tabel Komparasi TSH layar penuh"></button></div>
+    <div class="op-fw" id="fw-cmp" data-title="Komparasi TSH head-to-head"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-cmp" data-captitle="Komparasi TSH head-to-head" data-capscope="cmp" data-capsubs="cmpsub" aria-label="Capture HD Komparasi TSH head-to-head, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-cmp" aria-label="Tampilkan tabel Komparasi TSH layar penuh"></button></div>
     <div class="bv-scroll" data-draw="cmptable" data-source="tsh"></div>
     </div>
     <div class="cmp-r2">
@@ -643,22 +643,22 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <div class="bv-card"><h2>Status store<small>berdasarkan estimasi akhir bulan</small></h2><div data-draw="cmpstore" data-source="stores"></div></div>
       <div class="bv-card"><h2>Sorotan komparasi</h2><ul class="bv-ins" data-draw="cmpins" data-source="tsh"></ul></div>
     </div>
-    <div class="bv-card cmp-chcard"><h2>Per channel<small>angka besar = % ach · warna = status estimasi</small></h2><div class="bv-scroll" data-draw="cmpch" data-source="channel"></div></div>
+    <div class="bv-card cmp-chcard" id="cmp-ch"><h2>Per channel<small>angka besar = % ach · warna = status estimasi</small></h2><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="cmp-ch" data-captitle="Komparasi TSH per channel" data-capscope="cmp" data-capsubs="cmpsub" aria-label="Capture HD Komparasi TSH per channel, untuk dibagikan ke WhatsApp">Capture HD</button></div><div class="bv-scroll" data-draw="cmpch" data-source="channel"></div></div>
     <div class="cmp-eros" data-draw="cmpero" data-source="promotor"></div>
 
     <div class="bv-sec" id="provider"><h2>Penjualan per provider per TSH vs target</h2><p>Threshold estimasi: Indosat &amp; XL ≥80%, Telkomsel ≥70%. ✓ = estimasi akhir bulan lolos threshold. Hijau hanya jika % Ach MTD <b>dan</b> estimasi sudah ≥ threshold; kuning (◔) = estimasi lolos tapi % Ach MTD belum. Butuh/hari = (threshold × target − MTD) ÷ sisa hari sampai closing bulan.</p></div>
     <div class="bv-r5" data-draw="provcards" data-source="tsh kpi"></div>
-    <div class="op-fw" id="fw-prov" data-title="Penjualan per provider per TSH vs target"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-prov" aria-label="Tampilkan tabel Penjualan per provider per TSH vs target layar penuh"></button></div>
+    <div class="op-fw" id="fw-prov" data-title="Penjualan per provider per TSH vs target"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-prov" data-captitle="Penjualan per provider per TSH vs target" aria-label="Capture HD Penjualan per provider per TSH vs target, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-prov" aria-label="Tampilkan tabel Penjualan per provider per TSH vs target layar penuh"></button></div>
     <div class="bv-scroll" data-draw="provtable" data-source="tsh kpi info"></div>
     </div>
     <div class="bv-card op-tencard" id="tenor-prov"><h2>Kontribusi tenor paket per TSH per provider<small>berdasarkan unit (qty) paket 1–24 bulan · ikut filter territory &amp; operator</small></h2><div class="op-tn" data-draw="tenorbars" data-source="tenor tsh"></div></div>
-    <div class="op-fw" id="fw-tenor" data-title="Rincian tenor per TSH (unit)"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-tenor" aria-label="Tampilkan tabel Rincian tenor per TSH (unit) layar penuh"></button></div>
+    <div class="op-fw" id="fw-tenor" data-title="Rincian tenor per TSH (unit)"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-tenor" data-captitle="Rincian tenor per TSH (unit)" aria-label="Capture HD Rincian tenor per TSH (unit), untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-tenor" aria-label="Tampilkan tabel Rincian tenor per TSH (unit) layar penuh"></button></div>
     <div class="bv-scroll" id="tenor-tabel" data-draw="tenortable" data-source="tenor tsh"></div>
     </div>
 
     <div class="bv-sec" id="channel"><h2>Pencapaian per channel</h2><p>Erafone = Erafone Multibrand + Erafone Megastore + Erafone &amp; More. Garis hitam pada bar = posisi ideal hari ini.</p></div>
     <div class="bv-chgrid" data-draw="chcards" data-source="channel"></div>
-    <div class="op-fw" id="fw-ch" data-title="Pencapaian per channel"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-ch" aria-label="Tampilkan tabel Pencapaian per channel layar penuh"></button></div>
+    <div class="op-fw" id="fw-ch" data-title="Pencapaian per channel"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-ch" data-captitle="Pencapaian per channel" aria-label="Capture HD Pencapaian per channel, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-ch" aria-label="Tampilkan tabel Pencapaian per channel layar penuh"></button></div>
     <div class="bv-scroll" data-draw="chtable" data-source="channel"></div>
     </div>
 
@@ -669,7 +669,7 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <input type="search" id="store-search" placeholder="Cari store / kode…" aria-label="Cari store">
       <span class="bv-count" data-draw="storecount">—</span>
     </div>
-    <div class="op-fw" id="fw-store" data-title="Pencapaian per store"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-store" aria-label="Tampilkan tabel Pencapaian per store layar penuh"></button></div>
+    <div class="op-fw" id="fw-store" data-title="Pencapaian per store"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-store" data-captitle="Pencapaian per store" aria-label="Capture HD Pencapaian per store, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-store" aria-label="Tampilkan tabel Pencapaian per store layar penuh"></button></div>
     <div class="bv-scroll" style="max-height:620px" data-draw="stores" data-source="stores" data-fetchpriority="low"></div>
     </div>
 
@@ -679,9 +679,10 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <div class="op-iopf" role="group" aria-label="Provider analisis per store"><span>Provider</span><button type="button" class="op-iop op-pvb" data-pvop="SEMUA" aria-pressed="false">Semua</button><button type="button" class="op-iop op-pvb tsel" data-pvop="Telkomsel" aria-pressed="false">Telkomsel</button><button type="button" class="op-iop op-pvb isat" data-pvop="Indosat" aria-pressed="false">Indosat</button><button type="button" class="op-iop op-pvb xl" data-pvop="XL Axiata" aria-pressed="true">XL</button></div>
     </div>
     <h3 class="op-sub">Tenor 6 · 12 · 24 bulan per provider<small data-draw="pvtensub">—</small></h3>
-    <div style="overflow:auto" data-draw="pvten" data-source="storesku storesku_awal"></div>
+    <div class="op-fbar"><button type="button" class="op-cbtn" data-cap="pv-ten" data-captitle="Tenor 6 · 12 · 24 bulan per provider" data-capscope="pv" data-capsubs="pvtensub" aria-label="Capture HD Tenor 6 · 12 · 24 bulan per provider, untuk dibagikan ke WhatsApp">Capture HD</button></div>
+    <div style="overflow:auto" id="pv-ten" data-draw="pvten" data-source="storesku storesku_awal"></div>
     <h3 class="op-sub">Pencapaian provider per store<small data-draw="pvsub">—</small></h3>
-    <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-pv fw-pvd" data-captitle="Analisis provider per store" data-captitles="Pencapaian provider per store|Review harian per store" data-capsubs="pvsub|pvdsub" aria-label="Capture HD tabel pencapaian provider per store dan review harian per store dalam satu gambar, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
+    <div class="op-fw" id="fw-pv" data-title="Analisis provider per store"><div class="op-fbar"><button type="button" class="op-cbtn" data-capscope="pv" data-cap="fw-pv fw-pvd" data-captitle="Analisis provider per store" data-captitles="Pencapaian provider per store|Review harian per store" data-capsubs="pvsub|pvdsub" aria-label="Capture HD tabel pencapaian provider per store dan review harian per store dalam satu gambar, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-pv" aria-label="Tampilkan tabel analisis provider per store layar penuh"></button></div>
     <div class="bv-scroll" style="max-height:620px" data-draw="pvstores" data-source="stores storesku storesku_awal info"></div>
     </div>
     <h3 class="op-sub">Review harian per store<small data-draw="pvdsub">—</small></h3>
@@ -707,7 +708,8 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       </div>
     </div>
     <h3 class="op-sub">Ranking SKU terjual<small>unit dan value per SKU, ikut filter TSH &amp; provider di atas</small></h3>
-    <div class="bv-scroll" style="max-height:520px" data-draw="pvsku" data-source="storesku storesku_awal"></div>
+    <div class="op-fbar"><button type="button" class="op-cbtn" data-cap="pv-sku" data-captitle="Ranking SKU terjual" data-capscope="pv" data-capsubs="pvtensub" aria-label="Capture HD Ranking SKU terjual, untuk dibagikan ke WhatsApp">Capture HD</button></div>
+    <div class="bv-scroll" style="max-height:520px" id="pv-sku" data-draw="pvsku" data-source="storesku storesku_awal"></div>
 
     <div class="bv-sec" id="ero"><h2>Produktivitas &amp; kontribusi ERO</h2><p>ERO = Sales Name di Master, per store. Ikut filter territory, operator dan TSH. AR = unit operator ÷ unit handphone/iPhone (tanpa tablet) yang dijual ERO tersebut; % dari store = kontribusi revenue ERO terhadap store-nya. Insentif ERO = insentif per unit sesuai skema provider × unit terjual.</p></div>
     <div class="bv-erok">
@@ -720,7 +722,7 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <div class="bv-card op-inck"><h3>Total insentif ERO</h3><b data-draw="erokpi" data-k="inc">—</b></div>
     </div>
     <div class="bv-card op-idlec"><h2>ERO belum jualan ≥3 hari<small data-draw="idlesub">—</small></h2>
-      <div class="op-fw" id="fw-idle" data-title="ERO belum jualan ≥3 hari"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-idle" aria-label="Tampilkan daftar ERO belum jualan layar penuh"></button></div>
+      <div class="op-fw" id="fw-idle" data-title="ERO belum jualan ≥3 hari"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-idle" data-captitle="ERO belum jualan ≥3 hari" aria-label="Capture HD ERO belum jualan ≥3 hari, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-idle" aria-label="Tampilkan daftar ERO belum jualan layar penuh"></button></div>
       <div class="op-iopf" role="group" aria-label="Filter provider ERO belum jualan"><span>Provider</span><button type="button" class="op-iop" data-iop="SEMUA" aria-pressed="true">All provider</button><button type="button" class="op-iop xl" data-iop="XL Axiata" aria-pressed="false">XL</button><button type="button" class="op-iop isat" data-iop="Indosat" aria-pressed="false">Indosat</button><button type="button" class="op-iop tsel" data-iop="Telkomsel" aria-pressed="false">Telkomsel</button></div>
       <div class="bv-scroll" style="max-height:420px" data-draw="eroidle" data-source="ero info"></div></div>
     </div>
@@ -730,14 +732,15 @@ html:has(.bv.op-light),html:has(.bv.op-light) body{background:#e9e6e2;color-sche
       <button type="button" class="op-tbtn" id="ero-openall">Buka semua</button><button type="button" class="op-tbtn" id="ero-closeall">Tutup semua</button>
       <span class="bv-count" data-draw="erocount">—</span>
     </div>
-    <div class="op-fw" id="fw-ero" data-title="Produktivitas ERO"><div class="op-fbar"><button type="button" class="op-fbtn" data-full="fw-ero" aria-label="Tampilkan tabel Produktivitas ERO layar penuh"></button></div>
+    <div class="op-fw" id="fw-ero" data-title="Produktivitas ERO"><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="fw-ero" data-captitle="Produktivitas ERO" aria-label="Capture HD Produktivitas ERO, untuk dibagikan ke WhatsApp">Capture HD</button><button type="button" class="op-fbtn" data-full="fw-ero" aria-label="Tampilkan tabel Produktivitas ERO layar penuh"></button></div>
     <div class="bv-scroll" style="max-height:620px" data-draw="erorows" data-source="ero" data-fetchpriority="low"></div>
     </div>
 
     <div class="bv-sec" id="insentif"><h2>Insentif ERO per provider</h2><p>Skema: Indosat (kuning) per paket Platinum — Erafone, NASA &amp; Xiaomi Store tenor 3/6/12/24 bln, iBox 6/12/24 bln; Telkomsel (merah) Halo Plus &amp; Halo Device Plan (nomor baru); XL (biru) per kode material sesuai channel. Ikut filter territory, operator &amp; TSH.</p></div>
-    <div class="op-incgrid" data-draw="inctables" data-source="insentif"></div>
+    <div class="op-fbar"><button type="button" class="op-cbtn" data-cap="inc-tables" data-captitle="Insentif ERO per provider" aria-label="Capture HD Insentif ERO per provider, untuk dibagikan ke WhatsApp">Capture HD</button></div>
+    <div class="op-incgrid" id="inc-tables" data-draw="inctables" data-source="insentif"></div>
     <div class="bv-row op-incrow">
-      <div class="bv-card"><h2>Insentif ERO per TSH<small>total insentif ERO di bawah TSH</small></h2><div style="overflow:auto" data-draw="inctsh" data-source="tsh kpi"></div></div>
+      <div class="bv-card" id="inc-tsh"><h2>Insentif ERO per TSH<small>total insentif ERO di bawah TSH</small></h2><div class="op-fbar"><button type="button" class="op-cbtn" data-cap="inc-tsh" data-captitle="Insentif ERO per TSH" aria-label="Capture HD Insentif ERO per TSH, untuk dibagikan ke WhatsApp">Capture HD</button></div><div style="overflow:auto" data-draw="inctsh" data-source="tsh kpi"></div></div>
     </div>
 
     <div class="bv-sec" id="sorotan"><h2>Sorotan</h2><p>Ikut filter TSH di atas.</p></div>
